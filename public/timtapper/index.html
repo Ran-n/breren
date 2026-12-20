@@ -17,7 +17,7 @@
 </style>
 <title>timtapper</title>
 <meta name="description" content="timtapper: match tracker for the One Piece Trading Card Game. Android, Windows and the browser, fully offline.">
-<link rel="icon" type="image/png" href="../icons/timtapper.png">
+<link rel="icon" type="image/svg+xml" href="../icons/timtapper.svg">
 <link rel="stylesheet" href="../common.css">
 <style>
   .home-link {
@@ -34,6 +34,7 @@
     width: 96px;
     height: 96px;
     margin: 0 auto 0.75rem;
+    border-radius: 22%;
   }
   h1 { text-transform: none; letter-spacing: 0.02em; }
   .intro {
@@ -72,7 +73,7 @@
     color: var(--bg);
   }
   .btn-browser {
-    background: #2b7fcc;
+    background: #1f7fd6;
     color: #ffffff;
   }
   .btn-sm {
@@ -103,11 +104,16 @@
     display: block;
     width: 100%;
     max-width: 220px;
+    height: auto;
     margin: 0 auto;
     border-radius: 14px;
     border: 1px solid var(--card-border);
     box-shadow: 0 2px 8px var(--shadow);
   }
+  /* Each screenshot comes in the app's light and dark theme; show the one
+     matching the page. Hidden lazy images are never fetched. */
+  html[data-theme="dark"] .shot-light,
+  html[data-theme="light"] .shot-dark { display: none; }
   .shots figcaption {
     margin-top: 0.55rem;
     font-size: 0.82rem;
@@ -134,7 +140,7 @@
     <button class="theme-btn" id="theme-toggle" type="button"></button>
   </div>
   <header>
-    <img class="app-icon" src="../icons/timtapper.png" alt="">
+    <img class="app-icon" src="../icons/timtapper.svg" alt="">
     <h1>timtapper</h1>
     <p class="tagline" id="page-tagline"></p>
     <p class="intro" id="page-intro"></p>
@@ -151,7 +157,7 @@
     </a>
   </div>
   <div class="cta-row cta-row-primary">
-    <a class="btn btn-lg btn-browser" id="open-browser" href="https://ran-n.github.io/timtapper/">
+    <a class="btn btn-lg btn-browser" id="open-browser" href="https://timtapper.breren.com/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
       <span id="open-browser-label"></span>
     </a>
@@ -177,10 +183,10 @@
   </p>
 
   <section class="shots">
-    <figure><img src="screenshots/events.png" alt="" loading="lazy"><figcaption id="cap-events"></figcaption></figure>
-    <figure><img src="screenshots/event.png" alt="" loading="lazy"><figcaption id="cap-event"></figcaption></figure>
-    <figure><img src="screenshots/stats.png" alt="" loading="lazy"><figcaption id="cap-stats"></figcaption></figure>
-    <figure><img src="screenshots/picker.png" alt="" loading="lazy"><figcaption id="cap-picker"></figcaption></figure>
+    <figure><img class="shot-light" src="screenshots/events-light.png" width="1082" height="2210" alt="" loading="lazy"><img class="shot-dark" src="screenshots/events-dark.png" width="1082" height="2210" alt="" loading="lazy"><figcaption id="cap-events"></figcaption></figure>
+    <figure><img class="shot-light" src="screenshots/event-light.png" width="1082" height="2210" alt="" loading="lazy"><img class="shot-dark" src="screenshots/event-dark.png" width="1082" height="2210" alt="" loading="lazy"><figcaption id="cap-event"></figcaption></figure>
+    <figure><img class="shot-light" src="screenshots/stats-light.png" width="1082" height="2210" alt="" loading="lazy"><img class="shot-dark" src="screenshots/stats-dark.png" width="1082" height="2210" alt="" loading="lazy"><figcaption id="cap-stats"></figcaption></figure>
+    <figure><img class="shot-light" src="screenshots/picker-light.png" width="945" height="2084" alt="" loading="lazy"><img class="shot-dark" src="screenshots/picker-dark.png" width="945" height="2084" alt="" loading="lazy"><figcaption id="cap-picker"></figcaption></figure>
   </section>
 
   <footer>
@@ -195,14 +201,13 @@
   var REPO = 'Ran-n/timtapper';
   var RELEASES_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
   // The web build's address. Like tyche.breren.com it gets the visitor's
-  // lang/theme via ?lang=&theme=; swap this for timtapper.breren.com once
-  // the web build is served there.
-  var WEB_APP_URL = 'https://ran-n.github.io/timtapper/';
+  // lang/theme via ?lang=&theme=.
+  var WEB_APP_URL = 'https://timtapper.breren.com/';
   // Release asset suffixes behind each download button (the names are
-  // versioned, e.g. timtapper-1.3.0-universal.apk, so they're resolved
+  // versioned, e.g. timtapper-2.4.0-universal.apk, so they're resolved
   // from the latest release at runtime; until then the buttons point at
   // the releases/latest page, which is also the fallback on failure).
-  var ASSET_SUFFIX = { 'dl-android': '-universal.apk', 'dl-windows': '-windows-x64.zip' };
+  var ASSET_SUFFIX = { 'dl-android': '-universal.apk', 'dl-windows': '-windows-x86_64-setup.exe' };
 
   var STRINGS = {
     gl: {

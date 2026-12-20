@@ -33,8 +33,8 @@ name = "Get started"
   name = "timtapper"
   url = "https://breren.com/timtapper/"
   description = "Match tracker for the One Piece Trading Card Game — log every round, see your matchups, share your results. Android, Windows and the browser, fully offline."
-  icon = "icons/timtapper.png"
-  color = "#2b7fcc"
+  icon = "icons/timtapper.svg"
+  color = "#1f7fd6"
 
   [[categories.items]]
   id = "avalio-lite"

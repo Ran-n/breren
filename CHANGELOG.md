@@ -1,8 +1,8 @@
-[//]: # ( ---------------------------------------------------------------------- )
-[//]: # (+ Authors: 	Ran# <ran.hash@proton.me> )
-[//]: # (+ Created: 	2026/07/21 16:57:59.658784 )
-[//]: # (+ Revised: 	2026/11/11 11:57:36.792663 )
-[//]: # ( ---------------------------------------------------------------------- )
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/07/21 16:57:59.658784
++ Revised: 	2026/12/21 00:16:15.093132
+-->
 
 # Changelog
 
@@ -12,6 +12,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed
+
+- timtapper brought up to date with its 2.4.0 release: the crowned-card
+  champion logo replaces the old chart icon on the portal tile and the
+  download page ([public/icons/timtapper.svg](public/icons/timtapper.svg),
+  copied from the app's `packaging/icons/logo.svg`), the tile and browser
+  button take the app's blue `#1f7fd6`, "Open in browser" goes straight to
+  `timtapper.breren.com`, the Windows button fetches the per-user installer
+  (`-windows-x86_64-setup.exe`; the old `-windows-x64.zip` asset is gone),
+  and the screenshots are the app's current ones, in light and dark,
+  following the page's theme.
 
 ### Added
 
@@ -41,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   an "Open in browser" button to the web build that hands off the
   visitor's lang/theme via `?lang=&theme=` like the breren.com-family
   tiles, source links for GitHub/GitLab/Codeberg and app screenshots. New
-  icon ([public/icons/timtapper.png](public/icons/timtapper.png)) and
+  icon ([public/icons/timtapper.svg](public/icons/timtapper.svg)) and
   translations for every supported locale in the page and
   [public/translations.toml](public/translations.toml).
 

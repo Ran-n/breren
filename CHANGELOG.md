@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/21 08:04:11.268983
++ Revised: 	2026/12/21 12:01:56.579475
 -->
 
 # Changelog
@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- README: where each app's icon and screenshots are copied from, and the
+  conventions pages follow. CONTRIBUTING: how to check a change and how to
+  release.
 
 ### Changed
 

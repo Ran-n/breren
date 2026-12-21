@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.741855
-+ Revised: 	2026/12/21 01:03:18.203102
++ Revised: 	2026/12/21 12:01:56.550078
 -->
 
 Thank you for your interest in contributing.
@@ -12,6 +12,8 @@ Thank you for your interest in contributing.
 - [Reporting Bugs](#reporting-bugs)
 - [Suggesting Features](#suggesting-features)
 - [Submitting Changes](#submitting-changes)
+- [Checking a Change](#checking-a-change)
+- [Releasing](#releasing)
 - [Backlog](#backlog)
 - [Commit Style](#commit-style)
 - [License](#license)
@@ -61,6 +63,44 @@ Keep one concern per pull request. In the same commit as the change:
 - give every user-facing text a translation in all 25 languages (each
   page's `STRINGS`, `COMMON_STRINGS` in `public/common.js`, and
   `public/translations.toml` for tiles), so no language falls back.
+
+---
+
+## Checking a Change
+
+There is no automated test suite. Serve `public/` with any static file
+server (e.g. `python -m http.server -d public`) and look at each page you
+touched, plus every page if you changed `common.js` or `common.css`:
+
+- in light and dark, and in a right-to-left language (Arabic), at 390 px wide:
+  no sideways scrolling, and `<html>` has the right `lang` and `dir`;
+- with the browser console open: no errors or warnings;
+- the language menu by keyboard (arrows, Home, End, Escape);
+- with "reduce motion" turned on, if you touched a logo.
+
+---
+
+## Releasing
+
+The site goes live on every push to `main`, so a release is a marked
+version, not a deploy. There is no version file: the version is the newest
+one in `CHANGELOG.md` and its `vX.Y.Z` git tag (the first is v1.0.0).
+
+1. Move `[Unreleased]` in `CHANGELOG.md` under `## [X.Y.Z] - date`, commit,
+   tag `vX.Y.Z` (annotated) and push both to GitHub, GitLab and Codeberg.
+2. Build the asset and its BLAKE3 checksum:
+
+   ```sh
+   git archive --format=zip -o breren-X.Y.Z-site.zip vX.Y.Z:public
+   b3sum breren-X.Y.Z-site.zip > breren-X.Y.Z-site.zip.b3
+   ```
+
+3. Create the release on all three forges with both files and that version's
+   changelog section as the notes.
+4. If `public/` changed, run `sh tools/publish-codeberg-pages.sh`.
+
+There is no `.minisig` signature: the site has no updater to check one, and
+no release signing key.
 
 ---
 

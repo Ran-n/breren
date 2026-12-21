@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/21 08:04:11.298643
++ Revised: 	2026/12/21 12:01:56.518451
 -->
 
 # Breren
@@ -63,6 +63,39 @@ pages are relative, so the mirrors' project-path URLs work too; tiles in
   (`name_ru`, `name_zh`, ...) and Life Path is translated by meaning
   (transliterated in ja and ko); timtapper and avalio lite keep their
   Latin names everywhere, as the apps do.
+
+## Keeping an app's tile and page current
+
+Icons and screenshots here are copies, so they go stale when the app
+changes. After an app changes its logo, look or release files, compare
+them with the app's repo:
+
+| Here | Copied from |
+|------|-------------|
+| `icons/timtapper.svg` | timtapper `packaging/icons/logo.svg` |
+| `icons/tyche.svg` | tyche `icon.svg` |
+| `icons/vitralis.png` | vitralis `docs/assets/icon.png` |
+| `icons/avalio-lite.svg` | avalio-lite `assets/logo.svg` |
+| `timtapper/screenshots/` | timtapper `tests/rendered_rust/baselines/android/`: same names, except that the `picker-*` pair comes from `picker-*-narrow.png` |
+
+Screenshots come in `-light`/`-dark` pairs. The download buttons find
+their file by its ending in the app's latest GitHub release
+(`resolveLatestRelease` in `common.js`), so the endings in each page's
+script must match the names the app publishes (e.g.
+`-windows-x86_64-setup.exe`); check them when an app renames its files.
+
+## Page conventions
+
+- A page with the toolbar starts from `BrerenCommon.createPage(STRINGS, hooks)`
+  in `common.js`, which handles language, direction and theme. Load remote
+  files with `fetchWithTimeout`, so a stalled request ends after 10 s.
+- Text has a contrast of at least 4.5:1 (WCAG AA) in both themes.
+- Under reduced motion the logos are plain pictures. Otherwise a click or
+  the keyboard redraws them; the double-click spin is decoration and has no
+  keyboard equivalent, on purpose.
+- The SmartScreen note quotes Windows' own labels. Esperanto and Swahili
+  keep them in English: Windows has no Esperanto interface, and the Swahili
+  wording couldn't be confirmed.
 
 ## Docs
 

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/21 02:20:59.732634
++ Revised: 	2026/12/21 08:04:11.298643
 -->
 
 # Breren
@@ -24,14 +24,15 @@ Everything actually served at breren.com lives under
 [public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`,
 `common.css`/`common.js`, `icons/`. Repo-only files (this README,
 `CHANGELOG.md`, `docs/`, the license text, ...) stay at the top level.
-Pushes to `main` publish `public/` on each forge (GitHub and Codeberg
-only when `public/` changed, GitLab on every push):
+Pushes to `main` publish `public/` on GitHub and GitLab:
 [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)
 deploys GitHub Pages (breren.com; GitHub Pages' classic "deploy from a
-branch" source can't serve an arbitrary folder like `public/`),
-[.gitlab-ci.yml](.gitlab-ci.yml) deploys GitLab Pages, and
-[.forgejo/workflows/deploy-pages.yml](.forgejo/workflows/deploy-pages.yml)
-copies it to Codeberg's `pages` branch. Links between the site's own
+branch" source can't serve an arbitrary folder like `public/`) when
+`public/` changed, and [.gitlab-ci.yml](.gitlab-ci.yml) deploys GitLab
+Pages on every push. Codeberg has no CI for this repo (its hosted runners
+never took its jobs), so each push that changes `public/` also runs
+[tools/publish-codeberg-pages.sh](tools/publish-codeberg-pages.sh), which
+writes `public/` to Codeberg's `pages` branch as one signed commit. Links between the site's own
 pages are relative, so the mirrors' project-path URLs work too; tiles in
 `links.toml` point at the canonical `https://` addresses.
 

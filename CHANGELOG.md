@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/21 02:21:10.250795
++ Revised: 	2026/12/21 08:04:11.268983
 -->
 
 # Changelog
@@ -12,6 +12,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed
+
+- Codeberg Pages is published from `tools/publish-codeberg-pages.sh` on
+  each push that changes `public/`, instead of a Forgejo Actions workflow
+  Codeberg never ran (every run since July waited and was cancelled, so
+  the Codeberg copy of the site was stale); Codeberg Actions are off.
 
 ## [1.0.0] - 2026-12-21
 

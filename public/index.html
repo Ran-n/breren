@@ -98,17 +98,17 @@
 <main>
   <div class="toolbar">
     <div class="lang-picker">
-      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
         <span class="flag" id="lang-trigger-flag"></span>
         <span id="lang-trigger-name"></span>
-        <span class="chevron">▾</span>
+        <span class="chevron" aria-hidden="true">▾</span>
       </button>
-      <ul class="lang-menu" id="lang-menu" role="listbox" hidden></ul>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
     </div>
     <button class="theme-btn" id="theme-toggle" type="button"></button>
   </div>
   <header>
-    <div class="mark" id="logo-mark" role="button" tabindex="0" aria-label="Redraw logo" aria-disabled="false"></div>
+    <div class="mark" id="logo-mark"></div>
     <h1 id="page-title">Breren</h1>
     <p class="tagline" id="page-tagline"></p>
   </header>
@@ -116,7 +116,7 @@
   <footer>
     <a id="about-link" href="about/"></a>
     <span class="footer-sep">·</span>
-    <a id="license-link" href="/licenses/pbl">PayBack License (PBL) 2.0</a>
+    <a id="license-link" href="licenses/pbl/">PayBack License (PBL) 2.0</a>
   </footer>
 </main>
 <script src="common.js"></script>
@@ -182,8 +182,8 @@
       aboutLink: 'Breren について'
     },
     ko: {
-      empty: '아직 링크가 없습니다 — {file} 에 추가하세요.',
-      errorPrefix: '{file} 을(를) 불러올 수 없습니다',
+      empty: '아직 링크가 없습니다 — {file}에 추가하세요.',
+      errorPrefix: '{file}을(를) 불러올 수 없습니다',
       aboutLink: 'Breren 소개'
     },
     ar: {
@@ -253,81 +253,64 @@
     }
   };
 
-  var currentLang;
   var latestData = null;
   var latestError = null;
   var translations = {};
 
-  BrerenCommon.applyIncomingPreset();
-  currentLang = BrerenCommon.detectLang();
-
-  BrerenCommon.setupLangPicker(function () { return currentLang; }, selectLang);
-  BrerenCommon.setupThemeToggle(t);
+  // Tiles carry the theme in their ?theme= hand-off, so a theme change
+  // rebuilds them.
+  var page = BrerenCommon.createPage(STRINGS, {
+    applyTexts: applyTexts,
+    onThemeChange: function () { if (latestData) render(latestData); }
+  });
+  var t = page.t;
   setupLogoMark();
-  BrerenCommon.applyTheme(BrerenCommon.effectiveTheme(), t);
-  BrerenCommon.applyDirection(currentLang);
-  applyTexts();
+  page.start();
 
   fetchTOML(TRANSLATIONS_FILE)
     .then(function (data) { translations = data; if (latestData) render(latestData); })
-    .catch(function () { translations = {}; }); // optional file; missing/broken -> no translations
+    .catch(function (err) {
+      // Optional file: without it every tile shows its links.toml text.
+      console.warn('breren: ' + TRANSLATIONS_FILE + ' not loaded, tiles stay untranslated:', err);
+    });
 
   fetchTOML(LINKS_FILE)
     .then(function (data) { latestData = data; render(data); })
     .catch(function (err) {
+      // The raw error is English (and browser-specific): log it here,
+      // and show only the translated message.
+      console.warn('breren: ' + LINKS_FILE + ' not loaded:', err);
       latestError = err;
-      renderError(err);
+      renderError();
     });
 
   function fetchTOML(file) {
-    return fetch(file, { cache: 'no-store' })
-      .then(function (r) {
-        if (!r.ok) throw new Error(file + ' responded with ' + r.status);
-        return r.text();
-      })
+    return BrerenCommon.fetchWithTimeout(file, { cache: 'no-store' }, 'text')
       .then(parseTOML);
   }
 
   // ---- i18n ----------------------------------------------------------
 
-  function t(key, vars) {
-    var dict = STRINGS[currentLang] || STRINGS.gl;
-    var common = BrerenCommon.COMMON_STRINGS[currentLang] || BrerenCommon.COMMON_STRINGS.gl;
-    var str = dict[key] || common[key] || STRINGS.gl[key] || BrerenCommon.COMMON_STRINGS.gl[key] || key;
-    if (vars) {
-      Object.keys(vars).forEach(function (k) {
-        str = str.replace('{' + k + '}', vars[k]);
-      });
-    }
-    return str;
-  }
-
-  // Looks up `<base>_<currentLang>` (e.g. `name_es`) for a links.toml
+  // Looks up `<base>_<page.lang>` (e.g. `name_es`) for a links.toml
   // category/item, in this priority order: translations.toml's table for
   // this object's `id`, then an inline `<base>_<code>` field on the
   // object itself (kept as an escape hatch), then the plain `<base>`
   // field untranslated. Translations are written by hand — ask to have a
   // new tile translated when you add it; there's no runtime translation.
   function localized(obj, base) {
-    var key = base + '_' + currentLang;
+    var key = base + '_' + page.lang;
     var fromFile = obj.id && translations[obj.id];
     if (fromFile && fromFile[key]) return fromFile[key];
     return obj[key] || obj[base];
   }
 
-  function selectLang(code) {
-    currentLang = code;
-    localStorage.setItem('breren-lang', code);
-    document.documentElement.lang = code;
-    BrerenCommon.applyDirection(code);
-    applyTexts();
-  }
-
   function applyTexts() {
     document.getElementById('page-tagline').textContent = t('tagline');
     document.getElementById('about-link').textContent = t('aboutLink');
+    var mark = document.getElementById('logo-mark');
+    if (mark.hasAttribute('role')) mark.setAttribute('aria-label', t('redrawLogo'));
     if (latestData) render(latestData);
-    else if (latestError) renderError(latestError);
+    else if (latestError) renderError();
   }
 
   // ---- logo mark ----------------------------------------------------
@@ -336,10 +319,18 @@
     var mark = document.getElementById('logo-mark');
     var busy = false;
 
-    fetch('icons/breren-logo-animated.svg')
-      .then(function (r) { return r.text(); })
+    BrerenCommon.fetchWithTimeout('icons/breren-logo-animated.svg', {}, 'text')
       .then(function (svgText) {
         mark.innerHTML = svgText;
+        // Under reduced motion a replay shows nothing, so the mark stays a
+        // plain picture rather than a button that does nothing.
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // Only a loaded mark becomes a control: a failed load leaves no
+        // focusable button that does nothing.
+        mark.setAttribute('role', 'button');
+        mark.setAttribute('tabindex', '0');
+        mark.setAttribute('aria-disabled', 'false');
+        mark.setAttribute('aria-label', t('redrawLogo'));
         mark.addEventListener('click', replay);
         mark.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -348,7 +339,7 @@
           }
         });
       })
-      .catch(function () {}); // decorative; page works without it
+      .catch(function (err) { console.warn('breren: header mark not loaded (decorative):', err); });
 
     function replay() {
       if (busy) return;
@@ -490,10 +481,9 @@
     });
   }
 
-  function renderError(err) {
+  function renderError() {
     document.getElementById('content').innerHTML =
-      '<p class="error">' + escapeHtml(t('errorPrefix', { file: LINKS_FILE })) +
-      ' (' + escapeHtml(err.message) + ').</p>';
+      '<p class="error">' + escapeHtml(t('errorPrefix', { file: LINKS_FILE })) + '</p>';
   }
 
   function renderTile(item) {
@@ -509,13 +499,15 @@
       // BrerenCommon.applyIncomingPreset() which reads them back on the
       // way here. They're still part of the breren.com family, so open in
       // the current tab rather than a new one.
-      var isBrerenFamily = /(^|\.)breren\.com$/i.test(target.hostname);
+      // Same-origin links (breren.com/vitralis) already share localStorage.
+      var isBrerenFamily = /(^|\.)breren\.com$/i.test(target.hostname) &&
+        target.origin !== location.origin;
       if (isBrerenFamily) {
-        target.searchParams.set('lang', currentLang);
+        target.searchParams.set('lang', page.lang);
         target.searchParams.set('theme', BrerenCommon.effectiveTheme());
         a.href = target.toString();
       }
-      if (target.origin !== location.origin && !isBrerenFamily) {
+      if (target.origin !== location.origin && !/(^|\.)breren\.com$/i.test(target.hostname)) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
       }
@@ -541,7 +533,7 @@
 
     var name = document.createElement('p');
     name.className = 'tile-name';
-    name.textContent = itemName || item.url || 'Untitled';
+    name.textContent = itemName || item.url || '';
     text.appendChild(name);
 
     if (itemDesc) {

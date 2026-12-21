@@ -117,8 +117,8 @@
     height: 176px;
     border-radius: 16px;
     padding: 12px;
-    cursor: pointer;
   }
+  .lockup-frame[role="button"] { cursor: pointer; }
   .lockup-frame svg { display: block; width: 100%; height: 100%; }
   .lockup-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .lockup-light { background: #edebe4; border: 1px solid #d5c4a1; }
@@ -169,17 +169,17 @@
   <a class="home-link" id="home-link" href="../"></a>
   <div class="toolbar">
     <div class="lang-picker">
-      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
         <span class="flag" id="lang-trigger-flag"></span>
         <span id="lang-trigger-name"></span>
-        <span class="chevron">▾</span>
+        <span class="chevron" aria-hidden="true">▾</span>
       </button>
-      <ul class="lang-menu" id="lang-menu" role="listbox" hidden></ul>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
     </div>
     <button class="theme-btn" id="theme-toggle" type="button"></button>
   </div>
   <header>
-    <div class="mark" id="logo-mark" role="button" tabindex="0" aria-label="Go to home" aria-disabled="false"></div>
+    <a class="mark" id="logo-mark" href="../"></a>
     <h1 id="page-title">Breren</h1>
     <p class="tagline" id="page-tagline"></p>
   </header>
@@ -214,11 +214,11 @@
     <div class="mark-demo">
       <div class="lockup-pair">
         <div class="lockup-item">
-          <div class="lockup-frame lockup-light" id="lockup-light" role="button" tabindex="0" aria-label="Redraw logo"></div>
+          <div class="lockup-frame lockup-light" id="lockup-light" role="button" tabindex="0"></div>
           <p class="lockup-caption" id="lockup-light-caption"></p>
         </div>
         <div class="lockup-item">
-          <div class="lockup-frame lockup-dark" id="lockup-dark" role="button" tabindex="0" aria-label="Redraw logo"></div>
+          <div class="lockup-frame lockup-dark" id="lockup-dark" role="button" tabindex="0"></div>
           <p class="lockup-caption" id="lockup-dark-caption"></p>
         </div>
       </div>
@@ -253,14 +253,14 @@
     <h2 id="philosophy-head"></h2>
     <p id="philosophy-body"></p>
     <hr class="divider">
-    <h4 id="oral-digital-head"></h4>
+    <h3 class="section-head" id="oral-digital-head"></h3>
     <p id="oral-digital-body"></p>
   </section>
 
   <footer>
     <a id="home-link-2" href="../"></a>
     <span class="footer-sep">·</span>
-    <a id="license-link" href="/licenses/pbl">PayBack License (PBL) 2.0</a>
+    <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.0</a>
   </footer>
 </main>
 <script src="../common.js"></script>
@@ -278,12 +278,12 @@
       bherHead: '*bher-* — levar',
       bherBody: 'Unha raíz protoindoeuropea detrás do inglés bear, burden e birth, do latín ferre e do grego pherein. A idea central non é o movemento en si: algo valioso existe, e alguén ten a responsabilidade de levalo adiante. O software fai exactamente iso — unha ferramenta dixital leva memorias, preferencias, coñecemento e fluxos de traballo. Unha aplicación non é só código; é un recipiente que permite que algo humano sobreviva máis alá do momento.',
       brigaHead: '*brigā* — o alicerce',
-      brigaBody: 'Unha raíz protoceltra para unha altura, unha fortaleza, un asentamento fortificado — a raíz detrás de nomes antigos coma Brigantium, asociado á antiga A Coruña. Non é só "un outeiro": é un lugar desde o que se ve máis lonxe.',
+      brigaBody: 'Unha raíz protocelta para unha altura, unha fortaleza, un asentamento fortificado — a raíz detrás de nomes antigos coma Brigantium, asociado á antiga A Coruña. Non é só "un outeiro": é un lugar desde o que se ve máis lonxe.',
       combiningHead: 'BRE- + -REN',
-      combiningBody: 'BRE- parte de *brigā*: forza, alicerce, elevación. -REN é unha terminación moderna que suxire continuidade, movemento, devir. Xuntas lense coma "o alicerce forte que leva adiante".',
+      combiningBody: 'BRE- parte de *brigā*: forza, alicerce, elevación. -REN é unha terminación moderna que suxire continuidade, movemento, devir. Xuntas léense coma "o alicerce forte que leva adiante".',
       oralDigitalHead: 'Da tradición oral á tradición dixital',
       oralDigitalBody: 'No mundo antigo, o coñecemento vivía nas persoas: alguén lembraba historias, historia, oficio e cultura, e a mente humana era o sistema de almacenamento. No mundo dixital, o coñecemento vive nos sistemas: o software lembra o que vemos, creamos, precisamos e valoramos. A aplicación convértese nunha extensión da memoria.',
-      whyNotAside: 'Nomes coma Lugus, Nabia, Avalon ou Briga xa levan asociacións históricas fortes — contan unha historia que xa existe. Breren está feito para soar coma un deses nomes sen selo, para que a compañía poida escribir a súa propia historia, tal e como fixeron Google, Kodak ou Spotify: o significado medra a partir do traballo.',
+      whyNotAside: 'Nomes coma Lugus, Nabia, Avalon ou Briga xa levan asociacións históricas fortes — contan unha historia que xa existe. Breren está feito para soar coma un deses nomes sen ser un deles, para que a compañía poida escribir a súa propia historia, tal e como fixeron Google, Kodak ou Spotify: o significado medra a partir do traballo.',
       philosophyHead: 'Filosofía',
       philosophyBody: 'As comunidades antigas mantiñan viva a sabedoría a través da memoria e do relato. O software carga agora esa mesma tarefa: o que se constrúe debe lembrar, para que a xente non teña que comezar de novo.',
       paletteHead: 'A paleta',
@@ -356,7 +356,7 @@
       bherHead: '*bher-* — llevar',
       bherBody: 'Una raíz protoindoeuropea detrás del inglés bear, burden y birth, del latín ferre y del griego pherein. Su idea central no es el movimiento por sí mismo: algo valioso existe, y alguien tiene la responsabilidad de llevarlo hacia adelante. El software hace exactamente eso — una herramienta digital lleva recuerdos, preferencias, conocimiento y flujos de trabajo. Una aplicación no es solo código; es un recipiente que permite que algo humano sobreviva más allá del momento.',
       brigaHead: '*brigā* — el fundamento',
-      brigaBody: 'Una raíz protoceltal para una altura, una fortaleza, un asentamiento fortificado — la raíz detrás de nombres antiguos como Brigantium, asociado a la antigua A Coruña. No es solo "una colina": es un lugar desde el que se ve más lejos.',
+      brigaBody: 'Una raíz protocelta para una altura, una fortaleza, un asentamiento fortificado — la raíz detrás de nombres antiguos como Brigantium, asociado a la antigua A Coruña. No es solo "una colina": es un lugar desde el que se ve más lejos.',
       combiningHead: 'BRE- + -REN',
       combiningBody: 'BRE- parte de *brigā*: fuerza, fundamento, elevación. -REN es una terminación moderna que sugiere continuidad, movimiento, devenir. Juntas se leen como "el fundamento fuerte que impulsa hacia adelante".',
       oralDigitalHead: 'De la tradición oral a la tradición digital',
@@ -434,16 +434,16 @@
       bherHead: '*bher-* — tragen',
       bherBody: 'Eine urindogermanische Wurzel hinter dem englischen bear, burden und birth, dem lateinischen ferre und dem griechischen pherein. Ihr Kerngedanke ist nicht Bewegung um ihrer selbst willen: Etwas Wertvolles existiert, und jemand trägt die Verantwortung, es weiterzutragen. Genau das tut Software — ein digitales Werkzeug trägt Erinnerungen, Vorlieben, Wissen und Arbeitsabläufe. Eine Anwendung ist nicht nur Code; sie ist ein Gefäß, das etwas Menschliches den Moment überdauern lässt.',
       brigaHead: '*brigā* — das Fundament',
-      brigaBody: 'Eine urkeltische Wurzel für eine Anhöhe, eine Festung, eine befestigte Siedlung — die Wurzel hinter alten Namen wie Brigantium, verbunden mit dem antiken A Coruña. Nicht nur „ein Hügel": ein Ort, von dem aus man weiter sieht.',
+      brigaBody: 'Eine urkeltische Wurzel für eine Anhöhe, eine Festung, eine befestigte Siedlung — die Wurzel hinter alten Namen wie Brigantium, verbunden mit dem antiken A Coruña. Nicht nur „ein Hügel“: ein Ort, von dem aus man weiter sieht.',
       combiningHead: 'BRE- + -REN',
-      combiningBody: 'BRE- schöpft aus *brigā*: Stärke, Fundament, Erhöhung. -REN ist eine moderne Endung, die Kontinuität, Bewegung, Werden andeutet. Zusammen lesen sie sich als „das starke Fundament, das weiterträgt".',
+      combiningBody: 'BRE- schöpft aus *brigā*: Stärke, Fundament, Erhöhung. -REN ist eine moderne Endung, die Kontinuität, Bewegung, Werden andeutet. Zusammen lesen sie sich als „das starke Fundament, das weiterträgt“.',
       oralDigitalHead: 'Von der mündlichen zur digitalen Überlieferung',
       oralDigitalBody: 'In der alten Welt lebte Wissen in Menschen: Jemand erinnerte sich an Geschichten, Historie, Handwerk und Kultur, und der menschliche Geist war das Speichersystem. In der digitalen Welt lebt Wissen in Systemen: Software erinnert sich, was wir sehen, schaffen, brauchen und schätzen. Die Anwendung wird zu einer Erweiterung des Gedächtnisses.',
       whyNotAside: 'Namen wie Lugus, Nabia, Avalon oder Briga tragen bereits starke historische Assoziationen — sie erzählen eine Geschichte, die schon existiert. Breren ist so gebaut, dass es wie einer dieser Namen klingt, ohne einer zu sein, damit das Unternehmen seine eigene Geschichte schreiben kann, so wie es Google, Kodak oder Spotify getan haben: Die Bedeutung wächst aus der Arbeit.',
       philosophyHead: 'Philosophie',
       philosophyBody: 'Alte Gemeinschaften hielten Wissen durch Erinnerung und Weitererzählen lebendig. Software trägt heute dieselbe Aufgabe: Was gebaut wird, soll sich erinnern, damit Menschen nicht von vorn beginnen müssen.',
       paletteHead: 'Die Palette',
-      paletteBody: 'Der Castro hat seine eigene Palette, getrennt von breren.com\'s Gruvbox-Oberfläche — drei Wallfarbtöne und ein Hüttenfarbton, direkt aus icons/breren-logo.svg, jeweils mit einem Hell-/Dunkelpaar.',
+      paletteBody: 'Der Castro hat seine eigene Palette, getrennt von der Gruvbox-Oberfläche von breren.com — drei Wallfarbtöne und ein Hüttenfarbton, direkt aus icons/breren-logo.svg, jeweils mit einem Hell-/Dunkelpaar.',
       swatchOuter: 'Äußerer Wall — der dunkelste Ton der Marke im Hellmodus, der hellste im Dunkelmodus.',
       swatchMiddle: 'Mittlerer Wall — einen Schritt nach innen vom äußeren Wall.',
       swatchInner: 'Innerer Wall — am nächsten an den Hütten, der weichste der drei.',
@@ -490,7 +490,7 @@
       combiningHead: 'BRE- + -REN',
       combiningBody: 'BRE- опирается на *brigā*: сила, основа, возвышение. -REN — современное окончание, намекающее на непрерывность, движение, становление. Вместе они читаются как «прочная основа, несущая вперёд».',
       oralDigitalHead: 'От устной традиции к цифровой',
-      oralDigitalBody: 'В древнем мире знание жило в людях: человек помнил истории, историю, ремесло и культуру, и человеческий разум был хранилищем. В цифровом мире знание живёт в системах: программное обеспечение помнит, что мы смотрим, создаём, нуждаемся и ценим. Приложение становится продолжением памяти.',
+      oralDigitalBody: 'В древнем мире знание жило в людях: человек помнил истории, историю, ремесло и культуру, и человеческий разум был хранилищем. В цифровом мире знание живёт в системах: программное обеспечение помнит, что мы смотрим, создаём и ценим и в чём нуждаемся. Приложение становится продолжением памяти.',
       whyNotAside: 'Такие имена, как Lugus, Nabia, Avalon или Briga, уже несут сильные исторические ассоциации — они рассказывают уже существующую историю. Breren создано так, чтобы звучать как одно из них, не являясь им, чтобы компания могла написать свою собственную историю, как это сделали Google, Kodak или Spotify: смысл вырастает из самой работы.',
       philosophyHead: 'Философия',
       philosophyBody: 'Древние общины сохраняли знание живым через память и пересказ. Сегодня программное обеспечение несёт ту же задачу: то, что создаётся, должно помнить, чтобы людям не приходилось начинать заново.',
@@ -556,7 +556,7 @@
     ko: {
       nameHead: '이름',
       markHead: '상징',
-      markBody: '카스트로(castro) — 동심원 모양으로 그려진 성채로, 성벽 안에 오두막들이 모여 있는 — 는 *brigā*를 눈에 보이게 만듭니다: 높은 곳에 세워져 지속될 만큼 튼튼하고, 중요한 것을 안에 모을 만큼 열려 있는 정착지입니다.',
+      markBody: '동심원 모양으로 그려진 성채로, 성벽 안에 오두막들이 모여 있는 카스트로(castro)는 *brigā*를 눈에 보이게 만듭니다: 높은 곳에 세워져 지속될 만큼 튼튼하고, 중요한 것을 안에 모을 만큼 열려 있는 정착지입니다.',
       lockupLight: '라이트',
       lockupDark: '다크',
       lockupHint: '클릭하면 다시 그리고, 더블클릭하면 회전합니다.',
@@ -919,8 +919,6 @@
     }
   };
 
-  var currentLang;
-
   // Static (non-media-query) source colors for the mark card's light/dark
   // lockups, copied from icons/breren-logo.svg's default and dark blocks.
   // Declared here (ahead of setupMarkCard()'s call site further down) so
@@ -939,77 +937,65 @@
   // dropping `cache: 'no-store'` also lets the browser reuse it across page
   // loads instead of forcing a fresh network round-trip every time.
   var svgTextCache = {};
+  var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fetchSvgText(url) {
-    if (!svgTextCache[url]) svgTextCache[url] = fetch(url).then(function (r) { return r.text(); });
-    return svgTextCache[url];
-  }
-
-  function t(key, vars) {
-    var dict = STRINGS[currentLang] || STRINGS.gl;
-    var common = BrerenCommon.COMMON_STRINGS[currentLang] || BrerenCommon.COMMON_STRINGS.gl;
-    var str = dict[key] || common[key] || STRINGS.gl[key] || BrerenCommon.COMMON_STRINGS.gl[key] || key;
-    if (vars) {
-      Object.keys(vars).forEach(function (k) {
-        str = str.replace('{' + k + '}', vars[k]);
-      });
+    if (!svgTextCache[url]) {
+      svgTextCache[url] = BrerenCommon.fetchWithTimeout(url, {}, 'text')
+        .catch(function (err) {
+          delete svgTextCache[url]; // a failed fetch isn't cached: the next caller retries
+          throw err;
+        });
     }
-    return str;
-  }
-
-  function selectLang(code) {
-    currentLang = code;
-    localStorage.setItem('breren-lang', code);
-    document.documentElement.lang = code;
-    BrerenCommon.applyDirection(code);
-    applyTexts();
+    return svgTextCache[url];
   }
 
   function applyTexts() {
     document.title = t('aboutTitle');
-    document.getElementById('page-tagline').textContent = t('tagline');
-    document.getElementById('home-link').textContent = t('backToHome');
-    document.getElementById('home-link-2').textContent = t('backToHome');
-    document.getElementById('name-head').textContent = t('nameHead');
-    document.getElementById('name-body').textContent = t('aboutOrigin');
-    document.getElementById('etymology-head').textContent = t('etymologyHead');
-    document.getElementById('bher-head').textContent = t('bherHead');
-    document.getElementById('bher-body').textContent = t('bherBody');
-    document.getElementById('briga-head').textContent = t('brigaHead');
-    document.getElementById('briga-body').textContent = t('brigaBody');
-    document.getElementById('combining-head').textContent = t('combiningHead');
-    document.getElementById('combining-body').textContent = t('combiningBody');
-    document.getElementById('why-not-aside').textContent = t('whyNotAside');
-    document.getElementById('mark-head').textContent = t('markHead');
-    document.getElementById('mark-body').textContent = t('markBody');
-    document.getElementById('lockup-light-caption').textContent = t('lockupLight');
-    document.getElementById('lockup-dark-caption').textContent = t('lockupDark');
-    document.getElementById('lockup-hint').textContent = t('lockupHint');
-    document.getElementById('palette-head').textContent = t('paletteHead');
-    document.getElementById('palette-body').textContent = t('paletteBody');
-    document.getElementById('swatch-outer').textContent = t('swatchOuter');
-    document.getElementById('swatch-middle').textContent = t('swatchMiddle');
-    document.getElementById('swatch-inner').textContent = t('swatchInner');
-    document.getElementById('swatch-hut').textContent = t('swatchHut');
-    document.getElementById('philosophy-head').textContent = t('philosophyHead');
-    document.getElementById('philosophy-body').textContent = t('philosophyBody');
-    document.getElementById('oral-digital-head').textContent = t('oralDigitalHead');
-    document.getElementById('oral-digital-body').textContent = t('oralDigitalBody');
+    BrerenCommon.setRichText(document.getElementById('page-tagline'), t('tagline'));
+    BrerenCommon.setRichText(document.getElementById('home-link'), t('backToHome'));
+    BrerenCommon.setRichText(document.getElementById('home-link-2'), t('backToHome'));
+    BrerenCommon.setRichText(document.getElementById('name-head'), t('nameHead'));
+    BrerenCommon.setRichText(document.getElementById('name-body'), t('aboutOrigin'));
+    BrerenCommon.setRichText(document.getElementById('etymology-head'), t('etymologyHead'));
+    BrerenCommon.setRichText(document.getElementById('bher-head'), t('bherHead'));
+    BrerenCommon.setRichText(document.getElementById('bher-body'), t('bherBody'));
+    BrerenCommon.setRichText(document.getElementById('briga-head'), t('brigaHead'));
+    BrerenCommon.setRichText(document.getElementById('briga-body'), t('brigaBody'));
+    BrerenCommon.setRichText(document.getElementById('combining-head'), t('combiningHead'));
+    BrerenCommon.setRichText(document.getElementById('combining-body'), t('combiningBody'));
+    BrerenCommon.setRichText(document.getElementById('why-not-aside'), t('whyNotAside'));
+    BrerenCommon.setRichText(document.getElementById('mark-head'), t('markHead'));
+    BrerenCommon.setRichText(document.getElementById('mark-body'), t('markBody'));
+    BrerenCommon.setRichText(document.getElementById('lockup-light-caption'), t('lockupLight'));
+    BrerenCommon.setRichText(document.getElementById('lockup-dark-caption'), t('lockupDark'));
+    BrerenCommon.setRichText(document.getElementById('lockup-hint'), t('lockupHint'));
+    BrerenCommon.setRichText(document.getElementById('palette-head'), t('paletteHead'));
+    BrerenCommon.setRichText(document.getElementById('palette-body'), t('paletteBody'));
+    BrerenCommon.setRichText(document.getElementById('swatch-outer'), t('swatchOuter'));
+    BrerenCommon.setRichText(document.getElementById('swatch-middle'), t('swatchMiddle'));
+    BrerenCommon.setRichText(document.getElementById('swatch-inner'), t('swatchInner'));
+    BrerenCommon.setRichText(document.getElementById('swatch-hut'), t('swatchHut'));
+    BrerenCommon.setRichText(document.getElementById('philosophy-head'), t('philosophyHead'));
+    BrerenCommon.setRichText(document.getElementById('philosophy-body'), t('philosophyBody'));
+    BrerenCommon.setRichText(document.getElementById('oral-digital-head'), t('oralDigitalHead'));
+    BrerenCommon.setRichText(document.getElementById('oral-digital-body'), t('oralDigitalBody'));
+    document.getElementById('logo-mark').setAttribute('aria-label', t('goHome'));
+    ['light', 'dark'].forEach(function (ground) {
+      var host = document.getElementById('lockup-' + ground);
+      var caption = t(ground === 'light' ? 'lockupLight' : 'lockupDark');
+      host.setAttribute('aria-label', REDUCED_MOTION ? caption : t('redrawLogo') + ' — ' + caption);
+    });
   }
 
-  BrerenCommon.applyIncomingPreset();
-  currentLang = BrerenCommon.detectLang();
-
-  BrerenCommon.setupLangPicker(function () { return currentLang; }, selectLang);
+  var page = BrerenCommon.createPage(STRINGS, { applyTexts: applyTexts });
+  var t = page.t;
   setupMarkCard();
-  BrerenCommon.setupThemeToggle(t);
   setupLogoMark();
-  BrerenCommon.applyTheme(BrerenCommon.effectiveTheme(), t);
-  BrerenCommon.applyDirection(currentLang);
-  applyTexts();
+  page.start();
 
   // ---- logo mark ----------------------------------------------------
-  // Header mark is a home link here; the redraw animation only plays
-  // once the user is actually on the home page (index.html's own mark).
+  // Header mark is a home link here: it plays its draw-in once on load
+  // (from the SVG's own animation) and isn't replayed on click.
 
   function setupLogoMark() {
     var mark = document.getElementById('logo-mark');
@@ -1018,17 +1004,6 @@
       .then(function (svgText) { mark.innerHTML = svgText; })
       .catch(function (err) { console.error('header mark failed to load/render', err); }); // decorative; page works without it
 
-    mark.addEventListener('click', goHome);
-    mark.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        goHome();
-      }
-    });
-
-    function goHome() {
-      window.location.href = '../';
-    }
   }
 
   // ---- mark card: light/dark lockups, click = redraw, double-click = spin
@@ -1051,14 +1026,14 @@
   // drawing. A shadow root keeps each lockup's styles and keyframes
   // entirely local, so the two never fight over the same rules.
   //
-  // LIGHT_PALETTE/DARK_PALETTE are declared near the top of the script,
-  // ahead of setupMarkCard()'s call site - see the comment there.
+  // LIGHT_PALETTE/DARK_PALETTE are declared right after STRINGS, ahead of
+  // setupMarkCard()'s call site - see the comment there.
   //
   // Both overrides also force the root <svg>'s own size: the light-DOM
   // `.lockup-frame svg` sizing rule can't reach in here once this markup
   // lives inside a shadow root, so without this the fetched SVG would
   // render at its native 512x512 intrinsic size instead of filling the
-  // 88px frame.
+  // 176px frame.
   var SIZE_RULE = 'svg{display:block !important;width:100% !important;height:100% !important}';
 
   function forceFlatColors(svgText, palette) {
@@ -1125,7 +1100,9 @@
     }
 
     function playDraw() {
-      if (busy || !drawSvgText) return;
+      if (!staticSvgText) loadStatic();
+      if (!drawSvgText) { loadDraw(); return; } // retried; the next click plays
+      if (busy) return;
       busy = true;
       root.innerHTML = forceFlatColors(drawSvgText, palette);
       var animated = root.querySelectorAll('.rampart, .hut');
@@ -1144,7 +1121,11 @@
     }
 
     function playSpin() {
-      if (busy || !spinSvgText) return;
+      // Under reduced motion the spin has nothing to show, and `busy` would
+      // block every gesture for the whole 16 s cycle.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!spinSvgText) { loadSpin(); return; } // retried; the next double-click plays
+      if (busy) return;
       busy = true;
       root.innerHTML = forceSpinColorsAndOneCycle(spinSvgText, dark, palette);
       setTimeout(function () {
@@ -1153,20 +1134,29 @@
       }, SPIN_CYCLE_MS);
     }
 
-    fetchSvgText('../icons/breren-logo.svg')
-      .then(function (svgText) {
-        staticSvgText = svgText;
-        paintStatic();
-      })
-      .catch(function (err) { console.error('mark lockup static svg failed to load/render', err); }); // decorative; page works without it
-
-    fetchSvgText('../icons/breren-logo-animated.svg')
-      .then(function (svgText) { drawSvgText = svgText; })
-      .catch(function (err) { console.error('mark lockup draw svg failed to load', err); });
-
-    fetchSvgText('../icons/breren-logo-spin.svg')
-      .then(function (svgText) { spinSvgText = svgText; })
-      .catch(function (err) { console.error('mark lockup spin svg failed to load', err); });
+    // Each load runs at start; a failed one (fetchSvgText doesn't cache
+    // failures) runs again from the next gesture on this lockup.
+    function loadStatic() {
+      fetchSvgText('../icons/breren-logo.svg')
+        .then(function (svgText) {
+          staticSvgText = svgText;
+          if (!busy) paintStatic();
+        })
+        .catch(function (err) { console.error('mark lockup static svg failed to load/render', err); }); // decorative; page works without it
+    }
+    function loadDraw() {
+      fetchSvgText('../icons/breren-logo-animated.svg')
+        .then(function (svgText) { drawSvgText = svgText; })
+        .catch(function (err) { console.error('mark lockup draw svg failed to load', err); });
+    }
+    function loadSpin() {
+      fetchSvgText('../icons/breren-logo-spin.svg')
+        .then(function (svgText) { spinSvgText = svgText; })
+        .catch(function (err) { console.error('mark lockup spin svg failed to load', err); });
+    }
+    loadStatic();
+    loadDraw();
+    loadSpin();
 
     return { playDraw: playDraw, playSpin: playSpin };
   }
@@ -1174,8 +1164,9 @@
   // Native `click`/`dblclick` both fire on a double-click (click, click,
   // dblclick, in that order), so a naive click handler would replay the
   // reveal twice before the spin ever got a chance to run. Hold each click
-  // for the standard double-click window and only act on it if a second
-  // click doesn't arrive to promote it to a double-click instead.
+  // for a double-click window (500 ms, Windows' default, the longest common
+  // one) and only act on it if a second click doesn't arrive to promote it
+  // to a double-click instead.
   function wireGestures(host, lockup) {
     var clickTimer = null;
     host.addEventListener('click', function () {
@@ -1183,7 +1174,7 @@
       clickTimer = setTimeout(function () {
         clickTimer = null;
         lockup.playDraw();
-      }, 300);
+      }, 500);
     });
     host.addEventListener('dblclick', function () {
       clearTimeout(clickTimer);
@@ -1199,8 +1190,19 @@
   }
 
   function setupMarkCard() {
+    // Under reduced motion neither gesture shows anything: the lockups
+    // become labelled pictures, with no gestures and no hint about them.
+    if (REDUCED_MOTION) {
+      ['lockup-light', 'lockup-dark'].forEach(function (id) {
+        var host = document.getElementById(id);
+        host.setAttribute('role', 'img');
+        host.removeAttribute('tabindex');
+      });
+      document.getElementById('lockup-hint').hidden = true;
+    }
     var lightLockup = setupLockup(document.getElementById('lockup-light'), false);
     var darkLockup = setupLockup(document.getElementById('lockup-dark'), true);
+    if (REDUCED_MOTION) return;
     wireGestures(document.getElementById('lockup-light'), lightLockup);
     wireGestures(document.getElementById('lockup-dark'), darkLockup);
   }

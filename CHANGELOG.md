@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/21 00:16:15.093132
++ Revised: 	2026/12/21 02:21:10.250795
 -->
 
 # Changelog
@@ -13,18 +13,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- timtapper brought up to date with its 2.4.0 release: the crowned-card
-  champion logo replaces the old chart icon on the portal tile and the
-  download page ([public/icons/timtapper.svg](public/icons/timtapper.svg),
-  copied from the app's `packaging/icons/logo.svg`), the tile and browser
-  button take the app's blue `#1f7fd6`, "Open in browser" goes straight to
-  `timtapper.breren.com`, the Windows button fetches the per-user installer
-  (`-windows-x86_64-setup.exe`; the old `-windows-x64.zip` asset is gone),
-  and the screenshots are the app's current ones, in light and dark,
-  following the page's theme.
-
 ### Added
 
 - [TODO.md](TODO.md) backlog, linked from
@@ -35,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   to a new download page at `breren.com/avalio-lite/`
   ([public/avalio-lite/index.html](public/avalio-lite/index.html)): a
   Windows installer button and a secondary portable-version button, both
-  resolved to the latest GitHub release's `-setup.exe`/`-portable.exe`
+  resolved to the latest GitHub release's `-windows-x86_64-setup.exe`/`-portable.exe`
   assets at load time (falling back to the releases page), a notes box on
   the app's languages, the licence key it needs and the SmartScreen
   warning, source
@@ -77,73 +65,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - GitLab Pages deployment via [.gitlab-ci.yml](.gitlab-ci.yml) (`pages`
   job, publishes `public/` on `main`) and a Codeberg Pages `pages`
-  branch (a `git subtree split --prefix=public` of `main`, kept in sync
-  on push) — `public/` was previously only actually served live via
+  branch (a Forgejo Actions job copies `public/` onto an orphan `pages`
+  branch on every push to `main` that changes `public/`) — `public/` was previously only actually served live via
   GitHub Pages, with GitLab/Codeberg holding mirrored source only.
-
-### Changed
-
-- Enlarged the light/dark logo lockup frames on the About page
-  (`public/about/index.html`) from 88px to 176px (140px as an
-  intermediate step).
-
-### Fixed
-
-- `public/about/index.html`: the header mark and the light/dark mark-card
-  lockups each fetched the same three icon SVGs independently (once per
-  lockup instance, plus once more for the header) — 7 network requests
-  for 3 unique files, all issued with `cache: 'no-store'`, bypassing the
-  browser's HTTP cache on every load. Added a memoized `fetchSvgText()`
-  helper so each file is fetched once and shared, and dropped
-  `no-store` from icon fetches in both `public/index.html` and
-  `public/about/index.html` (the `links.toml`/`translations.toml`
-  fetches keep it, since that content should always be fresh). Fixes
-  slow first loads of the home and About pages.
-
-- `public/about/index.html`: double-clicking either lockup to spin it
-  replayed `breren-logo-spin.svg`'s `.enter` entrance animation (a 0.6s
-  scale/fade-in meant for the mark's *first* reveal) from scratch every
-  time, since the full SVG markup — including that class — gets
-  re-inserted fresh on each spin. That read as a flick/pop before the
-  rotation itself got going, on both the light and dark tile. The
-  injected spin override now disables `.enter` and zeroes the
-  rotations' matching 0.6s sync delay, so the spin starts immediately
-  instead.
-
-- `public/icons/breren-logo-spin.svg`: the drop shadow (`feDropShadow`)
-  sat on the same group as the continuously-rotating pieces, which made
-  the browser re-run the (largely software) filter pass every
-  animation frame just to keep the shadow attached to the spin — that
-  read as low-fps/janky. Chasing that through a static shadow duplicate
-  and a hand-built shadow-only filter each fixed one artifact but
-  surfaced another (a black smear where the duplicate wasn't covered by
-  the animated foreground, a linearRGB color tint, an offset halo
-  bleeding color into the gaps between ramparts) — removed the drop
-  shadow entirely instead of continuing to chase filter edge cases.
-  Each rampart's existing light-catching gradient already gives it
-  depth without one, and with no filter anywhere in the file the spin
-  is plain CSS transforms the whole way through, so it's
-  GPU-composited and can't go janky either. Ramparts keep their
-  original hand-drawn contour throughout.
-
-- Moved everything actually served at breren.com (`index.html`,
-  `about/`, `licenses/`, `vitralis/`, `common.css`/`common.js`,
-  `icons/`, `links.toml`, `translations.toml`, `CNAME`, `.nojekyll`)
-  under a new `public/` folder, leaving only repo-meta files (this
-  changelog, `README.md`, `docs/`, the license text, ...) at the top
-  level. GitHub Pages' classic branch-deploy source can only publish
-  from `/` or `/docs`, not an arbitrary folder name, so
-  `.github/workflows/deploy-pages.yml` now publishes `public/` on every
-  push to `main` instead — the Pages source setting was switched from
-  "deploy from a branch" to "GitHub Actions" to match. Public URLs
-  (breren.com/about, breren.com/licenses/pbl, breren.com/vitralis)
-  are unchanged.
-
-### Added
 
 - `about/index.html` — the mark card shows the static mark at rest on
   both a fixed light and a fixed dark ground side by side, each larger
-  (148px) and forced to that ground's colors regardless of the page's
+  (176px) and forced to that ground's colors regardless of the page's
   own theme toggle or the OS preference. Click either to replay the
   draw-in reveal; double-click to spin it once — `breren-logo-spin.svg`'s
   four independently-timed pieces (16s/8s/4s/8s) are forced to complete
@@ -206,8 +134,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `icons/breren-logo-spin.svg` — standalone spinning variant of the
   breren mark for use as a loading indicator: the three ramparts
   rotate in place (alternating direction, doubling speed inward), the
-  outer huts orbit the fixed center hut, plus a soft drop shadow,
-  light-catching gradients, and a scale/fade entrance.
+  outer huts orbit the fixed center hut, with light-catching gradients
+  and a scale/fade entrance (the drop shadow it first had was dropped).
 
 - Tile icons can now be an image path (svg/png/jpg/webp/gif) instead of
   only an emoji glyph; the renderer swaps in an `<img>` when `icon`
@@ -237,10 +165,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- timtapper brought up to date with its 2.4.0 release: the crowned-card
+  champion logo replaces the old chart icon on the portal tile and the
+  download page ([public/icons/timtapper.svg](public/icons/timtapper.svg),
+  copied from the app's `packaging/icons/logo.svg`), the tile takes the
+  app's blue `#1f7fd6`, "Open in browser" goes straight to
+  `timtapper.breren.com`, the Windows button fetches the per-user installer
+  (`-windows-x86_64-setup.exe`; the old `-windows-x64.zip` asset is gone),
+  and the screenshots are the app's current ones, in light and dark,
+  following the page's theme.
+- timtapper's download page gains a portable Windows button
+  (`-windows-x86_64-portable.exe`) next to the installer, like avalio lite's.
+- Colours reach WCAG AA contrast: light-theme muted text `#665c54`
+  (was `#7c6f64`, 3.6:1 on cards), light accent `#a63703` (was `#d65d0e`,
+  3.4:1 under the download buttons' text), dark muted text `#bdae93`
+  (was `#a89984`), timtapper's "Open in browser" blue `#1a70bf`; the
+  selected language shows in bold body text with an accent bar instead of
+  orange on a tinted background, and keyboard focus in the menu has an
+  outline; avalio lite's button hints lost the transparency that dropped
+  them under 4.5:1.
+- The language picker follows the WAI-ARIA menu-button pattern: arrow
+  keys, Home/End and Escape, focus moves into the menu when it opens, and
+  it closes when focus leaves it.
+- Shared page plumbing moved into `public/common.js`
+  (`BrerenCommon.createPage`, `fetchWithTimeout`, `resolveLatestRelease`):
+  every page had its own copy of the translator, language switching,
+  back-button refresh and release lookup. The vitralis and licence wrapper
+  pages reuse its language/theme detection instead of a copied list.
+- Every fetch has a 10 s limit, body included, and checks the HTTP status; failures are
+  logged instead of swallowed, and a failed logo fetch on the About page
+  is tried again from the next click rather than cached.
+- Links to the licence page are relative, so they also work on the
+  GitLab and Codeberg Pages mirrors' project-path URLs.
+- GitHub Pages workflow: actions pinned to commit hashes, and a new
+  deploy waits for a running one instead of cancelling it.
+
+- Enlarged the light/dark logo lockup frames on the About page
+  (`public/about/index.html`) from 88px to 176px (140px as an
+  intermediate step).
+
 - Tiles pointing to a same-origin URL (e.g. the Vitralis tile, served
   from `breren.com/vitralis`) now open in the same tab instead of a
-  new one; only cross-origin tiles still open in a new tab.
-- The header mark now redraws its animation on click (inlined as SVG
+  new one (breren.com-family subdomains later joined them; other sites
+  still open in a new tab).
+- The home page's header mark now redraws its animation on click (inlined as SVG
   instead of an `<img>` so the animation can be restarted); it ignores
   further clicks until the redraw finishes.
 - Tyche's tile now uses its actual app logo (`icons/tyche.svg`) instead
@@ -250,7 +218,104 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   details and other-project references, keeping only facts about Breren
   itself.
 
+### Removed
+
+- The page footer ("Edit links.toml to change these tiles — no other
+  file needs to change") — dropped its markup, styling, and all 25
+  per-language strings.
+
 ### Fixed
+
+- Codeberg Pages never updated: the deploy job's `mv public/* .` left
+  `.nojekyll` behind, so `rmdir public` failed before the push.
+- `<html lang>` now follows the chosen language on the home and About
+  pages (it stayed `gl`), and the picker's label is right again after
+  returning with the back button.
+- The header logo follows the page's light/dark toggle instead of only
+  the OS setting.
+- Logo button labels ("Redraw the logo", "Go to the home page") are
+  translated into all 25 languages instead of fixed English.
+- avalio lite's download buttons fetch the `-windows-x86_64-` assets; the
+  shorter suffixes also matched the old-named copies still in the release.
+- The theme button's label follows a language change; the download pages'
+  search description is translated; "protocelta" spelt right in gl/es.
+- The language menu works with a mouse in Safari and macOS Firefox, where
+  clicked buttons don't take focus.
+- Reconstructed roots (*bher-*, *brigā*) show in italics on the About
+  page, in italics with the leading asterisk kept, instead of plain text
+  wrapped in asterisks.
+- Tiles' `?theme=` hand-off follows a theme change made on the page;
+  pages follow the OS light/dark setting live until a theme is picked, and
+  scrollbars and form controls follow the picked theme.
+- The About page's header logo is a real link home; the home page's logo
+  only becomes a button once it has loaded; the spin does nothing (instead
+  of blocking clicks for 16 s) under reduced motion.
+- Translation slips: Korean particle spacing, German quotation marks and
+  possessive, a Russian verb, Turkish vowel harmony, and an English full
+  stop appended to every language's load-error message.
+- Under reduced motion the logos are plain pictures, not buttons that do
+  nothing; the About lockups are named by their ground ("Redraw the logo —
+  Light"), and a slow double-click (up to 500 ms) spins instead of drawing.
+- The language menu's trigger closes an open menu in Safari instead of
+  reopening it.
+- Galician and Korean wording slips on the About page.
+- Closing the language menu from its button keeps keyboard focus on the
+  button; the hand cursor only shows on logos that are working controls.
+- Same-origin tiles (`breren.com/vitralis`) no longer get `?lang=&theme=`
+  appended: they already share the visitor's settings.
+- Docs: README's `translations.toml` link, where the language list lives,
+  and which forges deploy; CONTRIBUTING names the changelog and
+  translation rules.
+
+- `public/about/index.html`: the header mark and the light/dark mark-card
+  lockups each fetched the same three icon SVGs independently (once per
+  lockup instance, plus once more for the header) — 7 network requests
+  for 3 unique files, all issued with `cache: 'no-store'`, bypassing the
+  browser's HTTP cache on every load. Added a memoized `fetchSvgText()`
+  helper so each file is fetched once and shared, and dropped
+  `no-store` from icon fetches in both `public/index.html` and
+  `public/about/index.html` (the `links.toml`/`translations.toml`
+  fetches keep it, since that content should always be fresh). Fixes
+  slow first loads of the home and About pages.
+
+- `public/about/index.html`: double-clicking either lockup to spin it
+  replayed `breren-logo-spin.svg`'s `.enter` entrance animation (a 0.6s
+  scale/fade-in meant for the mark's *first* reveal) from scratch every
+  time, since the full SVG markup — including that class — gets
+  re-inserted fresh on each spin. That read as a flick/pop before the
+  rotation itself got going, on both the light and dark tile. The
+  injected spin override now disables `.enter` and zeroes the
+  rotations' matching 0.6s sync delay, so the spin starts immediately
+  instead.
+
+- `public/icons/breren-logo-spin.svg`: the drop shadow (`feDropShadow`)
+  sat on the same group as the continuously-rotating pieces, which made
+  the browser re-run the (largely software) filter pass every
+  animation frame just to keep the shadow attached to the spin — that
+  read as low-fps/janky. Chasing that through a static shadow duplicate
+  and a hand-built shadow-only filter each fixed one artifact but
+  surfaced another (a black smear where the duplicate wasn't covered by
+  the animated foreground, a linearRGB color tint, an offset halo
+  bleeding color into the gaps between ramparts) — removed the drop
+  shadow entirely instead of continuing to chase filter edge cases.
+  Each rampart's existing light-catching gradient already gives it
+  depth without one, and with no filter anywhere in the file the spin
+  is plain CSS transforms the whole way through, so it's
+  GPU-composited and can't go janky either. Ramparts keep their
+  original hand-drawn contour throughout.
+
+- Moved everything actually served at breren.com (`index.html`,
+  `about/`, `licenses/`, `vitralis/`, `common.css`/`common.js`,
+  `icons/`, `links.toml`, `translations.toml`, `CNAME`, `.nojekyll`)
+  under a new `public/` folder, leaving only repo-meta files (this
+  changelog, `README.md`, `docs/`, the license text, ...) at the top
+  level. GitHub Pages' classic branch-deploy source can only publish
+  from `/` or `/docs`, not an arbitrary folder name, so
+  `.github/workflows/deploy-pages.yml` now publishes `public/` on every
+  push to `main` that changes it instead — the Pages source setting was switched from
+  "deploy from a branch" to "GitHub Actions" to match. Public URLs
+  (breren.com/about, breren.com/licenses/pbl, breren.com/vitralis)
+  are unchanged.
 
 - `icons/breren-logo-spin.svg` — reduced the drop-shadow's blur radius
   (`stdDeviation` 4 → 1.5) and filter region; at the mark's spinning
@@ -268,9 +333,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Language picker flags now render as inline SVGs instead of Unicode
   regional-indicator emoji, which several platforms/fonts (notably
   Windows) fail to compose into flag glyphs.
-
-### Removed
-
-- The page footer ("Edit links.toml to change these tiles — no other
-  file needs to change") — dropped its markup, styling, and all 25
-  per-language strings.

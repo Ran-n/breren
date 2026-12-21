@@ -1,8 +1,8 @@
-[//]: # ( ---------------------------------------------------------------------- )
-[//]: # (+ Authors: 	Ran# <ran.hash@proton.me> )
-[//]: # (+ Created: 	2026/07/21 16:57:59.741855 )
-[//]: # (+ Revised: 	2026/11/11 11:25:52.142120 )
-[//]: # ( ---------------------------------------------------------------------- )
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/07/21 16:57:59.741855
++ Revised: 	2026/12/21 01:03:18.203102
+-->
 
 Thank you for your interest in contributing.
 
@@ -55,7 +55,12 @@ Open an issue with:
 5. Open a pull request against `main`
 6. Describe why the change is needed, not just what it does
 
-Keep one concern per pull request.
+Keep one concern per pull request. In the same commit as the change:
+
+- add a line to `CHANGELOG.md` under `[Unreleased]`;
+- give every user-facing text a translation in all 25 languages (each
+  page's `STRINGS`, `COMMON_STRINGS` in `public/common.js`, and
+  `public/translations.toml` for tiles), so no language falls back.
 
 ---
 

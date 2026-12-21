@@ -73,9 +73,18 @@
     color: var(--bg);
   }
   .btn-browser {
-    background: #1f7fd6;
+    background: #1a70bf; /* timtapper's blue, darkened to 5.1:1 under white text */
     color: #ffffff;
   }
+  .btn-md {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    color: var(--fg);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-md:hover { border-color: var(--accent); }
+  .cta-row-secondary { margin-bottom: 1rem; }
   .btn-sm {
     padding: 0.35rem 0.7rem;
     font-size: 0.78rem;
@@ -130,12 +139,12 @@
   <a class="home-link" id="home-link" href="../"></a>
   <div class="toolbar">
     <div class="lang-picker">
-      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
         <span class="flag" id="lang-trigger-flag"></span>
         <span id="lang-trigger-name"></span>
-        <span class="chevron">▾</span>
+        <span class="chevron" aria-hidden="true">▾</span>
       </button>
-      <ul class="lang-menu" id="lang-menu" role="listbox" hidden></ul>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
     </div>
     <button class="theme-btn" id="theme-toggle" type="button"></button>
   </div>
@@ -154,6 +163,12 @@
     <a class="btn btn-lg btn-download" id="dl-windows" href="https://github.com/Ran-n/timtapper/releases/latest">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45Zm10.95-1.5L24 0v11.4H10.95V1.95ZM0 12.6h9.75v9.45L0 20.7v-8.1Zm10.95 0H24V24l-13.05-1.8V12.6Z"/></svg>
       <span id="dl-windows-label"></span>
+    </a>
+  </div>
+  <div class="cta-row cta-row-secondary">
+    <a class="btn btn-md" id="dl-portable" href="https://github.com/Ran-n/timtapper/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="13" rx="1.5"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><path d="M10 6h1M13 6h1"/></svg>
+      <span id="dl-portable-label"></span>
     </a>
   </div>
   <div class="cta-row cta-row-primary">
@@ -192,14 +207,13 @@
   <footer>
     <a id="home-link-2" href="../"></a>
     <span class="footer-sep">·</span>
-    <a id="license-link" href="/licenses/pbl">PayBack License (PBL) 2.0</a>
+    <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.0</a>
   </footer>
 </main>
 <script src="../common.js"></script>
 <script>
 (function () {
   var REPO = 'Ran-n/timtapper';
-  var RELEASES_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
   // The web build's address. Like tyche.breren.com it gets the visitor's
   // lang/theme via ?lang=&theme=.
   var WEB_APP_URL = 'https://timtapper.breren.com/';
@@ -207,7 +221,11 @@
   // versioned, e.g. timtapper-2.4.0-universal.apk, so they're resolved
   // from the latest release at runtime; until then the buttons point at
   // the releases/latest page, which is also the fallback on failure).
-  var ASSET_SUFFIX = { 'dl-android': '-universal.apk', 'dl-windows': '-windows-x86_64-setup.exe' };
+  var ASSET_SUFFIX = {
+    'dl-android': '-universal.apk',
+    'dl-windows': '-windows-x86_64-setup.exe',
+    'dl-portable': '-windows-x86_64-portable.exe'
+  };
 
   var STRINGS = {
     gl: {
@@ -216,6 +234,7 @@
       intro: 'Anota cada rolda, consulta os teus enfrontamentos e comparte os resultados. Sen contas nin servidor: todo funciona sen conexión.',
       dlAndroid: 'Descargar para Android',
       dlWindows: 'Descargar para Windows',
+      dlPortable: 'Versión portátil',
       openBrowser: 'Abrir no navegador',
       browserNote: 'Funciona en calquera navegador, iPhone incluído.',
       srcGithub: 'Código en GitHub',
@@ -233,6 +252,7 @@
       intro: 'Log every round, see your matchups, share your results. No accounts, no server: everything works offline.',
       dlAndroid: 'Download for Android',
       dlWindows: 'Download for Windows',
+      dlPortable: 'Portable version',
       openBrowser: 'Open in browser',
       browserNote: 'Runs in any browser, iPhones included.',
       srcGithub: 'Source on GitHub',
@@ -250,6 +270,7 @@
       intro: 'Notu ĉiun rondon, vidu viajn kontraŭulojn, kunhavigu viajn rezultojn. Sen kontoj, sen servilo: ĉio funkcias senrete.',
       dlAndroid: 'Elŝuti por Android',
       dlWindows: 'Elŝuti por Windows',
+      dlPortable: 'Portebla versio',
       openBrowser: 'Malfermi en retumilo',
       browserNote: 'Funkcias en iu ajn retumilo, ankaŭ en iPhone.',
       srcGithub: 'Fontkodo ĉe GitHub',
@@ -267,6 +288,7 @@
       intro: 'Anota cada ronda, consulta tus enfrentamientos y comparte tus resultados. Sin cuentas ni servidor: todo funciona sin conexión.',
       dlAndroid: 'Descargar para Android',
       dlWindows: 'Descargar para Windows',
+      dlPortable: 'Versión portátil',
       openBrowser: 'Abrir en el navegador',
       browserNote: 'Funciona en cualquier navegador, iPhone incluido.',
       srcGithub: 'Código en GitHub',
@@ -284,6 +306,7 @@
       intro: 'Notez chaque ronde, consultez vos matchups, partagez vos résultats. Ni compte ni serveur : tout fonctionne hors ligne.',
       dlAndroid: 'Télécharger pour Android',
       dlWindows: 'Télécharger pour Windows',
+      dlPortable: 'Version portable',
       openBrowser: 'Ouvrir dans le navigateur',
       browserNote: 'Fonctionne dans tout navigateur, iPhone compris.',
       srcGithub: 'Code source sur GitHub',
@@ -301,6 +324,7 @@
       intro: 'Regista cada ronda, vê os teus confrontos e partilha os resultados. Sem contas nem servidor: tudo funciona offline.',
       dlAndroid: 'Transferir para Android',
       dlWindows: 'Transferir para Windows',
+      dlPortable: 'Versão portátil',
       openBrowser: 'Abrir no navegador',
       browserNote: 'Funciona em qualquer navegador, incluindo iPhone.',
       srcGithub: 'Código no GitHub',
@@ -318,6 +342,7 @@
       intro: 'Erfasse jede Runde, sieh deine Matchups, teile deine Ergebnisse. Kein Konto, kein Server: alles funktioniert offline.',
       dlAndroid: 'Für Android herunterladen',
       dlWindows: 'Für Windows herunterladen',
+      dlPortable: 'Portable Version',
       openBrowser: 'Im Browser öffnen',
       browserNote: 'Läuft in jedem Browser, auch auf dem iPhone.',
       srcGithub: 'Quellcode auf GitHub',
@@ -335,6 +360,7 @@
       intro: 'Annota ogni turno, guarda i tuoi matchup, condividi i risultati. Niente account né server: tutto funziona offline.',
       dlAndroid: 'Scarica per Android',
       dlWindows: 'Scarica per Windows',
+      dlPortable: 'Versione portatile',
       openBrowser: 'Apri nel browser',
       browserNote: 'Funziona in qualsiasi browser, iPhone compreso.',
       srcGithub: 'Codice su GitHub',
@@ -352,6 +378,7 @@
       intro: 'Записывайте каждый раунд, смотрите статистику против соперников, делитесь результатами. Без аккаунтов и сервера: всё работает офлайн.',
       dlAndroid: 'Скачать для Android',
       dlWindows: 'Скачать для Windows',
+      dlPortable: 'Портативная версия',
       openBrowser: 'Открыть в браузере',
       browserNote: 'Работает в любом браузере, включая iPhone.',
       srcGithub: 'Исходный код на GitHub',
@@ -369,6 +396,7 @@
       intro: '记录每一轮,查看对阵数据,分享你的战绩。无需账号,无需服务器:完全离线运行。',
       dlAndroid: '下载 Android 版',
       dlWindows: '下载 Windows 版',
+      dlPortable: '便携版',
       openBrowser: '在浏览器中打开',
       browserNote: '可在任何浏览器中运行,包括 iPhone。',
       srcGithub: '在 GitHub 上查看源代码',
@@ -386,6 +414,7 @@
       intro: '毎ラウンドを記録し、対面ごとの成績を確認し、結果をシェア。アカウントもサーバーも不要で、すべてオフラインで動作します。',
       dlAndroid: 'Android 版をダウンロード',
       dlWindows: 'Windows 版をダウンロード',
+      dlPortable: 'ポータブル版',
       openBrowser: 'ブラウザで開く',
       browserNote: 'iPhone を含むあらゆるブラウザで動作します。',
       srcGithub: 'GitHub でソースを見る',
@@ -403,6 +432,7 @@
       intro: '모든 라운드를 기록하고, 상대별 전적을 보고, 결과를 공유하세요. 계정도 서버도 없이 모두 오프라인으로 작동합니다.',
       dlAndroid: 'Android용 다운로드',
       dlWindows: 'Windows용 다운로드',
+      dlPortable: '포터블 버전',
       openBrowser: '브라우저에서 열기',
       browserNote: 'iPhone을 포함한 모든 브라우저에서 실행됩니다.',
       srcGithub: 'GitHub에서 소스 보기',
@@ -420,6 +450,7 @@
       intro: 'سجّل كل جولة، واطّلع على نتائجك أمام كل خصم، وشارك نتائجك. بلا حسابات ولا خادم: كل شيء يعمل دون اتصال.',
       dlAndroid: 'تنزيل لنظام Android',
       dlWindows: 'تنزيل لنظام Windows',
+      dlPortable: 'النسخة المحمولة',
       openBrowser: 'فتح في المتصفح',
       browserNote: 'يعمل في أي متصفح، بما في ذلك iPhone.',
       srcGithub: 'الشيفرة على GitHub',
@@ -437,6 +468,7 @@
       intro: 'हर राउंड दर्ज करें, अपने मुकाबले देखें, अपने नतीजे साझा करें। न खाता, न सर्वर: सब कुछ ऑफ़लाइन चलता है।',
       dlAndroid: 'Android के लिए डाउनलोड करें',
       dlWindows: 'Windows के लिए डाउनलोड करें',
+      dlPortable: 'पोर्टेबल संस्करण',
       openBrowser: 'ब्राउज़र में खोलें',
       browserNote: 'किसी भी ब्राउज़र में चलता है, iPhone सहित।',
       srcGithub: 'GitHub पर सोर्स',
@@ -454,6 +486,7 @@
       intro: 'প্রতিটি রাউন্ড লিখে রাখুন, প্রতিপক্ষভিত্তিক ফল দেখুন, ফলাফল শেয়ার করুন। কোনো অ্যাকাউন্ট বা সার্ভার নেই: সবকিছু অফলাইনে চলে।',
       dlAndroid: 'Android-এর জন্য ডাউনলোড করুন',
       dlWindows: 'Windows-এর জন্য ডাউনলোড করুন',
+      dlPortable: 'পোর্টেবল সংস্করণ',
       openBrowser: 'ব্রাউজারে খুলুন',
       browserNote: 'iPhone সহ যেকোনো ব্রাউজারে চলে।',
       srcGithub: 'GitHub-এ সোর্স',
@@ -471,6 +504,7 @@
       intro: 'ہر راؤنڈ درج کریں، اپنے مقابلے دیکھیں، اپنے نتائج شیئر کریں۔ نہ اکاؤنٹ، نہ سرور: سب کچھ آف لائن چلتا ہے۔',
       dlAndroid: 'Android کے لیے ڈاؤن لوڈ کریں',
       dlWindows: 'Windows کے لیے ڈاؤن لوڈ کریں',
+      dlPortable: 'پورٹیبل ورژن',
       openBrowser: 'براؤزر میں کھولیں',
       browserNote: 'کسی بھی براؤزر میں چلتا ہے، iPhone سمیت۔',
       srcGithub: 'GitHub پر سورس',
@@ -488,6 +522,7 @@
       intro: 'هر دور را ثبت کنید، نتایج خود را در برابر هر حریف ببینید و نتایج را به اشتراک بگذارید. بدون حساب و بدون سرور: همه‌چیز آفلاین کار می‌کند.',
       dlAndroid: 'دانلود برای Android',
       dlWindows: 'دانلود برای Windows',
+      dlPortable: 'نسخهٔ قابل‌حمل',
       openBrowser: 'باز کردن در مرورگر',
       browserNote: 'در هر مرورگری اجرا می‌شود، از جمله iPhone.',
       srcGithub: 'کد منبع در GitHub',
@@ -505,6 +540,7 @@
       intro: 'Her turu kaydet, eşleşmelerini gör, sonuçlarını paylaş. Hesap yok, sunucu yok: her şey çevrimdışı çalışır.',
       dlAndroid: 'Android için indir',
       dlWindows: 'Windows için indir',
+      dlPortable: 'Taşınabilir sürüm',
       openBrowser: 'Tarayıcıda aç',
       browserNote: 'iPhone dahil her tarayıcıda çalışır.',
       srcGithub: 'GitHub’da kaynak kod',
@@ -522,6 +558,7 @@
       intro: 'Ghi lại từng vòng, xem thành tích theo đối thủ, chia sẻ kết quả. Không tài khoản, không máy chủ: mọi thứ chạy ngoại tuyến.',
       dlAndroid: 'Tải về cho Android',
       dlWindows: 'Tải về cho Windows',
+      dlPortable: 'Bản di động',
       openBrowser: 'Mở trong trình duyệt',
       browserNote: 'Chạy trên mọi trình duyệt, kể cả iPhone.',
       srcGithub: 'Mã nguồn trên GitHub',
@@ -539,6 +576,7 @@
       intro: 'Catat setiap ronde, lihat hasil melawan tiap lawan, bagikan hasilmu. Tanpa akun, tanpa server: semuanya berjalan offline.',
       dlAndroid: 'Unduh untuk Android',
       dlWindows: 'Unduh untuk Windows',
+      dlPortable: 'Versi portabel',
       openBrowser: 'Buka di browser',
       browserNote: 'Berjalan di browser apa pun, termasuk iPhone.',
       srcGithub: 'Kode sumber di GitHub',
@@ -556,6 +594,7 @@
       intro: 'บันทึกทุกรอบ ดูผลการเจอกับคู่แข่งแต่ละแบบ และแชร์ผลการแข่งขัน ไม่ต้องมีบัญชีหรือเซิร์ฟเวอร์ ทุกอย่างทำงานแบบออฟไลน์',
       dlAndroid: 'ดาวน์โหลดสำหรับ Android',
       dlWindows: 'ดาวน์โหลดสำหรับ Windows',
+      dlPortable: 'เวอร์ชันพกพา',
       openBrowser: 'เปิดในเบราว์เซอร์',
       browserNote: 'ใช้งานได้ในทุกเบราว์เซอร์ รวมถึง iPhone',
       srcGithub: 'ซอร์สโค้ดบน GitHub',
@@ -573,6 +612,7 @@
       intro: 'Rekodi kila raundi, ona matokeo dhidi ya kila mpinzani, shiriki matokeo yako. Hakuna akaunti wala seva: kila kitu hufanya kazi nje ya mtandao.',
       dlAndroid: 'Pakua kwa Android',
       dlWindows: 'Pakua kwa Windows',
+      dlPortable: 'Toleo linalobebeka',
       openBrowser: 'Fungua kwenye kivinjari',
       browserNote: 'Hufanya kazi kwenye kivinjari chochote, pamoja na iPhone.',
       srcGithub: 'Msimbo kwenye GitHub',
@@ -590,6 +630,7 @@
       intro: 'ప్రతి రౌండ్‌ను నమోదు చేయండి, ప్రత్యర్థుల వారీగా ఫలితాలు చూడండి, మీ ఫలితాలను పంచుకోండి. ఖాతా లేదు, సర్వర్ లేదు: అంతా ఆఫ్‌లైన్‌లో పనిచేస్తుంది.',
       dlAndroid: 'Android కోసం డౌన్‌లోడ్ చేయండి',
       dlWindows: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
+      dlPortable: 'పోర్టబుల్ వెర్షన్',
       openBrowser: 'బ్రౌజర్‌లో తెరవండి',
       browserNote: 'iPhone తో సహా ఏ బ్రౌజర్‌లోనైనా పనిచేస్తుంది.',
       srcGithub: 'GitHub లో సోర్స్',
@@ -607,6 +648,7 @@
       intro: 'ஒவ்வொரு சுற்றையும் பதிவு செய்யுங்கள், எதிராளிகள் வாரியான முடிவுகளைப் பாருங்கள், உங்கள் முடிவுகளைப் பகிருங்கள். கணக்கு இல்லை, சர்வர் இல்லை: அனைத்தும் ஆஃப்லைனில் இயங்கும்.',
       dlAndroid: 'Android-க்கு பதிவிறக்கு',
       dlWindows: 'Windows-க்கு பதிவிறக்கு',
+      dlPortable: 'கையடக்கப் பதிப்பு',
       openBrowser: 'உலாவியில் திற',
       browserNote: 'iPhone உட்பட எந்த உலாவியிலும் இயங்கும்.',
       srcGithub: 'GitHub-இல் மூலக் குறியீடு',
@@ -624,6 +666,7 @@
       intro: 'ਹਰ ਰਾਊਂਡ ਦਰਜ ਕਰੋ, ਆਪਣੇ ਮੁਕਾਬਲੇ ਵੇਖੋ, ਆਪਣੇ ਨਤੀਜੇ ਸਾਂਝੇ ਕਰੋ। ਨਾ ਖਾਤਾ, ਨਾ ਸਰਵਰ: ਸਭ ਕੁਝ ਔਫਲਾਈਨ ਚੱਲਦਾ ਹੈ।',
       dlAndroid: 'Android ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
       dlWindows: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
+      dlPortable: 'ਪੋਰਟੇਬਲ ਵਰਜਨ',
       openBrowser: 'ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ',
       browserNote: 'iPhone ਸਮੇਤ ਕਿਸੇ ਵੀ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ।',
       srcGithub: 'GitHub ਉੱਤੇ ਸੋਰਸ',
@@ -637,13 +680,6 @@
     }
   };
 
-  var currentLang;
-
-  function t(key) {
-    var dict = STRINGS[currentLang] || STRINGS.gl;
-    var common = BrerenCommon.COMMON_STRINGS[currentLang] || BrerenCommon.COMMON_STRINGS.gl;
-    return dict[key] || common[key] || STRINGS.gl[key] || BrerenCommon.COMMON_STRINGS.gl[key] || key;
-  }
 
   // Same hand-off as index.html's breren.com-family tiles: a top-level
   // navigation to another origin can't carry a postMessage, so the
@@ -651,24 +687,19 @@
   // is reused rather than opening a new one.
   function updateBrowserLink() {
     var target = new URL(WEB_APP_URL);
-    target.searchParams.set('lang', currentLang);
+    target.searchParams.set('lang', page.lang);
     target.searchParams.set('theme', BrerenCommon.effectiveTheme());
     document.getElementById('open-browser').href = target.toString();
   }
 
-  function selectLang(code) {
-    currentLang = code;
-    localStorage.setItem('breren-lang', code);
-    document.documentElement.lang = code;
-    BrerenCommon.applyDirection(code);
-    applyTexts();
-  }
 
   function applyTexts() {
     document.title = t('pageTitle');
+    document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
     var ids = {
       'page-tagline': 'tagline', 'page-intro': 'intro', 'home-link': 'backToHome', 'home-link-2': 'backToHome',
-      'dl-android-label': 'dlAndroid', 'dl-windows-label': 'dlWindows', 'open-browser-label': 'openBrowser',
+      'dl-android-label': 'dlAndroid', 'dl-windows-label': 'dlWindows', 'dl-portable-label': 'dlPortable',
+      'open-browser-label': 'openBrowser',
       'browser-note': 'browserNote', 'src-github': 'srcGithub', 'src-gitlab': 'srcGitlab',
       'src-codeberg': 'srcCodeberg', 'all-releases': 'allReleases', 'cap-events': 'capEvents',
       'cap-event': 'capEvent', 'cap-stats': 'capStats', 'cap-picker': 'capPicker'
@@ -679,47 +710,13 @@
     updateBrowserLink();
   }
 
-  function resolveDownloads() {
-    fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) {
-        if (!r.ok) throw new Error('GitHub API answered ' + r.status);
-        return r.json();
-      })
-      .then(function (release) {
-        Object.keys(ASSET_SUFFIX).forEach(function (id) {
-          var asset = (release.assets || []).filter(function (a) {
-            return a.name.slice(-ASSET_SUFFIX[id].length) === ASSET_SUFFIX[id];
-          })[0];
-          if (asset) document.getElementById(id).href = asset.browser_download_url;
-          else console.warn('timtapper: no release asset ending in ' + ASSET_SUFFIX[id] + ' in ' + release.tag_name);
-        });
-        if (release.tag_name) document.getElementById('version-tag').textContent = ' · ' + release.tag_name;
-      })
-      .catch(function (err) {
-        console.warn('timtapper: could not resolve the latest release, download buttons stay on the releases page:', err);
-      });
-  }
-
-  BrerenCommon.applyIncomingPreset();
-  currentLang = BrerenCommon.detectLang();
-  document.documentElement.lang = currentLang;
-
-  BrerenCommon.setupLangPicker(function () { return currentLang; }, selectLang);
-  BrerenCommon.setupThemeToggle(t, updateBrowserLink);
-  BrerenCommon.applyTheme(BrerenCommon.effectiveTheme(), t);
-  BrerenCommon.applyDirection(currentLang);
-  applyTexts();
-  resolveDownloads();
-
-  // Returning via the back button restores this page from the bfcache,
-  // so re-read lang/theme in case they changed on another breren.com page.
-  window.addEventListener('pageshow', function (e) {
-    if (!e.persisted) return;
-    currentLang = BrerenCommon.detectLang();
-    BrerenCommon.applyTheme(BrerenCommon.effectiveTheme(), t);
-    BrerenCommon.applyDirection(currentLang);
-    applyTexts();
+  var page = BrerenCommon.createPage(STRINGS, {
+    applyTexts: applyTexts,
+    onThemeChange: updateBrowserLink
   });
+  var t = page.t;
+  page.start();
+  BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
 })();
 </script>
 </body>

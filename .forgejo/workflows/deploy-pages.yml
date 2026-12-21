@@ -3,7 +3,7 @@ name: Deploy Pages
 # Publishes the `public/` folder as breren.com's Codeberg Pages site.
 # Codeberg Pages serves static content straight from a `pages` branch root
 # (no build step, no arbitrary source folder), so this workflow pushes the
-# contents of public/ there on every push to main, alongside a .domains
+# contents of public/ there on every push to main that changes public/, alongside a .domains
 # file so Codeberg serves it under the breren.com custom domain.
 
 on:
@@ -31,8 +31,10 @@ jobs:
           git reset --hard
           git checkout main -- public
           find . -maxdepth 1 ! -name . ! -name public ! -name .git -exec rm -rf {} +
-          mv public/* .
-          rmdir public
+          # cp -a copies dotfiles too (.nojekyll); `mv public/* .` skipped
+          # them, so `rmdir public` failed and nothing was ever pushed.
+          cp -a public/. .
+          rm -rf public
           cp /tmp/.domains .domains
           rm -f CNAME
 

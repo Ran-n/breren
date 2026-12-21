@@ -1,8 +1,12 @@
 # Translations for categories/items in links.toml, keyed by their `id`.
 # Each table below corresponds to one `id`; fields are `name_<code>` /
-# `description_<code>` for any supported language (see index.html's
-# LANGUAGES list for codes). Missing languages just fall back to the
-# plain `name`/`description` in links.toml — nothing here is required.
+# `description_<code>` for any supported language (see the
+# LANGUAGES list in common.js for codes). Missing languages just fall back
+# to the plain `name`/`description` in links.toml — nothing here is
+# required. Tyche, Vitralis and Life Path are left alone in Latin-script
+# languages; other scripts transliterate Tyche and Vitralis and translate
+# Life Path by meaning (ja/ko transliterate it). timtapper and avalio lite
+# keep their Latin names everywhere, as the apps do.
 
 [get-started]
 name_gl = "Comezar"

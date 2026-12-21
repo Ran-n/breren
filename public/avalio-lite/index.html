@@ -61,7 +61,7 @@
   }
   .btn svg { flex: none; width: 1.25em; height: 1.25em; }
   .btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
-  .btn-hint { font-size: 0.74rem; font-weight: 500; opacity: 0.85; margin-top: 0.1rem; }
+  .btn-hint { font-size: 0.74rem; font-weight: 500; margin-top: 0.1rem; }
   .btn-lg {
     padding: 0.85rem 1.5rem;
     font-size: 1.05rem;
@@ -151,12 +151,12 @@
   <a class="home-link" id="home-link" href="../"></a>
   <div class="toolbar">
     <div class="lang-picker">
-      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
         <span class="flag" id="lang-trigger-flag"></span>
         <span id="lang-trigger-name"></span>
-        <span class="chevron">▾</span>
+        <span class="chevron" aria-hidden="true">▾</span>
       </button>
-      <ul class="lang-menu" id="lang-menu" role="listbox" hidden></ul>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
     </div>
     <button class="theme-btn" id="theme-toggle" type="button"></button>
   </div>
@@ -237,20 +237,22 @@
   <footer>
     <a id="home-link-2" href="../"></a>
     <span class="footer-sep">·</span>
-    <a id="license-link" href="/licenses/pbl">PayBack License (PBL) 2.0</a>
+    <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.0</a>
   </footer>
 </main>
 <script src="../common.js"></script>
 <script>
 (function () {
   var REPO = 'Ran-n/avalio-lite';
-  var RELEASES_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
   // Release asset suffixes behind each download button. The names are
-  // versioned (avalio-lite-0.7.0-setup.exe), so they're resolved from the
+  // versioned (avalio-lite-0.15.0-windows-x86_64-setup.exe), so they're resolved from the
   // latest release at runtime; until then, and on failure, the buttons
   // point at the releases/latest page. The suffixes can't match the
   // .exe.sig/.exe.b3 files published next to each exe.
-  var ASSET_SUFFIX = { 'dl-setup': '-setup.exe', 'dl-portable': '-portable.exe' };
+  var ASSET_SUFFIX = {
+    'dl-setup': '-windows-x86_64-setup.exe',
+    'dl-portable': '-windows-x86_64-portable.exe'
+  };
 
   var STRINGS = {
     gl: {
@@ -780,24 +782,11 @@
     }
   };
 
-  var currentLang;
 
-  function t(key) {
-    var dict = STRINGS[currentLang] || STRINGS.gl;
-    var common = BrerenCommon.COMMON_STRINGS[currentLang] || BrerenCommon.COMMON_STRINGS.gl;
-    return dict[key] || common[key] || STRINGS.gl[key] || BrerenCommon.COMMON_STRINGS.gl[key] || key;
-  }
-
-  function selectLang(code) {
-    currentLang = code;
-    localStorage.setItem('breren-lang', code);
-    document.documentElement.lang = code;
-    BrerenCommon.applyDirection(code);
-    applyTexts();
-  }
 
   function applyTexts() {
     document.title = t('pageTitle');
+    document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
     var ids = {
       'page-tagline': 'tagline', 'page-intro': 'intro', 'home-link': 'backToHome', 'home-link-2': 'backToHome',
       'dl-setup-label': 'dlSetup', 'dl-setup-hint': 'setupHint', 'dl-portable-label': 'dlPortable',
@@ -811,47 +800,12 @@
     });
   }
 
-  function resolveDownloads() {
-    fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) {
-        if (!r.ok) throw new Error('GitHub API answered ' + r.status);
-        return r.json();
-      })
-      .then(function (release) {
-        Object.keys(ASSET_SUFFIX).forEach(function (id) {
-          var asset = (release.assets || []).filter(function (a) {
-            return a.name.slice(-ASSET_SUFFIX[id].length) === ASSET_SUFFIX[id];
-          })[0];
-          if (asset) document.getElementById(id).href = asset.browser_download_url;
-          else console.warn('avalio-lite: no release asset ending in ' + ASSET_SUFFIX[id] + ' in ' + release.tag_name);
-        });
-        if (release.tag_name) document.getElementById('version-tag').textContent = ' · ' + release.tag_name;
-      })
-      .catch(function (err) {
-        console.warn('avalio-lite: could not resolve the latest release, download buttons stay on the releases page:', err);
-      });
-  }
-
-  BrerenCommon.applyIncomingPreset();
-  currentLang = BrerenCommon.detectLang();
-  document.documentElement.lang = currentLang;
-
-  BrerenCommon.setupLangPicker(function () { return currentLang; }, selectLang);
-  BrerenCommon.setupThemeToggle(t);
-  BrerenCommon.applyTheme(BrerenCommon.effectiveTheme(), t);
-  BrerenCommon.applyDirection(currentLang);
-  applyTexts();
-  resolveDownloads();
-
-  // Returning via the back button restores this page from the bfcache,
-  // so re-read lang/theme in case they changed on another breren.com page.
-  window.addEventListener('pageshow', function (e) {
-    if (!e.persisted) return;
-    currentLang = BrerenCommon.detectLang();
-    BrerenCommon.applyTheme(BrerenCommon.effectiveTheme(), t);
-    BrerenCommon.applyDirection(currentLang);
-    applyTexts();
+  var page = BrerenCommon.createPage(STRINGS, {
+    applyTexts: applyTexts
   });
+  var t = page.t;
+  page.start();
+  BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
 })();
 </script>
 </body>

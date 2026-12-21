@@ -9,14 +9,18 @@
 :root {
   color-scheme: light dark;
 }
+/* A theme picked on the page also sets the browser's own parts
+   (scrollbars, form controls) to match, not the OS setting. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 :root, :root[data-theme="light"] {
   --bg: #fbf1c7;        /* gruvbox light bg0 */
   --bg-alt: #f2e5bc;    /* gruvbox light bg0_s */
   --fg: #3c3836;        /* gruvbox light fg1 */
-  --fg-muted: #7c6f64;  /* gruvbox light fg4 */
+  --fg-muted: #665c54;  /* gruvbox light fg3: fg4 is under 4.5:1 on bg1 */
   --card-bg: #ebdbb2;   /* gruvbox light bg1 */
   --card-border: #d5c4a1; /* gruvbox light bg2 */
-  --accent: #d65d0e;    /* gruvbox light orange */
+  --accent: #a63703;    /* gruvbox light faded orange, a shade darker: 4.8:1 on bg1, 5.8:1 with bg0 */
   --shadow: rgba(60, 45, 20, 0.15);
 }
 @media (prefers-color-scheme: dark) {
@@ -24,7 +28,7 @@
     --bg: #282828;        /* gruvbox dark bg0 */
     --bg-alt: #1d2021;    /* gruvbox dark bg0_h */
     --fg: #ebdbb2;        /* gruvbox dark fg1 */
-    --fg-muted: #a89984;  /* gruvbox dark fg4 */
+    --fg-muted: #bdae93;  /* gruvbox dark fg3: fg4 is under 4.5:1 on bg1 */
     --card-bg: #3c3836;   /* gruvbox dark bg1 */
     --card-border: #504945; /* gruvbox dark bg2 */
     --accent: #fe8019;    /* gruvbox dark bright orange */
@@ -32,7 +36,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #282828; --bg-alt: #1d2021; --fg: #ebdbb2; --fg-muted: #a89984;
+  --bg: #282828; --bg-alt: #1d2021; --fg: #ebdbb2; --fg-muted: #bdae93;
   --card-bg: #3c3836; --card-border: #504945; --accent: #fe8019;
   --shadow: rgba(0, 0, 0, 0.45);
 }
@@ -119,9 +123,12 @@ main {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   outline: none;
 }
-.lang-option[aria-selected="true"] {
+.lang-option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lang-option[aria-checked="true"] {
+  /* Bold body text: the accent colour on the tinted selection is under
+     4.5:1 in both themes. */
   font-weight: 700;
-  color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 .flag {
   flex: none;
@@ -158,8 +165,10 @@ header {
   width: 72px;
   height: 72px;
   margin: 0 auto 0.5rem;
-  cursor: pointer;
 }
+/* Only a working control shows the hand: the home mark becomes a button
+   once loaded (never under reduced motion); the About mark is a link. */
+.mark[role="button"], a.mark { cursor: pointer; }
 .mark svg { display: block; width: 100%; height: 100%; }
 .mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 h1 {
@@ -191,3 +200,15 @@ footer a:hover { color: var(--accent); }
 footer .footer-sep {
   margin: 0 0.5rem;
 }
+
+/* The header mark's fetched SVG picks its colours by the OS scheme
+   (@media prefers-color-scheme); these follow the page's own toggle
+   instead, and win on specificity. Same values as the SVG's palettes. */
+html[data-theme="light"] .mark .outer  { stroke: #33302e; }
+html[data-theme="light"] .mark .middle { stroke: #4a4542; }
+html[data-theme="light"] .mark .inner  { stroke: #635d59; }
+html[data-theme="light"] .mark .hut    { fill: #6b4423; }
+html[data-theme="dark"] .mark .outer   { stroke: #b0a696; }
+html[data-theme="dark"] .mark .middle  { stroke: #a39d95; }
+html[data-theme="dark"] .mark .inner   { stroke: #928878; }
+html[data-theme="dark"] .mark .hut     { fill: #c9944f; }

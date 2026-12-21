@@ -1,17 +1,17 @@
 /*
  * Shared toolbar (language picker + theme toggle) and i18n plumbing used by
  * every full page on breren.com (index.html, about/index.html, ...). The
- * thin iframe-wrapper pages (vitralis/, licenses/pbl/) don't need the full
- * toolbar and keep their own tiny inline snippet instead.
+ * thin iframe-wrapper pages (vitralis/, licenses/pbl/) have no toolbar and
+ * use only detectLang()/effectiveTheme() to hand lang/theme to the iframe.
  *
  * Each page must provide this markup:
  *   <div class="lang-picker">
- *     <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+ *     <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
  *       <span class="flag" id="lang-trigger-flag"></span>
  *       <span id="lang-trigger-name"></span>
- *       <span class="chevron">▾</span>
+ *       <span class="chevron" aria-hidden="true">▾</span>
  *     </button>
- *     <ul class="lang-menu" id="lang-menu" role="listbox" hidden></ul>
+ *     <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
  *   </div>
  *   <button class="theme-btn" id="theme-toggle" type="button"></button>
  */
@@ -73,7 +73,6 @@
   var SUPPORTED_LANGS = LANGUAGES.map(function (l) { return l.code; });
   var LANG_BY_CODE = {};
   LANGUAGES.forEach(function (l) { LANG_BY_CODE[l.code] = l; });
-  var RTL_LANGS = ['ar', 'ur', 'fa'];
 
   // Strings every full page needs (toolbar labels, the shared "About"
   // etymology text, the hero tagline). Page-specific strings live in each
@@ -84,8 +83,10 @@
       themeToLight: 'Cambiar a modo claro',
       themeToDark: 'Cambiar a modo escuro',
       aboutTitle: 'Sobre Breren',
-      aboutOrigin: 'Breren combina dúas raíces antigas: o protoindoeuropeo *bher-* — levar, portar, transmitir cara adiante — e o protoceltra *brigā* — unha fortaleza, unha altura desde a que se ve máis lonxe. Xuntas: unha base forte que leva o que importa cara ao futuro.',
-      backToHome: '← Volver a Breren'
+      aboutOrigin: 'Breren combina dúas raíces antigas: o protoindoeuropeo *bher-* — levar, portar, transmitir cara adiante — e o protocelta *brigā* — unha fortaleza, unha altura desde a que se ve máis lonxe. Xuntas: unha base forte que leva o que importa cara ao futuro.',
+      backToHome: '← Volver a Breren',
+      redrawLogo: 'Volver debuxar o logotipo',
+      goHome: 'Ir ao inicio'
     },
     en: {
       tagline: 'A foundation that carries what matters forward.',
@@ -93,7 +94,9 @@
       themeToDark: 'Switch to dark mode',
       aboutTitle: 'About Breren',
       aboutOrigin: 'Breren blends two ancient roots: Proto-Indo-European *bher-* — to carry, to bear, to bring forward — and Proto-Celtic *brigā* — a stronghold, a height from which you can see further. Together: a strong foundation that carries what matters into the future.',
-      backToHome: '← Back to Breren'
+      backToHome: '← Back to Breren',
+      redrawLogo: 'Redraw the logo',
+      goHome: 'Go to the home page'
     },
     eo: {
       tagline: 'Fundamento kiu portas antaŭen tion, kio gravas.',
@@ -101,15 +104,19 @@
       themeToDark: 'Ŝanĝi al malluma reĝimo',
       aboutTitle: 'Pri Breren',
       aboutOrigin: 'Breren kombinas du antikvajn radikojn: la praindeŭropan *bher-* — porti, teni, antaŭenporti — kaj la prakeltan *brigā* — fortikaĵo, alto de kie oni vidas pli malproksimen. Kune: forta fundamento kiu portas antaŭen tion, kio gravas.',
-      backToHome: '← Reen al Breren'
+      backToHome: '← Reen al Breren',
+      redrawLogo: 'Redesegni la emblemon',
+      goHome: 'Iri al la ĉefpaĝo'
     },
     es: {
       tagline: 'Un fundamento que impulsa hacia adelante lo que importa.',
       themeToLight: 'Cambiar a modo claro',
       themeToDark: 'Cambiar a modo oscuro',
       aboutTitle: 'Sobre Breren',
-      aboutOrigin: 'Breren combina dos raíces antiguas: el protoindoeuropeo *bher-* — llevar, portar, transmitir hacia adelante — y el protoceltal *brigā* — una fortaleza, una altura desde la que se ve más lejos. Juntas: una base fuerte que lleva hacia adelante lo que importa.',
-      backToHome: '← Volver a Breren'
+      aboutOrigin: 'Breren combina dos raíces antiguas: el protoindoeuropeo *bher-* — llevar, portar, transmitir hacia adelante — y el protocelta *brigā* — una fortaleza, una altura desde la que se ve más lejos. Juntas: una base fuerte que lleva hacia adelante lo que importa.',
+      backToHome: '← Volver a Breren',
+      redrawLogo: 'Volver a dibujar el logotipo',
+      goHome: 'Ir al inicio'
     },
     fr: {
       tagline: "Une fondation qui fait avancer ce qui compte.",
@@ -117,7 +124,9 @@
       themeToDark: 'Passer en mode sombre',
       aboutTitle: 'À propos de Breren',
       aboutOrigin: "Breren associe deux racines anciennes : le proto-indo-européen *bher-* — porter, transmettre, faire avancer — et le proto-celtique *brigā* — une forteresse, une hauteur d'où l'on voit plus loin. Ensemble : une fondation solide qui fait avancer ce qui compte.",
-      backToHome: '← Retour à Breren'
+      backToHome: '← Retour à Breren',
+      redrawLogo: 'Redessiner le logo',
+      goHome: 'Aller à l\'accueil'
     },
     pt: {
       tagline: 'Uma base que leva adiante o que importa.',
@@ -125,7 +134,9 @@
       themeToDark: 'Mudar para o modo escuro',
       aboutTitle: 'Sobre a Breren',
       aboutOrigin: 'A Breren combina duas raízes antigas: o proto-indo-europeu *bher-* — carregar, levar, transmitir adiante — e o proto-celta *brigā* — uma fortaleza, uma altura de onde se vê mais longe. Juntas: uma base forte que leva adiante o que importa.',
-      backToHome: '← Voltar à Breren'
+      backToHome: '← Voltar à Breren',
+      redrawLogo: 'Voltar a desenhar o logótipo',
+      goHome: 'Ir para o início'
     },
     de: {
       tagline: 'Ein Fundament, das Wichtiges weiterträgt.',
@@ -133,7 +144,9 @@
       themeToDark: 'Zum dunklen Modus wechseln',
       aboutTitle: 'Über Breren',
       aboutOrigin: 'Breren verbindet zwei alte Wurzeln: das urindogermanische *bher-* — tragen, bringen, weitertragen — und das urkeltische *brigā* — eine Festung, eine Anhöhe, von der aus man weiter sieht. Zusammen: ein starkes Fundament, das Wichtiges in die Zukunft trägt.',
-      backToHome: '← Zurück zu Breren'
+      backToHome: '← Zurück zu Breren',
+      redrawLogo: 'Logo neu zeichnen',
+      goHome: 'Zur Startseite'
     },
     it: {
       tagline: 'Una fondazione che porta avanti ciò che conta.',
@@ -141,7 +154,9 @@
       themeToDark: 'Passa alla modalità scura',
       aboutTitle: 'Informazioni su Breren',
       aboutOrigin: "Breren unisce due antiche radici: il proto-indoeuropeo *bher-* — portare, recare, trasmettere in avanti — e il proto-celtico *brigā* — una fortezza, un'altura da cui si vede più lontano. Insieme: una base solida che porta avanti ciò che conta.",
-      backToHome: '← Torna a Breren'
+      backToHome: '← Torna a Breren',
+      redrawLogo: 'Ridisegna il logo',
+      goHome: 'Vai alla home page'
     },
     ru: {
       tagline: 'Основа, которая несёт вперёд то, что важно.',
@@ -149,7 +164,9 @@
       themeToDark: 'Переключиться на тёмную тему',
       aboutTitle: 'О Breren',
       aboutOrigin: 'Breren соединяет два древних корня: праиндоевропейский *bher-* — нести, приносить, передавать вперёд — и пракельтский *brigā* — крепость, возвышенность, с которой видно дальше. Вместе: прочная основа, несущая важное в будущее.',
-      backToHome: '← Назад к Breren'
+      backToHome: '← Назад к Breren',
+      redrawLogo: 'Перерисовать логотип',
+      goHome: 'На главную'
     },
     zh: {
       tagline: '承载重要之物，一路向前的根基。',
@@ -157,7 +174,9 @@
       themeToDark: '切换到深色模式',
       aboutTitle: '关于 Breren',
       aboutOrigin: 'Breren 融合了两个古老的词根:原始印欧语 *bher-*——承载、携带、向前传递——以及原始凯尔特语 *brigā*——堡垒,能看得更远的高地。合而为一:承载重要之物、迈向未来的坚实根基。',
-      backToHome: '← 返回 Breren'
+      backToHome: '← 返回 Breren',
+      redrawLogo: '重新绘制标志',
+      goHome: '前往首页'
     },
     ja: {
       tagline: '大切なものを未来へ運ぶ土台。',
@@ -165,7 +184,9 @@
       themeToDark: 'ダークモードに切り替える',
       aboutTitle: 'Breren について',
       aboutOrigin: 'Brerenは二つの古い語根を組み合わせています。印欧祖語の*bher-*(運ぶ、携える、前へ伝える)と、ケルト祖語の*brigā*(砦、より遠くを見渡せる高台)です。合わせると、大切なものを未来へ運ぶ強固な土台となります。',
-      backToHome: '← Breren に戻る'
+      backToHome: '← Breren に戻る',
+      redrawLogo: 'ロゴを描き直す',
+      goHome: 'ホームへ移動'
     },
     ko: {
       tagline: '중요한 것을 앞으로 나아가게 하는 토대.',
@@ -173,7 +194,9 @@
       themeToDark: '다크 모드로 전환',
       aboutTitle: 'Breren 소개',
       aboutOrigin: 'Breren은 두 가지 고대 어근을 결합합니다. 인도유럽조어 *bher-*(나르다, 짊어지다, 앞으로 전하다)와 켈트조어 *brigā*(요새, 더 멀리 볼 수 있는 높은 곳)입니다. 함께: 중요한 것을 미래로 나르는 튼튼한 토대입니다.',
-      backToHome: '← Breren으로 돌아가기'
+      backToHome: '← Breren으로 돌아가기',
+      redrawLogo: '로고 다시 그리기',
+      goHome: '홈으로 이동'
     },
     ar: {
       tagline: 'أساس يحمل ما يهم إلى الأمام.',
@@ -181,7 +204,9 @@
       themeToDark: 'التبديل إلى الوضع الداكن',
       aboutTitle: 'عن Breren',
       aboutOrigin: 'يجمع اسم Breren بين جذرين قديمين: الجذر الهندي الأوروبي البدائي *bher-* — يحمل، يسند، ينقل إلى الأمام — والجذر السلتي البدائي *brigā* — حصن، مرتفع يُرى منه أبعد. معًا: أساس قوي يحمل ما يهم نحو المستقبل.',
-      backToHome: '← العودة إلى Breren'
+      backToHome: '← العودة إلى Breren',
+      redrawLogo: 'إعادة رسم الشعار',
+      goHome: 'الانتقال إلى الصفحة الرئيسية'
     },
     hi: {
       tagline: 'एक नींव जो ज़रूरी चीज़ों को आगे ले जाती है।',
@@ -189,7 +214,9 @@
       themeToDark: 'डार्क मोड में बदलें',
       aboutTitle: 'Breren के बारे में',
       aboutOrigin: 'Breren दो प्राचीन मूलों को जोड़ता है: प्रोटो-इंडो-यूरोपीय *bher-* — ले जाना, वहन करना, आगे पहुँचाना — और प्रोटो-सेल्टिक *brigā* — एक किला, एक ऊँचाई जहाँ से आगे तक देखा जा सके। साथ में: एक मज़बूत नींव जो ज़रूरी चीज़ों को भविष्य की ओर ले जाती है।',
-      backToHome: '← Breren पर वापस जाएँ'
+      backToHome: '← Breren पर वापस जाएँ',
+      redrawLogo: 'लोगो फिर से बनाएँ',
+      goHome: 'होम पेज पर जाएँ'
     },
     bn: {
       tagline: 'একটি ভিত্তি যা গুরুত্বপূর্ণ জিনিসকে সামনে এগিয়ে নিয়ে যায়।',
@@ -197,7 +224,9 @@
       themeToDark: 'ডার্ক মোডে যান',
       aboutTitle: 'Breren সম্পর্কে',
       aboutOrigin: 'Breren দুটি প্রাচীন মূল একত্রিত করে: প্রোটো-ইন্দো-ইউরোপীয় *bher-* — বহন করা, ধরে রাখা, সামনে এগিয়ে নেওয়া — এবং প্রোটো-কেল্টিক *brigā* — একটি দুর্গ, এমন উচ্চতা যেখান থেকে আরও দূর দেখা যায়। একসাথে: একটি শক্তিশালী ভিত্তি যা গুরুত্বপূর্ণ জিনিসকে ভবিষ্যতের দিকে বহন করে।',
-      backToHome: '← Breren-এ ফিরে যান'
+      backToHome: '← Breren-এ ফিরে যান',
+      redrawLogo: 'লোগো আবার আঁকুন',
+      goHome: 'হোম পেজে যান'
     },
     ur: {
       tagline: 'ایک بنیاد جو اہم چیزوں کو آگے لے کر جاتی ہے۔',
@@ -205,7 +234,9 @@
       themeToDark: 'ڈارک موڈ پر جائیں',
       aboutTitle: 'Breren کے بارے میں',
       aboutOrigin: 'Breren دو قدیم جڑوں کو ملاتا ہے: پروٹو-انڈو-یورپی *bher-* — اٹھانا، لے جانا، آگے پہنچانا — اور پروٹو-سیلٹک *brigā* — ایک قلعہ، ایک بلندی جہاں سے مزید دور دیکھا جا سکے۔ ملا کر: ایک مضبوط بنیاد جو اہم چیزوں کو مستقبل کی طرف لے جاتی ہے۔',
-      backToHome: '← Breren پر واپس جائیں'
+      backToHome: '← Breren پر واپس جائیں',
+      redrawLogo: 'لوگو دوبارہ بنائیں',
+      goHome: 'ہوم پیج پر جائیں'
     },
     fa: {
       tagline: 'بنیادی که آنچه اهمیت دارد را به پیش می‌برد.',
@@ -213,7 +244,9 @@
       themeToDark: 'رفتن به حالت تاریک',
       aboutTitle: 'درباره Breren',
       aboutOrigin: 'Breren دو ریشه باستانی را ترکیب می‌کند: ریشه پروتوهندواروپایی *bher-* — حمل کردن، بردن، به‌پیش‌بردن — و ریشه پروتوکلتیک *brigā* — دژی، بلندایی که از آن دورتر می‌توان دید. با هم: بنیادی استوار که آنچه اهمیت دارد را به آینده می‌برد.',
-      backToHome: '← بازگشت به Breren'
+      backToHome: '← بازگشت به Breren',
+      redrawLogo: 'ترسیم دوباره لوگو',
+      goHome: 'رفتن به صفحه اصلی'
     },
     tr: {
       tagline: 'Önemli olanı ileriye taşıyan bir temel.',
@@ -221,7 +254,9 @@
       themeToDark: 'Karanlık moda geç',
       aboutTitle: 'Breren Hakkında',
       aboutOrigin: 'Breren iki eski kökü birleştirir: Proto-Hint-Avrupa kökü *bher-* — taşımak, sürdürmek, ileriye götürmek — ve Proto-Kelt kökü *brigā* — bir kale, daha uzağı görebileceğiniz bir yükseklik. Birlikte: önemli olanı geleceğe taşıyan güçlü bir temel.',
-      backToHome: '← Breren’a dön'
+      backToHome: '← Breren’e dön',
+      redrawLogo: 'Logoyu yeniden çiz',
+      goHome: 'Ana sayfaya git'
     },
     vi: {
       tagline: 'Một nền tảng mang những điều quan trọng tiến về phía trước.',
@@ -229,7 +264,9 @@
       themeToDark: 'Chuyển sang chế độ tối',
       aboutTitle: 'Về Breren',
       aboutOrigin: 'Breren kết hợp hai gốc từ cổ xưa: gốc Tiền Ấn-Âu *bher-* — mang, gánh vác, đưa về phía trước — và gốc Tiền Celt *brigā* — một pháo đài, một nơi cao để nhìn xa hơn. Kết hợp lại: một nền tảng vững chắc mang những điều quan trọng tiến về phía trước.',
-      backToHome: '← Quay lại Breren'
+      backToHome: '← Quay lại Breren',
+      redrawLogo: 'Vẽ lại logo',
+      goHome: 'Về trang chủ'
     },
     id: {
       tagline: 'Fondasi yang membawa hal-hal penting maju ke depan.',
@@ -237,7 +274,9 @@
       themeToDark: 'Beralih ke mode gelap',
       aboutTitle: 'Tentang Breren',
       aboutOrigin: 'Breren memadukan dua akar kuno: Proto-Indo-Eropa *bher-* — membawa, memikul, membawa maju — dan Proto-Celtic *brigā* — sebuah benteng, ketinggian tempat memandang lebih jauh. Bersama-sama: fondasi kuat yang membawa hal-hal penting menuju masa depan.',
-      backToHome: '← Kembali ke Breren'
+      backToHome: '← Kembali ke Breren',
+      redrawLogo: 'Gambar ulang logo',
+      goHome: 'Ke beranda'
     },
     th: {
       tagline: 'รากฐานที่นำสิ่งสำคัญไปข้างหน้า',
@@ -245,7 +284,9 @@
       themeToDark: 'สลับเป็นโหมดมืด',
       aboutTitle: 'เกี่ยวกับ Breren',
       aboutOrigin: 'Breren ผสานรากศัพท์โบราณสองราก คือ Proto-Indo-European *bher-* ที่แปลว่าแบก นำพา ส่งต่อไปข้างหน้า และ Proto-Celtic *brigā* ที่แปลว่าป้อมปราการ ที่สูงซึ่งมองเห็นได้ไกลกว่า รวมกันแล้วคือรากฐานที่มั่นคงซึ่งนำสิ่งสำคัญไปสู่อนาคต',
-      backToHome: '← กลับไปที่ Breren'
+      backToHome: '← กลับไปที่ Breren',
+      redrawLogo: 'วาดโลโก้ใหม่',
+      goHome: 'ไปที่หน้าแรก'
     },
     sw: {
       tagline: 'Msingi unaobeba mbele mambo muhimu.',
@@ -253,7 +294,9 @@
       themeToDark: 'Badilisha hali ya giza',
       aboutTitle: 'Kuhusu Breren',
       aboutOrigin: 'Breren huchanganya mizizi miwili ya kale: mzizi wa Proto-Indo-European *bher-* — kubeba, kuchukua, kupeleka mbele — na mzizi wa Proto-Celtic *brigā* — ngome, kilele ambacho unaweza kuona mbali zaidi. Kwa pamoja: msingi imara unaobeba mambo muhimu kuelekea siku zijazo.',
-      backToHome: '← Rudi Breren'
+      backToHome: '← Rudi Breren',
+      redrawLogo: 'Chora nembo upya',
+      goHome: 'Nenda ukurasa wa mwanzo'
     },
     te: {
       tagline: 'ముఖ్యమైన వాటిని ముందుకు తీసుకెళ్లే పునాది.',
@@ -261,7 +304,9 @@
       themeToDark: 'డార్క్ మోడ్‌కు మారండి',
       aboutTitle: 'Breren గురించి',
       aboutOrigin: 'Breren రెండు ప్రాచీన మూలాలను మిళితం చేస్తుంది: ప్రోటో-ఇండో-యూరోపియన్ *bher-* — మోయడం, భరించడం, ముందుకు తీసుకెళ్లడం — మరియు ప్రోటో-సెల్టిక్ *brigā* — కోట, మరింత దూరం చూడగలిగే ఎత్తైన ప్రదేశం. కలిపి: ముఖ్యమైన వాటిని భవిష్యత్తు వైపు మోసుకెళ్లే బలమైన పునాది.',
-      backToHome: '← Breren‌కు తిరిగి వెళ్లండి'
+      backToHome: '← Breren‌కు తిరిగి వెళ్లండి',
+      redrawLogo: 'లోగోను మళ్లీ గీయండి',
+      goHome: 'హోమ్ పేజీకి వెళ్లండి'
     },
     ta: {
       tagline: 'முக்கியமானதை முன்னோக்கி கொண்டு செல்லும் அடித்தளம்.',
@@ -269,7 +314,9 @@
       themeToDark: 'டார்க் பயன்முறைக்கு மாறவும்',
       aboutTitle: 'Breren பற்றி',
       aboutOrigin: 'Breren இரண்டு பண்டைய வேர்களை இணைக்கிறது: புரோட்டோ-இந்தோ-ஐரோப்பிய *bher-* — சுமப்பது, தாங்குவது, முன்னோக்கி கொண்டு செல்வது — மற்றும் புரோட்டோ-கெல்டிக் *brigā* — ஒரு கோட்டை, தொலைவை பார்க்கக்கூடிய உயரம். ஒன்றாக: முக்கியமானதை எதிர்காலத்திற்கு கொண்டு செல்லும் வலுவான அடித்தளம்.',
-      backToHome: '← Breren‌க்குத் திரும்பு'
+      backToHome: '← Breren‌க்குத் திரும்பு',
+      redrawLogo: 'லோகோவை மீண்டும் வரை',
+      goHome: 'முகப்புப் பக்கத்திற்குச் செல்'
     },
     pa: {
       tagline: 'ਇੱਕ ਬੁਨਿਆਦ ਜੋ ਜ਼ਰੂਰੀ ਚੀਜ਼ਾਂ ਨੂੰ ਅੱਗੇ ਲੈ ਜਾਂਦੀ ਹੈ।',
@@ -277,7 +324,9 @@
       themeToDark: "ਡਾਰਕ ਮੋਡ 'ਤੇ ਜਾਓ",
       aboutTitle: 'Breren ਬਾਰੇ',
       aboutOrigin: 'Breren ਦੋ ਪ੍ਰਾਚੀਨ ਜੜ੍ਹਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ: ਪ੍ਰੋਟੋ-ਇੰਡੋ-ਯੂਰਪੀਅਨ *bher-* — ਚੁੱਕਣਾ, ਲਿਜਾਣਾ, ਅੱਗੇ ਪਹੁੰਚਾਉਣਾ — ਅਤੇ ਪ੍ਰੋਟੋ-ਸੈਲਟਿਕ *brigā* — ਇੱਕ ਕਿਲ੍ਹਾ, ਇੱਕ ਉਚਾਈ ਜਿੱਥੋਂ ਹੋਰ ਦੂਰ ਤੱਕ ਦੇਖਿਆ ਜਾ ਸਕੇ। ਇਕੱਠੇ: ਇੱਕ ਮਜ਼ਬੂਤ ਬੁਨਿਆਦ ਜੋ ਜ਼ਰੂਰੀ ਚੀਜ਼ਾਂ ਨੂੰ ਭਵਿੱਖ ਵੱਲ ਲੈ ਜਾਂਦੀ ਹੈ।',
-      backToHome: '← ਵਾਪਸ Breren ਵੱਲ'
+      backToHome: '← ਵਾਪਸ Breren ਵੱਲ',
+      redrawLogo: 'ਲੋਗੋ ਮੁੜ ਬਣਾਓ',
+      goHome: 'ਮੁੱਖ ਪੰਨੇ ’ਤੇ ਜਾਓ'
     }
   };
 
@@ -344,46 +393,86 @@
     });
   }
 
-  // `getCurrentLang`/`onSelect` let the calling page own `currentLang` and
-  // react (re-render, update <html lang>, ...) when it changes.
+  // `getCurrentLang`/`onSelect` let the calling page own the language and
+  // react (re-render, update <html lang>, ...) when it changes. The menu
+  // follows the WAI-ARIA menu-button pattern: arrow keys, Home/End and
+  // Escape move or close, and it closes when focus leaves the picker.
   function setupLangPicker(getCurrentLang, onSelect) {
+    var picker = document.querySelector('.lang-picker');
     var trigger = document.getElementById('lang-trigger');
     var menu = document.getElementById('lang-menu');
     var triggerFlag = document.getElementById('lang-trigger-flag');
     var triggerName = document.getElementById('lang-trigger-name');
+    var options = [];
+
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-controls', 'lang-menu');
+    menu.setAttribute('role', 'menu');
 
     LANGUAGES.forEach(function (lang) {
       var li = document.createElement('li');
-      li.setAttribute('role', 'presentation');
+      li.setAttribute('role', 'none');
 
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'lang-option';
-      btn.setAttribute('role', 'option');
-      btn.setAttribute('aria-selected', String(lang.code === getCurrentLang()));
+      btn.setAttribute('role', 'menuitemradio');
+      btn.setAttribute('lang', lang.code);
+      btn.tabIndex = -1;
       btn.innerHTML =
         '<span class="flag">' + lang.flag + '</span><span>' + lang.name + '</span>';
       btn.addEventListener('click', function () {
         onSelect(lang.code);
         updateTrigger();
         closeMenu();
+        trigger.focus();
       });
 
+      options.push(btn);
       li.appendChild(btn);
       menu.appendChild(li);
     });
 
     updateTrigger();
 
+    // Same Safari case for the trigger: keep focus in the open menu so the
+    // click closes it instead of focusout closing it and the click reopening.
+    trigger.addEventListener('mousedown', function (e) { if (!menu.hidden) e.preventDefault(); });
     trigger.addEventListener('click', function () {
-      var isOpen = !menu.hidden;
-      if (isOpen) closeMenu(); else openMenu();
+      if (menu.hidden) {
+        openMenu();
+      } else {
+        closeMenu();
+        trigger.focus(); // focus was on an option that is now hidden
+      }
     });
-
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        openMenu();
+      }
+    });
+    menu.addEventListener('keydown', function (e) {
+      var i = options.indexOf(document.activeElement);
+      var next = {
+        ArrowDown: (i + 1) % options.length,
+        ArrowUp: (i - 1 + options.length) % options.length,
+        Home: 0,
+        End: options.length - 1
+      }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      options[next].focus();
+    });
+    // Safari and macOS Firefox don't focus a clicked button, so a click on
+    // an option would blur the menu and close it before the click lands.
+    menu.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    picker.addEventListener('focusout', function (e) {
+      if (!menu.hidden && !picker.contains(e.relatedTarget)) closeMenu();
+    });
     document.addEventListener('click', function (e) {
       if (!menu.hidden && !e.target.closest('.lang-picker')) closeMenu();
     });
-
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !menu.hidden) {
         closeMenu();
@@ -394,6 +483,7 @@
     function openMenu() {
       menu.hidden = false;
       trigger.setAttribute('aria-expanded', 'true');
+      options[Math.max(0, SUPPORTED_LANGS.indexOf(getCurrentLang()))].focus();
     }
     function closeMenu() {
       menu.hidden = true;
@@ -403,19 +493,144 @@
       var lang = LANG_BY_CODE[getCurrentLang()];
       triggerFlag.innerHTML = lang.flag;
       triggerName.textContent = lang.name;
-      Array.prototype.forEach.call(menu.querySelectorAll('.lang-option'), function (btn, i) {
-        btn.setAttribute('aria-selected', String(LANGUAGES[i].code === getCurrentLang()));
+      options.forEach(function (btn, i) {
+        btn.setAttribute('aria-checked', String(LANGUAGES[i].code === getCurrentLang()));
       });
     }
 
     return { updateTrigger: updateTrigger };
   }
 
+  // Wires everything a full page shares: the incoming ?lang=&theme= preset,
+  // the language picker, the theme toggle, <html lang/dir>, and a refresh
+  // when the page comes back from the bfcache (lang/theme may have changed
+  // on another breren.com page meanwhile). `pageStrings` is the page's own
+  // STRINGS ({ gl: {...}, en: {...} }); `hooks.applyTexts()` writes every
+  // translated text; `hooks.onThemeChange()` runs after a theme change.
+  // The page calls `page.start()` once its own setup is done.
+  function createPage(pageStrings, hooks) {
+    var page = { lang: null };
+
+    page.t = function (key, vars) {
+      var dict = pageStrings[page.lang] || pageStrings.gl;
+      var common = COMMON_STRINGS[page.lang] || COMMON_STRINGS.gl;
+      var str = dict[key] || common[key] || pageStrings.gl[key] || COMMON_STRINGS.gl[key];
+      if (str === undefined) {
+        console.warn('breren: no translation for "' + key + '"');
+        str = key;
+      }
+      Object.keys(vars || {}).forEach(function (k) {
+        str = str.replace('{' + k + '}', vars[k]);
+      });
+      return str;
+    };
+
+    function applyLang() {
+      document.documentElement.lang = page.lang;
+      applyTheme(effectiveTheme(), page.t); // the toggle's label is translated too
+      applyDirection(page.lang);
+      hooks.applyTexts();
+    }
+
+    applyIncomingPreset();
+    page.lang = detectLang();
+    var picker = setupLangPicker(function () { return page.lang; }, function (code) {
+      page.lang = code;
+      localStorage.setItem('breren-lang', code);
+      applyLang();
+    });
+    setupThemeToggle(page.t, hooks.onThemeChange);
+
+    page.start = function () {
+      applyTheme(effectiveTheme(), page.t);
+      applyLang();
+    };
+
+    // Until the visitor picks a theme, follow the OS setting live.
+    var osDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var onOsChange = function () {
+      if (localStorage.getItem('breren-theme')) return;
+      applyTheme(effectiveTheme(), page.t);
+      if (hooks.onThemeChange) hooks.onThemeChange();
+    };
+    if (osDark.addEventListener) osDark.addEventListener('change', onOsChange);
+    else osDark.addListener(onOsChange);
+
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      page.lang = detectLang();
+      picker.updateTrigger();
+      applyTheme(effectiveTheme(), page.t);
+      applyLang();
+      if (hooks.onThemeChange) hooks.onThemeChange();
+    });
+
+    return page;
+  }
+
+  // fetch() with a time limit covering the whole request, body included,
+  // so a stalled server can't leave a request (and whatever waits on it)
+  // hanging forever. Resolves to the body read as `as` ('text' or 'json').
+  var FETCH_TIMEOUT_MS = 10000;
+  function fetchWithTimeout(url, options, as) {
+    var opts = Object.assign({}, options);
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, FETCH_TIMEOUT_MS);
+    opts.signal = controller.signal;
+    return fetch(url, opts)
+      .then(function (r) {
+        if (!r.ok) throw new Error(url + ' answered ' + r.status);
+        return as === 'json' ? r.json() : r.text();
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // Writes `text` into `el`, turning *word* into <em>*word</em>: the
+  // strings mark reconstructed proto-forms (*bher-*, *brigā*) that way, and
+  // linguistics writes them in italics with the leading asterisk kept.
+  // Built with DOM nodes, never innerHTML, so the text can't inject markup.
+  function setRichText(el, text) {
+    el.textContent = '';
+    text.split(/\*([^*\s][^*]*)\*/).forEach(function (part, i) {
+      if (i % 2 === 0) {
+        if (part) el.appendChild(document.createTextNode(part));
+      } else {
+        var em = document.createElement('em');
+        em.textContent = '*' + part;
+        el.appendChild(em);
+      }
+    });
+  }
+
+  // Points each download button at its asset in the latest GitHub release
+  // of `repo` and shows the tag in #version-tag. Asset names carry the
+  // version (e.g. app-1.3.0-universal.apk), so they're matched by suffix:
+  // `suffixes` maps a button id to the suffix it wants. On any failure the
+  // buttons keep their href, the releases/latest page.
+  function resolveLatestRelease(repo, suffixes) {
+    fetchWithTimeout('https://api.github.com/repos/' + repo + '/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' }
+    }, 'json')
+      .then(function (release) {
+        Object.keys(suffixes).forEach(function (id) {
+          var suffix = suffixes[id];
+          var asset = (release.assets || []).filter(function (a) {
+            return a.name.slice(-suffix.length) === suffix;
+          })[0];
+          if (asset) document.getElementById(id).href = asset.browser_download_url;
+          else console.warn(repo + ': no release asset ending in ' + suffix + ' in ' + release.tag_name);
+        });
+        if (release.tag_name) document.getElementById('version-tag').textContent = ' · ' + release.tag_name;
+      })
+      .catch(function (err) {
+        console.warn(repo + ': could not resolve the latest release, download buttons stay on the releases page:', err);
+      });
+  }
+
   global.BrerenCommon = {
     LANGUAGES: LANGUAGES,
     SUPPORTED_LANGS: SUPPORTED_LANGS,
     LANG_BY_CODE: LANG_BY_CODE,
-    RTL_LANGS: RTL_LANGS,
     COMMON_STRINGS: COMMON_STRINGS,
     applyIncomingPreset: applyIncomingPreset,
     detectLang: detectLang,
@@ -423,6 +638,10 @@
     applyDirection: applyDirection,
     applyTheme: applyTheme,
     setupThemeToggle: setupThemeToggle,
-    setupLangPicker: setupLangPicker
+    setupLangPicker: setupLangPicker,
+    createPage: createPage,
+    fetchWithTimeout: fetchWithTimeout,
+    setRichText: setRichText,
+    resolveLatestRelease: resolveLatestRelease
   };
 })(window);

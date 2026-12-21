@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/21 12:01:56.579475
++ Revised: 	2026/12/21 13:37:33.380449
 -->
 
 # Changelog
@@ -15,11 +15,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Burnwarden portal tile in [public/links.toml](public/links.toml), leading
+  to a new download page at `breren.com/burnwarden/`
+  ([public/burnwarden/index.html](public/burnwarden/index.html)): Windows
+  installer and portable buttons resolved to the latest release, notes on
+  the app's languages, what it needs (a Claude plan and Claude Code signed
+  in), that it is independent of Anthropic and the SmartScreen warning,
+  source links, and light/dark screenshots of its five screens. New icon
+  ([public/icons/burnwarden.svg](public/icons/burnwarden.svg)) and
+  translations for every supported locale.
+
 - README: where each app's icon and screenshots are copied from, and the
   conventions pages follow. CONTRIBUTING: how to check a change and how to
   release.
 
 ### Changed
+
+- The download buttons prefer release files named after the app's repo,
+  so files a release still carries under an app's former name (such as
+  Burnwarden's `claudemeter-…` copies) are never picked.
 
 - Codeberg Pages is published from `tools/publish-codeberg-pages.sh` on
   each push that changes `public/`, instead of a Forgejo Actions workflow

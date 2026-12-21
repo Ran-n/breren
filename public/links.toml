@@ -43,3 +43,11 @@ name = "Get started"
   description = "Gradebook for teachers that works like a spreadsheet — weight your tests, get final grades worked out for you, import and export Excel, lock it with a PIN. Windows, private, on your own computer."
   icon = "icons/avalio-lite.svg"
   color = "#2f54d6"
+
+  [[categories.items]]
+  id = "burnwarden"
+  name = "Burnwarden"
+  url = "https://breren.com/burnwarden/"
+  description = "Windows tray app that shows how much of your Claude plan you’ve used — the session, the week and each model’s limit, with when each one resets."
+  icon = "icons/burnwarden.svg"
+  color = "#ff7a1f"

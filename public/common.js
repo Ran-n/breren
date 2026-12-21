@@ -4,6 +4,10 @@
  * thin iframe-wrapper pages (vitralis/, licenses/pbl/) have no toolbar and
  * use only detectLang()/effectiveTheme() to hand lang/theme to the iframe.
  *
+ * Over the 500-line limit on purpose: the site has no build step, so every
+ * extra shared file is one more <script> tag on every page to keep in step;
+ * most of the length is the flag pictures and the language table.
+ *
  * Each page must provide this markup:
  *   <div class="lang-picker">
  *     <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
@@ -612,11 +616,18 @@
       headers: { Accept: 'application/vnd.github+json' }
     }, 'json')
       .then(function (release) {
+        // A release can also carry files under an app's former name (e.g.
+        // burnwarden's claudemeter-… copies): prefer the ones named after
+        // the repo, and fall back to any file with the right ending.
+        var prefix = repo.split('/')[1] + '-';
         Object.keys(suffixes).forEach(function (id) {
           var suffix = suffixes[id];
-          var asset = (release.assets || []).filter(function (a) {
+          var matches = (release.assets || []).filter(function (a) {
             return a.name.slice(-suffix.length) === suffix;
-          })[0];
+          });
+          var asset = matches.filter(function (a) {
+            return a.name.indexOf(prefix) === 0;
+          })[0] || matches[0];
           if (asset) document.getElementById(id).href = asset.browser_download_url;
           else console.warn(repo + ': no release asset ending in ' + suffix + ' in ' + release.tag_name);
         });

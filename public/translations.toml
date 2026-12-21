@@ -5,8 +5,8 @@
 # to the plain `name`/`description` in links.toml — nothing here is
 # required. Tyche, Vitralis and Life Path are left alone in Latin-script
 # languages; other scripts transliterate Tyche and Vitralis and translate
-# Life Path by meaning (ja/ko transliterate it). timtapper and avalio lite
-# keep their Latin names everywhere, as the apps do.
+# Life Path by meaning (ja/ko transliterate it). timtapper, avalio lite and
+# Burnwarden keep their Latin names everywhere, as the apps do.
 
 [get-started]
 name_gl = "Comezar"
@@ -204,3 +204,30 @@ description_te = "స్ప్రెడ్‌షీట్‌లా పనిచ�
 description_ta = "விரிதாள் போலச் செயல்படும் ஆசிரியர்களுக்கான மதிப்பெண் பதிவேடு — தேர்வுகளுக்கு எடை கொடுங்கள், இறுதி மதிப்பெண்கள் தானாகக் கணக்கிடப்படும், Excel இறக்குமதி மற்றும் ஏற்றுமதி, PIN பூட்டு. Windows, தனிப்பட்டது, உங்கள் சொந்தக் கணினியில்."
 description_pa = "ਅਧਿਆਪਕਾਂ ਲਈ ਸਪ੍ਰੈਡਸ਼ੀਟ ਵਰਗੀ ਗ੍ਰੇਡਬੁੱਕ — ਪ੍ਰੀਖਿਆਵਾਂ ਨੂੰ ਭਾਰ ਦਿਓ, ਅੰਤਿਮ ਗ੍ਰੇਡ ਆਪਣੇ ਆਪ ਬਣਨ, Excel ਆਯਾਤ ਅਤੇ ਨਿਰਯਾਤ, PIN ਨਾਲ ਲਾਕ। Windows, ਨਿੱਜੀ, ਤੁਹਾਡੇ ਆਪਣੇ ਕੰਪਿਊਟਰ ਉੱਤੇ।"
 description_eo = "Notlibro por instruistoj, kiu funkcias kiel kalkultabelo — donu pezon al la ekzamenoj, la finaj notoj kalkuliĝas mem, importo kaj eksporto de Excel, ŝlosado per PIN. Windows, privata, en via propra komputilo."
+
+
+[burnwarden]
+description_gl = "App de Windows na bandexa que mostra canto levas usado do teu plan de Claude — a sesión, a semana e o límite de cada modelo, con cando se reinicia cada un."
+description_eo = "Windows-aplikaĵo en la sistempleto, kiu montras kiom vi uzis el via Claude-plano — la seancon, la semajnon kaj la limon de ĉiu modelo, kun kiam ĉiu rekomenciĝas."
+description_es = "App de Windows en la bandeja que muestra cuánto llevas usado de tu plan de Claude — la sesión, la semana y el límite de cada modelo, con cuándo se reinicia cada uno."
+description_fr = "Appli Windows de la zone de notification qui montre combien vous avez utilisé de votre forfait Claude — la session, la semaine et la limite de chaque modèle, avec le moment où chacune se réinitialise."
+description_pt = "App para Windows na área de notificação que mostra quanto já usaste do teu plano Claude — a sessão, a semana e o limite de cada modelo, com quando cada um é reposto."
+description_de = "Windows-App im Infobereich, die zeigt, wie viel du von deinem Claude-Abo verbraucht hast — Sitzung, Woche und das Limit jedes Modells, mit dem Zeitpunkt, an dem jedes zurückgesetzt wird."
+description_it = "App per Windows nell’area di notifica che mostra quanto hai usato del tuo piano Claude — la sessione, la settimana e il limite di ogni modello, con quando si azzera ciascuno."
+description_ru = "Приложение для Windows в области уведомлений: показывает расход вашего тарифа Claude — сессию, неделю и лимит каждой модели, и когда каждый из них сбросится."
+description_zh = "常驻 Windows 托盘的应用,显示你的 Claude 套餐用了多少——本次会话、本周以及每个模型的限额,并显示各自何时重置。"
+description_ja = "Claude プランの使用量を表示する Windows のトレイアプリ — セッション、週、モデルごとの制限と、それぞれのリセット時刻。"
+description_ko = "Claude 요금제 사용량을 보여 주는 Windows 트레이 앱 — 세션, 주간, 모델별 한도와 각각의 재설정 시각."
+description_ar = "تطبيق لنظام Windows في شريط المهام يعرض كم استخدمت من خطة Claude — الجلسة والأسبوع وحد كل نموذج، مع موعد إعادة ضبط كل منها."
+description_hi = "ट्रे में रहने वाला Windows ऐप जो दिखाता है कि आपने अपने Claude प्लान का कितना उपयोग किया — सेशन, हफ़्ता और हर मॉडल की सीमा, और हर एक कब रीसेट होगी।"
+description_bn = "ট্রেতে থাকা Windows অ্যাপ যা দেখায় আপনার Claude প্ল্যানের কতটা ব্যবহার হয়েছে — সেশন, সপ্তাহ ও প্রতিটি মডেলের সীমা, আর প্রতিটি কখন রিসেট হবে।"
+description_ur = "ٹرے میں رہنے والی Windows ایپ جو دکھاتی ہے کہ آپ نے اپنے Claude پلان کا کتنا استعمال کیا — سیشن، ہفتہ اور ہر ماڈل کی حد، اور ہر ایک کب ری سیٹ ہوگی۔"
+description_fa = "برنامهٔ Windows در سینی سیستم که نشان می‌دهد چه مقدار از طرح Claude خود را مصرف کرده‌اید — جلسه، هفته و سقف هر مدل، همراه با زمان بازنشانی هر کدام."
+description_tr = "Bildirim alanında duran ve Claude planından ne kadar kullandığını gösteren Windows uygulaması — oturum, hafta ve her modelin limiti, her birinin ne zaman sıfırlanacağıyla."
+description_vi = "Ứng dụng Windows ở khay hệ thống cho biết bạn đã dùng bao nhiêu trong gói Claude — phiên, tuần và giới hạn của từng mô hình, kèm thời điểm mỗi cái được đặt lại."
+description_id = "Aplikasi Windows di baki sistem yang menunjukkan berapa banyak paket Claude-mu yang terpakai — sesi, minggu, dan batas tiap model, beserta kapan masing-masing direset."
+description_th = "แอป Windows ในถาดระบบที่แสดงว่าคุณใช้แพ็กเกจ Claude ไปเท่าไร — เซสชัน สัปดาห์ และขีดจำกัดของแต่ละโมเดล พร้อมเวลาที่แต่ละอย่างจะรีเซ็ต"
+description_sw = "Programu ya Windows kwenye trei inayoonyesha kiasi ulichotumia cha mpango wako wa Claude — kipindi, wiki na kikomo cha kila modeli, pamoja na lini kila kimoja kinawekwa upya."
+description_te = "ట్రేలో ఉండే Windows యాప్: మీ Claude ప్లాన్‌లో ఎంత వాడారో చూపిస్తుంది — సెషన్, వారం, ప్రతి మోడల్ పరిమితి, ఒక్కొక్కటి ఎప్పుడు రీసెట్ అవుతుందో."
+description_ta = "தட்டில் இருக்கும் Windows செயலி: உங்கள் Claude திட்டத்தில் எவ்வளவு பயன்படுத்தினீர்கள் என்பதைக் காட்டுகிறது — அமர்வு, வாரம், ஒவ்வொரு மாதிரியின் வரம்பு, ஒவ்வொன்றும் எப்போது மீட்டமைக்கப்படும்."
+description_pa = "ਟ੍ਰੇ ਵਿੱਚ ਰਹਿਣ ਵਾਲੀ Windows ਐਪ ਜੋ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ ਤੁਸੀਂ ਆਪਣੇ Claude ਪਲਾਨ ਦਾ ਕਿੰਨਾ ਵਰਤਿਆ — ਸੈਸ਼ਨ, ਹਫ਼ਤਾ ਅਤੇ ਹਰ ਮਾਡਲ ਦੀ ਸੀਮਾ, ਅਤੇ ਹਰ ਇੱਕ ਕਦੋਂ ਰੀਸੈੱਟ ਹੋਵੇਗੀ।"

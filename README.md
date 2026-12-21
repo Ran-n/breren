@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/21 13:37:33.305290
++ Revised: 	2026/12/21 16:38:43.769330
 -->
 
 # Breren
@@ -88,6 +88,10 @@ script must match the names the app publishes (e.g.
 
 ## Page conventions
 
+- Every page but the portal starts with `<a class="brand-home"
+  id="brand-home" href="../"></a>`; `common.js` puts Breren's mark and
+  name in it. Tyche, Life Path, Vitralis and the PBL page draw the same
+  mark themselves: change them together.
 - A page with the toolbar starts from `BrerenCommon.createPage(STRINGS, hooks)`
   in `common.js`, which handles language, direction and theme. Load remote
   files with `fetchWithTimeout`, so a stalled request ends after 10 s.

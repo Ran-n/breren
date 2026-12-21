@@ -20,17 +20,6 @@
 <link rel="alternate icon" href="../icons/breren.ico">
 <link rel="stylesheet" href="../common.css">
 <style>
-  .home-link {
-    position: absolute;
-    top: 1.5rem;
-    left: 1.5rem;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--fg-muted);
-    text-decoration: none;
-  }
-  .home-link:hover { color: var(--accent); }
   .card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -166,7 +155,7 @@
 </head>
 <body>
 <main>
-  <a class="home-link" id="home-link" href="../"></a>
+  <a class="brand-home" id="brand-home" href="../"></a>
   <div class="toolbar">
     <div class="lang-picker">
       <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
@@ -258,8 +247,6 @@
   </section>
 
   <footer>
-    <a id="home-link-2" href="../"></a>
-    <span class="footer-sep">·</span>
     <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.0</a>
   </footer>
 </main>
@@ -952,8 +939,6 @@
   function applyTexts() {
     document.title = t('aboutTitle');
     BrerenCommon.setRichText(document.getElementById('page-tagline'), t('tagline'));
-    BrerenCommon.setRichText(document.getElementById('home-link'), t('backToHome'));
-    BrerenCommon.setRichText(document.getElementById('home-link-2'), t('backToHome'));
     BrerenCommon.setRichText(document.getElementById('name-head'), t('nameHead'));
     BrerenCommon.setRichText(document.getElementById('name-body'), t('aboutOrigin'));
     BrerenCommon.setRichText(document.getElementById('etymology-head'), t('etymologyHead'));

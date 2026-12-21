@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/21 13:37:33.380449
++ Revised: 	2026/12/21 16:38:43.112645
 -->
 
 # Changelog
@@ -30,6 +30,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   release.
 
 ### Changed
+
+- The "← Back to Breren" links at the top and bottom of the app pages
+  (about, timtapper, avalio lite, Burnwarden) became one way home, top
+  left: Breren's mark with BREREN under it, as on Life Path. It grows a
+  little and lights up on hover, and its label stays translated
+  (`applyBrandHome` in `common.js`). The footers keep the licence link.
 
 - The download buttons prefer release files named after the app's repo,
   so files a release still carries under an app's former name (such as

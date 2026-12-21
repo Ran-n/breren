@@ -204,11 +204,56 @@ footer .footer-sep {
 /* The header mark's fetched SVG picks its colours by the OS scheme
    (@media prefers-color-scheme); these follow the page's own toggle
    instead, and win on specificity. Same values as the SVG's palettes. */
-html[data-theme="light"] .mark .outer  { stroke: #33302e; }
-html[data-theme="light"] .mark .middle { stroke: #4a4542; }
-html[data-theme="light"] .mark .inner  { stroke: #635d59; }
-html[data-theme="light"] .mark .hut    { fill: #6b4423; }
-html[data-theme="dark"] .mark .outer   { stroke: #b0a696; }
-html[data-theme="dark"] .mark .middle  { stroke: #a39d95; }
-html[data-theme="dark"] .mark .inner   { stroke: #928878; }
-html[data-theme="dark"] .mark .hut     { fill: #c9944f; }
+html[data-theme="light"] :is(.mark, .brand-home) .outer  { stroke: #33302e; }
+html[data-theme="light"] :is(.mark, .brand-home) .middle { stroke: #4a4542; }
+html[data-theme="light"] :is(.mark, .brand-home) .inner  { stroke: #635d59; }
+html[data-theme="light"] :is(.mark, .brand-home) .hut    { fill: #6b4423; }
+html[data-theme="dark"] :is(.mark, .brand-home) .outer   { stroke: #b0a696; }
+html[data-theme="dark"] :is(.mark, .brand-home) .middle  { stroke: #a39d95; }
+html[data-theme="dark"] :is(.mark, .brand-home) .inner   { stroke: #928878; }
+html[data-theme="dark"] :is(.mark, .brand-home) .hut     { fill: #c9944f; }
+
+/* The way home on every page but the portal: Breren's mark with its name
+   under it, top left (common.js fills it in). Same on every Breren site. */
+.brand-home {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.brand-home svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  opacity: 0.8;
+  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+}
+.brand-home:hover svg,
+.brand-home:focus-visible svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent));
+  transform: scale(1.08);
+}
+.brand-home:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.brand-home-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  transition: color 0.2s ease;
+}
+.brand-home:hover .brand-home-name,
+.brand-home:focus-visible .brand-home-name { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .brand-home svg { transition: none; }
+  .brand-home:hover svg, .brand-home:focus-visible svg { transform: none; }
+}

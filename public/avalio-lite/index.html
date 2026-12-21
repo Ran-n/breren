@@ -20,15 +20,6 @@
 <link rel="icon" type="image/svg+xml" href="../icons/avalio-lite.svg">
 <link rel="stylesheet" href="../common.css">
 <style>
-  .home-link {
-    position: absolute;
-    top: 1.5rem;
-    left: 1.5rem;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--fg-muted);
-  }
   .app-icon {
     display: block;
     width: 96px;
@@ -148,7 +139,7 @@
 </head>
 <body>
 <main>
-  <a class="home-link" id="home-link" href="../"></a>
+  <a class="brand-home" id="brand-home" href="../"></a>
   <div class="toolbar">
     <div class="lang-picker">
       <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
@@ -235,8 +226,6 @@
   </section>
 
   <footer>
-    <a id="home-link-2" href="../"></a>
-    <span class="footer-sep">·</span>
     <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.0</a>
   </footer>
 </main>
@@ -788,7 +777,7 @@
     document.title = t('pageTitle');
     document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
     var ids = {
-      'page-tagline': 'tagline', 'page-intro': 'intro', 'home-link': 'backToHome', 'home-link-2': 'backToHome',
+      'page-tagline': 'tagline', 'page-intro': 'intro',
       'dl-setup-label': 'dlSetup', 'dl-setup-hint': 'setupHint', 'dl-portable-label': 'dlPortable',
       'dl-portable-hint': 'portableHint', 'app-langs': 'appLangs', 'licence-text': 'licence',
       'smartscreen': 'smartscreen', 'src-github': 'srcGithub', 'src-gitlab': 'srcGitlab',

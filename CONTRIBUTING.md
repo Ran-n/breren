@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.741855
-+ Revised: 	2026/12/21 12:01:56.550078
++ Revised: 	2026/12/23 23:20:17.539529
 -->
 
 Thank you for your interest in contributing.
@@ -87,7 +87,7 @@ version, not a deploy. There is no version file: the version is the newest
 one in `CHANGELOG.md` and its `vX.Y.Z` git tag (the first is v1.0.0).
 
 1. Move `[Unreleased]` in `CHANGELOG.md` under `## [X.Y.Z] - date`, commit,
-   tag `vX.Y.Z` (annotated) and push both to GitHub, GitLab and Codeberg.
+   tag `vX.Y.Z` (annotated) and push both to GitHub and GitLab.
 2. Build the asset and its BLAKE3 checksum:
 
    ```sh
@@ -95,9 +95,8 @@ one in `CHANGELOG.md` and its `vX.Y.Z` git tag (the first is v1.0.0).
    b3sum breren-X.Y.Z-site.zip > breren-X.Y.Z-site.zip.b3
    ```
 
-3. Create the release on all three forges with both files and that version's
+3. Create the release on both forges with both files and that version's
    changelog section as the notes.
-4. If `public/` changed, run `sh tools/publish-codeberg-pages.sh`.
 
 There is no `.minisig` signature: the site has no updater to check one, and
 no release signing key.

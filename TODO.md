@@ -411,7 +411,7 @@ being built.
 1. `public/reixa/index.html`: replace the `#status` paragraph and its style with the button rows, source links,
    version line, their styles, `REPO`, `ASSET_SUFFIX` and the `resolveLatestRelease` call from
    `public/deizar/index.html`. Copy that page's `dlSetup`, `setupHint`, `dlPortable`, `portableHint`, `smartscreen`,
-   `srcGithub`, `srcGitlab`, `srcCodeberg` and `allReleases` strings for all 25 languages; remove `status`.
+   `srcGithub`, `srcGitlab` and `allReleases` strings for all 25 languages; remove `status`.
 2. `public/links.toml` and `public/translations.toml`: drop the last sentence of Reixa's descriptions.
 3. `public/reixa/screenshots/`: copy the pictures again if the window has changed.
 

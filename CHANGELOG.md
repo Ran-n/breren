@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/23 23:16:56.606408
++ Revised: 	2026/12/23 23:20:17.582162
 -->
 
 # Changelog
@@ -39,6 +39,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   moved to their current versions, off the deprecated Node.js 20.
 
 ### Removed
+
+- Removed Codeberg: the app pages no longer link to it, and the site is no
+  longer copied there (`tools/publish-codeberg-pages.sh`). The code and
+  releases are on GitHub and GitLab.
 
 - Removed the GitLab Pages copy of the site; GitHub Pages publishes it.
 

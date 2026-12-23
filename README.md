@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/23 23:16:56.703870
++ Revised: 	2026/12/23 23:20:17.499929
 -->
 
 # Breren
@@ -28,11 +28,8 @@ Pushes to `main` publish `public/` on GitHub:
 [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)
 deploys GitHub Pages (breren.com; GitHub Pages' classic "deploy from a
 branch" source can't serve an arbitrary folder like `public/`) when
-`public/` changed. GitLab runs nothing. Codeberg has no CI for this repo (its hosted runners
-never took its jobs), so each push that changes `public/` also runs
-[tools/publish-codeberg-pages.sh](tools/publish-codeberg-pages.sh), which
-writes `public/` to Codeberg's `pages` branch as one signed commit. Links between the site's own
-pages are relative, so the mirrors' project-path URLs work too; tiles in
+`public/` changed. GitLab holds a copy of the code and runs nothing. Links between
+the site's own pages are relative; tiles in
 `links.toml` point at the canonical `https://` addresses.
 
 - **Theme** — light/dark toggle in the top-right corner (Gruvbox
@@ -99,14 +96,19 @@ taken from a debug `deizar.exe` whose window stays hidden:
 `DEIZAR_TEST_DRIVER="now=2026-05-14T18:45:00Z;zone=Europe/Madrid;region=ES"`
 fixes the clock. The window is captured with `PrintWindow`: `board` at
 960×348 with 18 places, `convert` (converter at 09:30, 12 places) and `search`
-("new" typed) at 860×400; the converter's bar needs that width.
+("new" typed) at 860×400. They show 0.1.0; in later versions the converter
+takes three rows below 940 px.
 
 ## Page conventions
 
 - Every page but the portal starts with `<a class="brand-home"
   id="brand-home" href="../"></a>`; `common.js` puts Breren's mark and
   name in it. Tyche, Life Path, Vitralis and the PBL page draw the same
-  mark themselves: change them together.
+  mark themselves: change them together. On every one the mark sits top
+  left and the language and theme buttons top right, both in the same
+  960 px column as the content, 24 px from the top; the mark is 34 px with
+  BREREN under it, and nothing else (no second app logo or name) sits
+  beside it.
 - A page with the toolbar starts from `BrerenCommon.createPage(STRINGS, hooks)`
   in `common.js`, which handles language, direction and theme. Load remote
   files with `fetchWithTimeout`, so a stalled request ends after 10 s.

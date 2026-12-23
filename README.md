@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/21 16:38:43.769330
++ Revised: 	2026/12/23 21:41:34.913846
 -->
 
 # Breren
@@ -21,7 +21,7 @@ other file needs to change.
 ## Repo layout
 
 Everything actually served at breren.com lives under
-[public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`,
+[public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`,
 `common.css`/`common.js`, `icons/`. Repo-only files (this README,
 `CHANGELOG.md`, `docs/`, the license text, ...) stay at the top level.
 Pushes to `main` publish `public/` on GitHub and GitLab:
@@ -61,8 +61,8 @@ pages are relative, so the mirrors' project-path URLs work too; tiles in
   Tyche, Vitralis and Life Path stay as they are in Latin-script
   languages. In other scripts Tyche and Vitralis are transliterated
   (`name_ru`, `name_zh`, ...) and Life Path is translated by meaning
-  (transliterated in ja and ko); timtapper, avalio lite and Burnwarden keep their
-  Latin names everywhere, as the apps do.
+  (transliterated in ja and ko); timtapper, avalio lite, Burnwarden and Deizar keep
+  their Latin names everywhere, as the apps do.
 
 ## Keeping an app's tile and page current
 
@@ -77,14 +77,25 @@ them with the app's repo:
 | `icons/vitralis.png` | vitralis `docs/assets/icon.png` |
 | `icons/avalio-lite.svg` | avalio-lite `assets/logo.svg` |
 | `icons/burnwarden.svg` | burnwarden `assets/icon/burnwarden.svg` |
+| `icons/deizar.svg` | deizar `assets/logo.svg` |
 | `timtapper/screenshots/` | timtapper `tests/rendered_rust/baselines/android/`: same names, except that the `picker-*` pair comes from `picker-*-narrow.png` |
 | `burnwarden/screenshots/` | burnwarden `crates/tools/ui-tests/baselines/`: `<name>-light-normal.png` and `<name>-dark-normal.png` as `<name>-light.png` and `<name>-dark.png` |
+| `deizar/screenshots/` | not copied: taken from a debug build of deizar in its test mode, see below |
 
 Screenshots come in `-light`/`-dark` pairs. The download buttons find
 their file by its ending in the app's latest GitHub release
 (`resolveLatestRelease` in `common.js`), so the endings in each page's
 script must match the names the app publishes (e.g.
 `-windows-x86_64-setup.exe`); check them when an app renames its files.
+
+Deizar's own baselines show a nearly empty board, so its three pairs were
+taken from a debug `deizar.exe` whose window stays hidden:
+`DEIZAR_CONFIG_DIR` points at a folder with a prepared `settings.toml`
+(English, 24-hour clock) and
+`DEIZAR_TEST_DRIVER="now=2026-05-14T18:45:00Z;zone=Europe/Madrid;region=ES"`
+fixes the clock. The window is captured with `PrintWindow`: `board` at
+960×348 with 18 places, `convert` (converter at 09:30, 12 places) and `search`
+("new" typed) at 860×400; the converter's bar needs that width.
 
 ## Page conventions
 

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/22 10:01:22.317133
++ Revised: 	2026/12/23 21:41:35.579270
 -->
 
 # Changelog
@@ -12,6 +12,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- Added a Deizar portal tile and a download page at `breren.com/deizar/`
+  ([public/deizar/index.html](public/deizar/index.html)): Windows installer
+  and portable buttons resolved to the latest release, notes on the app's
+  languages, what it needs and the SmartScreen warning, source links, and
+  light/dark screenshots of the board, the time converter and the search,
+  translated for every supported locale.
 
 ## [1.1.0] - 2026-12-22
 

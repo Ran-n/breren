@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = localStorage.getItem('breren-theme');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  html[data-theme="dark"] { background: #282828; }
+  html[data-theme="light"] { background: #fbf1c7; }
+</style>
+<title>Deizar</title>
+<meta name="description" content="Deizar: every country’s hour at a glance. A world clock for Windows with the countries and cities you choose on one board, day and night, and a time converter.">
+<link rel="icon" type="image/svg+xml" href="../icons/deizar.svg">
+<link rel="stylesheet" href="../common.css">
+<style>
+  .app-icon {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 0.75rem;
+  }
+  .intro {
+    max-width: 36rem;
+    margin: 0.9rem auto 0;
+    line-height: 1.55;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .cta-row-primary { margin-bottom: 0.75rem; }
+  .cta-row-secondary { margin-bottom: 1.25rem; }
+  .cta-row-sources { margin-bottom: 0.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .btn svg { flex: none; width: 1.25em; height: 1.25em; }
+  .btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
+  .btn-hint { font-size: 0.74rem; font-weight: 500; margin-top: 0.1rem; }
+  .btn-lg {
+    padding: 0.85rem 1.5rem;
+    font-size: 1.05rem;
+    min-width: 17rem;
+    justify-content: center;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .btn-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow); }
+  .btn-download {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-md {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    color: var(--fg);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-md:hover { border-color: var(--accent); }
+  .btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-sm:hover { border-color: var(--accent); color: var(--fg); }
+  .notes {
+    max-width: 36rem;
+    margin: 0 auto 1.4rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .notes p { margin: 0; }
+  .notes p + p { margin-top: 0.5rem; }
+  .notes a { color: var(--fg); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .notes a:hover { color: var(--accent); }
+  .version-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin: 0 0 1.4rem;
+  }
+  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
+  .version-note a:hover { color: var(--accent); }
+  .shots { margin-top: 3rem; }
+  .shots figure { margin: 0; text-align: center; }
+  .shots figure + figure { max-width: 860px; margin: 2rem auto 0; }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  /* Each screenshot comes in the app's light and dark theme; show the one
+     matching the page. Hidden lazy images are never fetched. */
+  html[data-theme="dark"] .shot-light,
+  html[data-theme="light"] .shot-dark { display: none; }
+  .shots figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+  @media (max-width: 560px) {
+    main { padding: 5rem 1rem 4rem; }
+    .btn-lg { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand-home" id="brand-home" href="../"></a>
+  <div class="toolbar">
+    <div class="lang-picker">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+        <span class="flag" id="lang-trigger-flag"></span>
+        <span id="lang-trigger-name"></span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button"></button>
+  </div>
+  <header>
+    <img class="app-icon" src="../icons/deizar.svg" alt="">
+    <h1>Deizar</h1>
+    <p class="tagline" id="page-tagline"></p>
+    <p class="intro" id="page-intro"></p>
+  </header>
+
+  <div class="cta-row cta-row-primary">
+    <a class="btn btn-lg btn-download" id="dl-setup" href="https://github.com/Ran-n/deizar/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45Zm10.95-1.5L24 0v11.4H10.95V1.95ZM0 12.6h9.75v9.45L0 20.7v-8.1Zm10.95 0H24V24l-13.05-1.8V12.6Z"/></svg>
+      <span class="btn-text"><span id="dl-setup-label"></span><span class="btn-hint" id="dl-setup-hint"></span></span>
+    </a>
+  </div>
+  <div class="cta-row cta-row-secondary">
+    <a class="btn btn-md" id="dl-portable" href="https://github.com/Ran-n/deizar/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="13" rx="1.5"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><path d="M10 6h1M13 6h1"/></svg>
+      <span class="btn-text"><span id="dl-portable-label"></span><span class="btn-hint" id="dl-portable-hint"></span></span>
+    </a>
+  </div>
+
+  <div class="notes">
+    <p id="app-langs"></p>
+    <p id="needs-text"></p>
+    <p id="smartscreen"></p>
+  </div>
+
+  <div class="cta-row cta-row-sources">
+    <a class="btn btn-sm" href="https://github.com/Ran-n/deizar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      <span id="src-github"></span>
+    </a>
+    <a class="btn btn-sm" href="https://gitlab.com/Ran-n/deizar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+      <span id="src-gitlab"></span>
+    </a>
+    <a class="btn btn-sm" href="https://codeberg.org/ran-n/deizar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747zm3.654 19.104.182.65h5.326c.173-.204.353-.433.513-.65zm.385 1.377.18.65h3.563c.233-.198.485-.428.712-.65zm.383 1.377.182.648h1.203c.356-.204.685-.412 1.042-.648zz"/></svg>
+      <span id="src-codeberg"></span>
+    </a>
+  </div>
+  <p class="version-note">
+    <a href="https://github.com/Ran-n/deizar/releases" target="_blank" rel="noopener" id="all-releases"></a><span id="version-tag"></span>
+  </p>
+
+  <section class="shots">
+    <figure>
+      <img class="shot-light" src="screenshots/board-light.png" width="960" height="348" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/board-dark.png" width="960" height="348" alt="" loading="lazy">
+      <figcaption id="cap-board"></figcaption>
+    </figure>
+    <figure>
+      <img class="shot-light" src="screenshots/convert-light.png" width="860" height="400" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/convert-dark.png" width="860" height="400" alt="" loading="lazy">
+      <figcaption id="cap-convert"></figcaption>
+    </figure>
+    <figure>
+      <img class="shot-light" src="screenshots/search-light.png" width="860" height="400" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/search-dark.png" width="860" height="400" alt="" loading="lazy">
+      <figcaption id="cap-search"></figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.0</a>
+  </footer>
+</main>
+<script src="../common.js"></script>
+<script>
+(function () {
+  var REPO = 'Ran-n/deizar';
+  // Release asset suffixes behind each download button. The names are
+  // versioned (deizar-0.1.0-windows-x86_64-setup.exe), so they're resolved from the
+  // latest release at runtime; until then, and on failure, the buttons
+  // point at the releases/latest page. The suffixes can't match the
+  // .exe.minisig/.exe.b3 files published next to each exe.
+  var ASSET_SUFFIX = {
+    'dl-setup': '-windows-x86_64-setup.exe',
+    'dl-portable': '-windows-x86_64-portable.exe'
+  };
+
+  var STRINGS = {
+    gl: {
+      pageTitle: 'Deizar — reloxo mundial para Windows',
+      tagline: 'A hora de cada país, dunha ollada.',
+      intro: 'Un reloxo mundial para Windows. Pon nun só taboleiro os países e as cidades que che importan e verás a hora de cada lugar, canto se afasta da túa e se alí é de día ou de noite.',
+      dlSetup: 'Descargar para Windows',
+      setupHint: 'Instalador · non precisa permisos de administrador',
+      dlPortable: 'Versión portátil',
+      portableHint: 'Un só ficheiro, sen instalar, mesmo desde un USB',
+      appLangs: 'A app está en galego, español e inglés.',
+      needs: 'Para Windows 10 (versión 1809) ou posterior, de 64 bits. Sen conta e sen internet: só se conecta para buscar actualizacións.',
+      smartscreen: 'Se Windows di «Windows protexeu o teu PC», preme «Máis información» → «Executar de todos os xeitos»: os ficheiros non están asinados cun certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      srcCodeberg: 'Código en Codeberg',
+      allReleases: 'Todas as versións',
+      capBoard: 'Todos os reloxos á vez, cada un coa cor do seu ceo: día, solpor ou noite',
+      capConvert: 'Escolle unha hora nun reloxo e mira a que hora equivale nos demais',
+      capSearch: 'Busca un país ou unha cidade e engade o seu reloxo'
+    },
+    en: {
+      pageTitle: 'Deizar — a world clock for Windows',
+      tagline: 'Every country’s hour at a glance.',
+      intro: 'A world clock for Windows. Put the countries and cities you care about on one board, and see the time in each one, how far it is from yours, and whether it’s day or night there.',
+      dlSetup: 'Download for Windows',
+      setupHint: 'Installer · no administrator rights needed',
+      dlPortable: 'Portable version',
+      portableHint: 'One file, nothing to install, runs from a USB stick',
+      appLangs: 'The app itself is in English, Spanish and Galician.',
+      needs: 'For Windows 10 (version 1809) or newer, 64-bit. No account, and no internet needed: it only connects to look for updates.',
+      smartscreen: 'If Windows says “Windows protected your PC”, click More info → Run anyway: the files aren’t signed with a Windows certificate.',
+      srcGithub: 'Source on GitHub',
+      srcGitlab: 'Source on GitLab',
+      srcCodeberg: 'Source on Codeberg',
+      allReleases: 'All releases',
+      capBoard: 'Every clock at once, each tinted by its sky: day, dusk or night',
+      capConvert: 'Pick a time on one clock and see what it is on all the others',
+      capSearch: 'Search for a country or a city and add its clock'
+    },
+    eo: {
+      pageTitle: 'Deizar — mondhorloĝo por Windows',
+      tagline: 'La horo de ĉiu lando per unu rigardo.',
+      intro: 'Mondhorloĝo por Windows. Metu sur unu tabulon la landojn kaj urbojn, kiuj gravas al vi, kaj vidu la horon en ĉiu loko, kiom ĝi diferencas de via kaj ĉu tie estas tago aŭ nokto.',
+      dlSetup: 'Elŝuti por Windows',
+      setupHint: 'Instalilo · ne bezonas administrantajn rajtojn',
+      dlPortable: 'Portebla versio',
+      portableHint: 'Unu dosiero, nenio por instali, funkcias eĉ de USB-memorilo',
+      appLangs: 'La aplikaĵo mem estas en la angla, la hispana kaj la galega.',
+      needs: 'Por Windows 10 (versio 1809) aŭ pli nova, 64-bita. Sen konto kaj sen interreto: ĝi konektiĝas nur por serĉi ĝisdatigojn.',
+      smartscreen: 'Se Windows diras “Windows protected your PC”, alklaku “More info” → “Run anyway”: la dosieroj ne estas subskribitaj per Windows-atestilo.',
+      srcGithub: 'Fontkodo ĉe GitHub',
+      srcGitlab: 'Fontkodo ĉe GitLab',
+      srcCodeberg: 'Fontkodo ĉe Codeberg',
+      allReleases: 'Ĉiuj eldonoj',
+      capBoard: 'Ĉiuj horloĝoj samtempe, ĉiu kun la koloro de sia ĉielo: tago, krepusko aŭ nokto',
+      capConvert: 'Elektu horon sur unu horloĝo kaj vidu, kioma horo ĝi estas sur ĉiuj aliaj',
+      capSearch: 'Serĉu landon aŭ urbon kaj aldonu ĝian horloĝon'
+    },
+    es: {
+      pageTitle: 'Deizar — reloj mundial para Windows',
+      tagline: 'La hora de cada país, de un vistazo.',
+      intro: 'Un reloj mundial para Windows. Pon en un solo tablero los países y las ciudades que te importan y verás la hora de cada lugar, cuánto se aleja de la tuya y si allí es de día o de noche.',
+      dlSetup: 'Descargar para Windows',
+      setupHint: 'Instalador · no necesita permisos de administrador',
+      dlPortable: 'Versión portátil',
+      portableHint: 'Un solo archivo, sin instalar, incluso desde un USB',
+      appLangs: 'La app está en español, inglés y gallego.',
+      needs: 'Para Windows 10 (versión 1809) o posterior, de 64 bits. Sin cuenta y sin internet: solo se conecta para buscar actualizaciones.',
+      smartscreen: 'Si Windows dice «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas»: los archivos no están firmados con un certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      srcCodeberg: 'Código en Codeberg',
+      allReleases: 'Todas las versiones',
+      capBoard: 'Todos los relojes a la vez, cada uno con el color de su cielo: día, crepúsculo o noche',
+      capConvert: 'Elige una hora en un reloj y mira a qué hora equivale en los demás',
+      capSearch: 'Busca un país o una ciudad y añade su reloj'
+    },
+    fr: {
+      pageTitle: 'Deizar — horloge mondiale pour Windows',
+      tagline: 'L’heure de chaque pays en un coup d’œil.',
+      intro: 'Une horloge mondiale pour Windows. Réunissez sur un seul tableau les pays et les villes qui comptent pour vous et voyez l’heure de chaque lieu, son décalage avec la vôtre et s’il y fait jour ou nuit.',
+      dlSetup: 'Télécharger pour Windows',
+      setupHint: 'Installateur · sans droits d’administrateur',
+      dlPortable: 'Version portable',
+      portableHint: 'Un seul fichier, rien à installer, fonctionne depuis une clé USB',
+      appLangs: 'L’appli elle-même est en anglais, en espagnol et en galicien.',
+      needs: 'Pour Windows 10 (version 1809) ou plus récent, 64 bits. Sans compte et sans internet : elle ne se connecte que pour chercher des mises à jour.',
+      smartscreen: 'Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » → « Exécuter quand même » : les fichiers ne sont pas signés avec un certificat Windows.',
+      srcGithub: 'Code source sur GitHub',
+      srcGitlab: 'Code source sur GitLab',
+      srcCodeberg: 'Code source sur Codeberg',
+      allReleases: 'Toutes les versions',
+      capBoard: 'Toutes les horloges à la fois, chacune teintée par son ciel : jour, crépuscule ou nuit',
+      capConvert: 'Choisissez une heure sur une horloge et voyez-la sur toutes les autres',
+      capSearch: 'Cherchez un pays ou une ville et ajoutez son horloge'
+    },
+    pt: {
+      pageTitle: 'Deizar — relógio mundial para Windows',
+      tagline: 'A hora de cada país num relance.',
+      intro: 'Um relógio mundial para Windows. Junta num só quadro os países e as cidades que te interessam e vê a hora de cada lugar, a diferença para a tua e se lá é de dia ou de noite.',
+      dlSetup: 'Transferir para Windows',
+      setupHint: 'Instalador · não precisa de permissões de administrador',
+      dlPortable: 'Versão portátil',
+      portableHint: 'Um só ficheiro, sem instalar, funciona até a partir de uma pen USB',
+      appLangs: 'A app está em inglês, espanhol e galego.',
+      needs: 'Para Windows 10 (versão 1809) ou posterior, de 64 bits. Sem conta e sem internet: só se liga para procurar atualizações.',
+      smartscreen: 'Se o Windows disser «O Windows protegeu o seu PC», clica em «Mais informações» → «Executar mesmo assim»: os ficheiros não estão assinados com um certificado Windows.',
+      srcGithub: 'Código no GitHub',
+      srcGitlab: 'Código no GitLab',
+      srcCodeberg: 'Código no Codeberg',
+      allReleases: 'Todas as versões',
+      capBoard: 'Todos os relógios ao mesmo tempo, cada um com a cor do seu céu: dia, crepúsculo ou noite',
+      capConvert: 'Escolhe uma hora num relógio e vê a que hora corresponde nos outros',
+      capSearch: 'Procura um país ou uma cidade e adiciona o seu relógio'
+    },
+    de: {
+      pageTitle: 'Deizar — Weltuhr für Windows',
+      tagline: 'Die Uhrzeit jedes Landes auf einen Blick.',
+      intro: 'Eine Weltuhr für Windows. Sammle die Länder und Städte, die dir wichtig sind, auf einer Tafel und sieh, wie spät es dort ist, wie groß der Unterschied zu deiner Zeit ist und ob dort Tag oder Nacht ist.',
+      dlSetup: 'Für Windows herunterladen',
+      setupHint: 'Installationsprogramm · keine Administratorrechte nötig',
+      dlPortable: 'Portable Version',
+      portableHint: 'Eine Datei, keine Installation, läuft auch vom USB-Stick',
+      appLangs: 'Die App selbst gibt es auf Englisch, Spanisch und Galicisch.',
+      needs: 'Für Windows 10 (Version 1809) oder neuer, 64 Bit. Ohne Konto und ohne Internet: Sie verbindet sich nur, um nach Updates zu suchen.',
+      smartscreen: 'Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“: Die Dateien sind nicht mit einem Windows-Zertifikat signiert.',
+      srcGithub: 'Quellcode auf GitHub',
+      srcGitlab: 'Quellcode auf GitLab',
+      srcCodeberg: 'Quellcode auf Codeberg',
+      allReleases: 'Alle Versionen',
+      capBoard: 'Alle Uhren auf einmal, jede in der Farbe ihres Himmels: Tag, Dämmerung oder Nacht',
+      capConvert: 'Wähle auf einer Uhr eine Zeit und sieh, wie spät es dann auf allen anderen ist',
+      capSearch: 'Suche ein Land oder eine Stadt und füge die Uhr hinzu'
+    },
+    it: {
+      pageTitle: 'Deizar — orologio mondiale per Windows',
+      tagline: 'L’ora di ogni paese in un colpo d’occhio.',
+      intro: 'Un orologio mondiale per Windows. Riunisci su un’unica bacheca i paesi e le città che ti interessano e vedi l’ora di ogni luogo, quanto dista dalla tua e se lì è giorno o notte.',
+      dlSetup: 'Scarica per Windows',
+      setupHint: 'Programma di installazione · non servono diritti di amministratore',
+      dlPortable: 'Versione portatile',
+      portableHint: 'Un solo file, niente da installare, funziona anche da chiavetta USB',
+      appLangs: 'L’app è in inglese, spagnolo e galiziano.',
+      needs: 'Per Windows 10 (versione 1809) o successivo, a 64 bit. Senza account e senza internet: si collega solo per cercare aggiornamenti.',
+      smartscreen: 'Se Windows mostra «PC protetto da Windows», fai clic su «Ulteriori informazioni» → «Esegui comunque»: i file non sono firmati con un certificato Windows.',
+      srcGithub: 'Codice su GitHub',
+      srcGitlab: 'Codice su GitLab',
+      srcCodeberg: 'Codice su Codeberg',
+      allReleases: 'Tutte le versioni',
+      capBoard: 'Tutti gli orologi insieme, ognuno con il colore del suo cielo: giorno, crepuscolo o notte',
+      capConvert: 'Scegli un’ora su un orologio e vedi a che ora corrisponde sugli altri',
+      capSearch: 'Cerca un paese o una città e aggiungi il suo orologio'
+    },
+    ru: {
+      pageTitle: 'Deizar — мировые часы для Windows',
+      tagline: 'Время в каждой стране с одного взгляда.',
+      intro: 'Мировые часы для Windows. Соберите на одной доске нужные вам страны и города и смотрите, который там час, насколько он отличается от вашего и что там сейчас — день или ночь.',
+      dlSetup: 'Скачать для Windows',
+      setupHint: 'Установщик · права администратора не нужны',
+      dlPortable: 'Портативная версия',
+      portableHint: 'Один файл, без установки, запускается даже с флешки',
+      appLangs: 'Само приложение на английском, испанском и галисийском.',
+      needs: 'Для Windows 10 (версия 1809) или новее, 64-разрядной. Без учётной записи и без интернета: подключается только для поиска обновлений.',
+      smartscreen: 'Если Windows пишет «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае»: файлы не подписаны сертификатом Windows.',
+      srcGithub: 'Исходный код на GitHub',
+      srcGitlab: 'Исходный код на GitLab',
+      srcCodeberg: 'Исходный код на Codeberg',
+      allReleases: 'Все версии',
+      capBoard: 'Все часы сразу, каждые в цвете своего неба: день, сумерки или ночь',
+      capConvert: 'Выберите время на одних часах и посмотрите, сколько будет на остальных',
+      capSearch: 'Найдите страну или город и добавьте их часы'
+    },
+    zh: {
+      pageTitle: 'Deizar — Windows 世界时钟',
+      tagline: '各国时间,一目了然。',
+      intro: '一款 Windows 世界时钟。把你关心的国家和城市放在同一块面板上,就能看到各地的时间、与你相差多少,以及那里是白天还是黑夜。',
+      dlSetup: '下载 Windows 版',
+      setupHint: '安装程序 · 无需管理员权限',
+      dlPortable: '便携版',
+      portableHint: '单个文件,无需安装,可从 U 盘运行',
+      appLangs: '应用本身提供英语、西班牙语和加利西亚语界面。',
+      needs: '适用于 64 位 Windows 10(版本 1809)或更高版本。无需账户,也无需联网:仅在检查更新时连接网络。',
+      smartscreen: '如果 Windows 显示“Windows 已保护你的电脑”,请点击“更多信息”→“仍要运行”:这些文件没有使用 Windows 证书签名。',
+      srcGithub: '在 GitHub 上查看源代码',
+      srcGitlab: '在 GitLab 上查看源代码',
+      srcCodeberg: '在 Codeberg 上查看源代码',
+      allReleases: '所有版本',
+      capBoard: '所有时钟同屏显示,各随当地天色着色:白天、暮光或黑夜',
+      capConvert: '在一个时钟上选定时间,即可看到其他各地的对应时间',
+      capSearch: '搜索国家或城市,添加它的时钟'
+    },
+    ja: {
+      pageTitle: 'Deizar — Windows 用の世界時計',
+      tagline: '各国の時刻がひと目でわかる。',
+      intro: 'Windows 用の世界時計です。気になる国や都市を 1 つのボードに並べると、それぞれの時刻、自分の時刻との差、現地が昼か夜かがわかります。',
+      dlSetup: 'Windows 版をダウンロード',
+      setupHint: 'インストーラー · 管理者権限は不要',
+      dlPortable: 'ポータブル版',
+      portableHint: 'ファイル 1 つ、インストール不要、USB メモリからも起動',
+      appLangs: 'アプリ本体は英語、スペイン語、ガリシア語に対応しています。',
+      needs: '64 ビット版の Windows 10(バージョン 1809)以降に対応。アカウントもインターネットも不要で、接続するのは更新の確認時だけです。',
+      smartscreen: '「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」をクリックしてください。ファイルは Windows 証明書で署名されていません。',
+      srcGithub: 'GitHub でソースを見る',
+      srcGitlab: 'GitLab でソースを見る',
+      srcCodeberg: 'Codeberg でソースを見る',
+      allReleases: 'すべてのリリース',
+      capBoard: 'すべての時計を一度に表示。昼・薄明・夜と、現地の空に合わせて色が変わります',
+      capConvert: '1 つの時計で時刻を選ぶと、ほかのすべての時計での時刻がわかります',
+      capSearch: '国や都市を検索して時計を追加'
+    },
+    ko: {
+      pageTitle: 'Deizar — Windows용 세계 시계',
+      tagline: '모든 나라의 시각을 한눈에.',
+      intro: 'Windows용 세계 시계입니다. 관심 있는 나라와 도시를 한 보드에 모아 두면 각 지역의 시각, 내 시각과의 차이, 그곳이 낮인지 밤인지 볼 수 있습니다.',
+      dlSetup: 'Windows용 다운로드',
+      setupHint: '설치 프로그램 · 관리자 권한 필요 없음',
+      dlPortable: '포터블 버전',
+      portableHint: '파일 하나, 설치 없이 USB에서도 실행',
+      appLangs: '앱 자체는 영어, 스페인어, 갈리시아어를 지원합니다.',
+      needs: '64비트 Windows 10(버전 1809) 이상에서 실행됩니다. 계정도 인터넷도 필요 없으며, 업데이트를 확인할 때만 연결합니다.',
+      smartscreen: '“Windows의 PC 보호” 창이 뜨면 “추가 정보” → “실행”을 누르세요. 파일이 Windows 인증서로 서명되어 있지 않기 때문입니다.',
+      srcGithub: 'GitHub에서 소스 보기',
+      srcGitlab: 'GitLab에서 소스 보기',
+      srcCodeberg: 'Codeberg에서 소스 보기',
+      allReleases: '모든 릴리스',
+      capBoard: '모든 시계를 한 번에, 낮·황혼·밤 하늘에 맞춘 색으로',
+      capConvert: '한 시계에서 시각을 고르면 다른 모든 시계의 시각이 보입니다',
+      capSearch: '나라나 도시를 검색해 시계를 추가하세요'
+    },
+    ar: {
+      pageTitle: 'Deizar — ساعة عالمية لنظام Windows',
+      tagline: 'الوقت في كل بلد بلمحة واحدة.',
+      intro: 'ساعة عالمية لنظام Windows. اجمع البلدان والمدن التي تهمك في لوحة واحدة، وشاهد الوقت في كل مكان، وفرقه عن وقتك، وهل الوقت هناك نهار أم ليل.',
+      dlSetup: 'تنزيل لنظام Windows',
+      setupHint: 'مثبّت · لا يحتاج صلاحيات المسؤول',
+      dlPortable: 'النسخة المحمولة',
+      portableHint: 'ملف واحد، دون تثبيت، يعمل حتى من ذاكرة USB',
+      appLangs: 'التطبيق نفسه متوفر بالإنجليزية والإسبانية والجاليكية.',
+      needs: 'لنظام Windows 10 (الإصدار 1809) أو أحدث، 64 بت. بلا حساب ولا حاجة إلى الإنترنت: لا يتصل إلا للبحث عن التحديثات.',
+      smartscreen: 'إذا ظهرت رسالة «قام Windows بحماية الكمبيوتر»، فانقر «مزيد من المعلومات» ← «تشغيل على أي حال»: الملفات غير موقّعة بشهادة Windows.',
+      srcGithub: 'الشيفرة على GitHub',
+      srcGitlab: 'الشيفرة على GitLab',
+      srcCodeberg: 'الشيفرة على Codeberg',
+      allReleases: 'كل الإصدارات',
+      capBoard: 'كل الساعات معًا، وكل منها بلون سمائها: نهار أو شفق أو ليل',
+      capConvert: 'اختر وقتًا على ساعة واحدة وشاهد ما يقابله على بقية الساعات',
+      capSearch: 'ابحث عن بلد أو مدينة وأضف ساعتها'
+    },
+    hi: {
+      pageTitle: 'Deizar — Windows के लिए विश्व घड़ी',
+      tagline: 'हर देश का समय, एक नज़र में।',
+      intro: 'Windows के लिए एक विश्व घड़ी। अपनी पसंद के देश और शहर एक ही बोर्ड पर रखें और देखें कि हर जगह क्या समय है, आपके समय से कितना अंतर है और वहाँ दिन है या रात।',
+      dlSetup: 'Windows के लिए डाउनलोड करें',
+      setupHint: 'इंस्टॉलर · एडमिनिस्ट्रेटर अधिकार की ज़रूरत नहीं',
+      dlPortable: 'पोर्टेबल संस्करण',
+      portableHint: 'एक ही फ़ाइल, इंस्टॉल की ज़रूरत नहीं, USB स्टिक से भी चलती है',
+      appLangs: 'ऐप स्वयं अंग्रेज़ी, स्पेनिश और गैलिशियन में है।',
+      needs: '64-बिट Windows 10 (संस्करण 1809) या नए के लिए। न खाता चाहिए, न इंटरनेट: यह केवल अपडेट खोजने के लिए कनेक्ट होता है।',
+      smartscreen: 'अगर Windows कहे “Windows ने आपके PC को सुरक्षित किया”, तो “अधिक जानकारी” → “फिर भी चलाएँ” पर क्लिक करें: फ़ाइलें Windows प्रमाणपत्र से हस्ताक्षरित नहीं हैं।',
+      srcGithub: 'GitHub पर सोर्स',
+      srcGitlab: 'GitLab पर सोर्स',
+      srcCodeberg: 'Codeberg पर सोर्स',
+      allReleases: 'सभी रिलीज़',
+      capBoard: 'सभी घड़ियाँ एक साथ, हर एक अपने आसमान के रंग में: दिन, गोधूलि या रात',
+      capConvert: 'एक घड़ी पर समय चुनें और देखें कि बाकी सब पर क्या समय होगा',
+      capSearch: 'कोई देश या शहर खोजें और उसकी घड़ी जोड़ें'
+    },
+    bn: {
+      pageTitle: 'Deizar — Windows-এর জন্য বিশ্বঘড়ি',
+      tagline: 'প্রতিটি দেশের সময়, এক নজরে।',
+      intro: 'Windows-এর জন্য একটি বিশ্বঘড়ি। আপনার প্রয়োজনের দেশ ও শহরগুলো একটি বোর্ডে রাখুন আর দেখুন প্রতিটি জায়গায় কয়টা বাজে, আপনার সময়ের সঙ্গে কত পার্থক্য এবং সেখানে দিন না রাত।',
+      dlSetup: 'Windows-এর জন্য ডাউনলোড করুন',
+      setupHint: 'ইনস্টলার · অ্যাডমিনিস্ট্রেটর অধিকার লাগে না',
+      dlPortable: 'পোর্টেবল সংস্করণ',
+      portableHint: 'একটিমাত্র ফাইল, ইনস্টল লাগে না, USB স্টিক থেকেও চলে',
+      appLangs: 'অ্যাপটি নিজে ইংরেজি, স্প্যানিশ ও গ্যালিসীয় ভাষায়।',
+      needs: '৬৪-বিট Windows 10 (সংস্করণ 1809) বা নতুনতরের জন্য। অ্যাকাউন্ট বা ইন্টারনেট লাগে না: শুধু আপডেট খুঁজতে সংযোগ করে।',
+      smartscreen: 'Windows যদি বলে “Windows আপনার PC সুরক্ষিত করেছে”, তাহলে “আরও তথ্য” → “তবুও চালান” ক্লিক করুন: ফাইলগুলো Windows সার্টিফিকেট দিয়ে স্বাক্ষরিত নয়।',
+      srcGithub: 'GitHub-এ সোর্স',
+      srcGitlab: 'GitLab-এ সোর্স',
+      srcCodeberg: 'Codeberg-এ সোর্স',
+      allReleases: 'সব রিলিজ',
+      capBoard: 'সব ঘড়ি একসঙ্গে, প্রতিটি নিজের আকাশের রঙে: দিন, গোধূলি বা রাত',
+      capConvert: 'একটি ঘড়িতে সময় বাছুন আর দেখুন বাকিগুলোতে তখন কয়টা',
+      capSearch: 'দেশ বা শহর খুঁজে তার ঘড়ি যোগ করুন'
+    },
+    ur: {
+      pageTitle: 'Deizar — Windows کے لیے عالمی گھڑی',
+      tagline: 'ہر ملک کا وقت، ایک نظر میں۔',
+      intro: 'Windows کے لیے ایک عالمی گھڑی۔ اپنی پسند کے ملک اور شہر ایک ہی بورڈ پر رکھیں اور دیکھیں کہ ہر جگہ کیا وقت ہے، آپ کے وقت سے کتنا فرق ہے اور وہاں دن ہے یا رات۔',
+      dlSetup: 'Windows کے لیے ڈاؤن لوڈ کریں',
+      setupHint: 'انسٹالر · ایڈمنسٹریٹر اختیارات کی ضرورت نہیں',
+      dlPortable: 'پورٹیبل ورژن',
+      portableHint: 'ایک ہی فائل، انسٹال کی ضرورت نہیں، USB سے بھی چلتی ہے',
+      appLangs: 'ایپ خود انگریزی، ہسپانوی اور گالیشیائی میں ہے۔',
+      needs: '64 بٹ Windows 10 (ورژن 1809) یا اس سے نئے کے لیے۔ نہ اکاؤنٹ چاہیے نہ انٹرنیٹ: یہ صرف اپ ڈیٹس تلاش کرنے کے لیے جڑتی ہے۔',
+      smartscreen: 'اگر Windows کہے ”Windows نے آپ کے PC کو محفوظ کیا“ تو ”مزید معلومات“ ← ”پھر بھی چلائیں“ پر کلک کریں: فائلیں Windows سرٹیفکیٹ سے دستخط شدہ نہیں ہیں۔',
+      srcGithub: 'GitHub پر سورس',
+      srcGitlab: 'GitLab پر سورس',
+      srcCodeberg: 'Codeberg پر سورس',
+      allReleases: 'تمام ریلیزز',
+      capBoard: 'تمام گھڑیاں ایک ساتھ، ہر ایک اپنے آسمان کے رنگ میں: دن، شفق یا رات',
+      capConvert: 'ایک گھڑی پر وقت چنیں اور دیکھیں کہ باقی سب پر کیا وقت ہوگا',
+      capSearch: 'کوئی ملک یا شہر تلاش کریں اور اس کی گھڑی شامل کریں'
+    },
+    fa: {
+      pageTitle: 'Deizar — ساعت جهانی برای Windows',
+      tagline: 'ساعت هر کشور در یک نگاه.',
+      intro: 'یک ساعت جهانی برای Windows. کشورها و شهرهایی را که برایتان مهم‌اند روی یک تابلو بگذارید و ببینید در هر جا ساعت چند است، چقدر با ساعت شما فرق دارد و آنجا روز است یا شب.',
+      dlSetup: 'دانلود برای Windows',
+      setupHint: 'نصب‌کننده · بدون نیاز به دسترسی مدیر',
+      dlPortable: 'نسخهٔ قابل‌حمل',
+      portableHint: 'یک فایل، بدون نصب، حتی از روی فلش USB',
+      appLangs: 'خود برنامه به زبان‌های انگلیسی، اسپانیایی و گالیسیایی است.',
+      needs: 'برای Windows 10 (نسخهٔ 1809) یا جدیدتر، ۶۴ بیتی. بدون حساب و بدون نیاز به اینترنت: فقط برای جست‌وجوی به‌روزرسانی وصل می‌شود.',
+      smartscreen: 'اگر Windows پیام «Windows از رایانهٔ شما محافظت کرد» را نشان داد، روی «اطلاعات بیشتر» ← «در هر صورت اجرا شود» بزنید: فایل‌ها با گواهی Windows امضا نشده‌اند.',
+      srcGithub: 'کد منبع در GitHub',
+      srcGitlab: 'کد منبع در GitLab',
+      srcCodeberg: 'کد منبع در Codeberg',
+      allReleases: 'همه نسخه‌ها',
+      capBoard: 'همهٔ ساعت‌ها با هم، هرکدام به رنگ آسمان خودش: روز، گرگ‌ومیش یا شب',
+      capConvert: 'زمانی را روی یک ساعت انتخاب کنید و معادلش را روی بقیه ببینید',
+      capSearch: 'کشور یا شهری را جست‌وجو کنید و ساعتش را بیفزایید'
+    },
+    tr: {
+      pageTitle: 'Deizar — Windows için dünya saati',
+      tagline: 'Her ülkenin saati, tek bakışta.',
+      intro: 'Windows için bir dünya saati. Senin için önemli ülkeleri ve şehirleri tek bir panoda topla; her yerde saatin kaç olduğunu, seninkinden ne kadar farklı olduğunu ve orada gündüz mü gece mi olduğunu gör.',
+      dlSetup: 'Windows için indir',
+      setupHint: 'Yükleyici · yönetici hakları gerekmez',
+      dlPortable: 'Taşınabilir sürüm',
+      portableHint: 'Tek dosya, kurulum yok, USB bellekten bile çalışır',
+      appLangs: 'Uygulamanın kendisi İngilizce, İspanyolca ve Galiçyacadır.',
+      needs: '64 bit Windows 10 (sürüm 1809) veya daha yenisi için. Hesap da internet de gerekmez: yalnızca güncelleme aramak için bağlanır.',
+      smartscreen: 'Windows “Windows bilgisayarınızı korudu” derse “Ek bilgi” → “Yine de çalıştır”a tıkla: dosyalar bir Windows sertifikasıyla imzalanmamıştır.',
+      srcGithub: 'GitHub’da kaynak kod',
+      srcGitlab: 'GitLab’da kaynak kod',
+      srcCodeberg: 'Codeberg’de kaynak kod',
+      allReleases: 'Tüm sürümler',
+      capBoard: 'Bütün saatler bir arada, her biri kendi göğünün renginde: gündüz, alacakaranlık ya da gece',
+      capConvert: 'Bir saatte bir zaman seç, diğerlerinde kaça denk geldiğini gör',
+      capSearch: 'Bir ülke ya da şehir ara, saatini ekle'
+    },
+    vi: {
+      pageTitle: 'Deizar — đồng hồ thế giới cho Windows',
+      tagline: 'Giờ của mọi quốc gia, chỉ một cái liếc mắt.',
+      intro: 'Đồng hồ thế giới cho Windows. Đặt những quốc gia và thành phố bạn quan tâm lên cùng một bảng để xem giờ ở từng nơi, chênh bao nhiêu so với giờ của bạn và ở đó đang là ngày hay đêm.',
+      dlSetup: 'Tải về cho Windows',
+      setupHint: 'Trình cài đặt · không cần quyền quản trị',
+      dlPortable: 'Bản di động',
+      portableHint: 'Một tệp duy nhất, không cần cài đặt, chạy được cả từ USB',
+      appLangs: 'Bản thân ứng dụng có tiếng Anh, tiếng Tây Ban Nha và tiếng Galicia.',
+      needs: 'Dành cho Windows 10 (phiên bản 1809) trở lên, 64-bit. Không cần tài khoản, không cần internet: chỉ kết nối để tìm bản cập nhật.',
+      smartscreen: 'Nếu Windows báo “Windows đã bảo vệ PC của bạn”, hãy nhấn “Thông tin thêm” → “Vẫn chạy”: các tệp không được ký bằng chứng chỉ Windows.',
+      srcGithub: 'Mã nguồn trên GitHub',
+      srcGitlab: 'Mã nguồn trên GitLab',
+      srcCodeberg: 'Mã nguồn trên Codeberg',
+      allReleases: 'Tất cả phiên bản',
+      capBoard: 'Mọi đồng hồ cùng lúc, mỗi chiếc mang màu bầu trời của nó: ngày, chạng vạng hoặc đêm',
+      capConvert: 'Chọn giờ trên một đồng hồ và xem giờ tương ứng trên những chiếc còn lại',
+      capSearch: 'Tìm một quốc gia hoặc thành phố rồi thêm đồng hồ'
+    },
+    id: {
+      pageTitle: 'Deizar — jam dunia untuk Windows',
+      tagline: 'Jam di setiap negara dalam sekali lihat.',
+      intro: 'Jam dunia untuk Windows. Kumpulkan negara dan kota yang penting bagimu di satu papan, lalu lihat jam di tiap tempat, selisihnya dengan jammu, dan apakah di sana siang atau malam.',
+      dlSetup: 'Unduh untuk Windows',
+      setupHint: 'Penginstal · tidak perlu hak administrator',
+      dlPortable: 'Versi portabel',
+      portableHint: 'Satu berkas, tanpa instalasi, bisa dijalankan dari flashdisk',
+      appLangs: 'Aplikasinya sendiri tersedia dalam bahasa Inggris, Spanyol, dan Galisia.',
+      needs: 'Untuk Windows 10 (versi 1809) atau lebih baru, 64-bit. Tanpa akun dan tanpa internet: hanya terhubung untuk mencari pembaruan.',
+      smartscreen: 'Jika Windows menampilkan “Windows melindungi PC Anda”, klik “Info selengkapnya” → “Tetap jalankan”: berkasnya tidak ditandatangani dengan sertifikat Windows.',
+      srcGithub: 'Kode sumber di GitHub',
+      srcGitlab: 'Kode sumber di GitLab',
+      srcCodeberg: 'Kode sumber di Codeberg',
+      allReleases: 'Semua rilis',
+      capBoard: 'Semua jam sekaligus, masing-masing dengan warna langitnya: siang, senja, atau malam',
+      capConvert: 'Pilih waktu di satu jam dan lihat padanannya di semua jam lain',
+      capSearch: 'Cari negara atau kota lalu tambahkan jamnya'
+    },
+    th: {
+      pageTitle: 'Deizar — นาฬิกาโลกสำหรับ Windows',
+      tagline: 'ดูเวลาของทุกประเทศได้ในพริบตา',
+      intro: 'นาฬิกาโลกสำหรับ Windows รวมประเทศและเมืองที่คุณสนใจไว้บนกระดานเดียว แล้วดูว่าแต่ละที่กี่โมง ต่างจากเวลาของคุณเท่าไร และที่นั่นเป็นกลางวันหรือกลางคืน',
+      dlSetup: 'ดาวน์โหลดสำหรับ Windows',
+      setupHint: 'ตัวติดตั้ง · ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ',
+      dlPortable: 'เวอร์ชันพกพา',
+      portableHint: 'ไฟล์เดียว ไม่ต้องติดตั้ง รันจาก USB ได้',
+      appLangs: 'ตัวแอปมีภาษาอังกฤษ ภาษาสเปน และภาษากาลิเซีย',
+      needs: 'สำหรับ Windows 10 (เวอร์ชัน 1809) ขึ้นไป แบบ 64 บิต ไม่ต้องมีบัญชีและไม่ต้องใช้อินเทอร์เน็ต เชื่อมต่อเฉพาะเพื่อค้นหาอัปเดตเท่านั้น',
+      smartscreen: 'หาก Windows แสดง “Windows ปกป้องพีซีของคุณ” ให้คลิก “ข้อมูลเพิ่มเติม” → “เรียกใช้ต่อไป” เพราะไฟล์ไม่ได้ลงนามด้วยใบรับรองของ Windows',
+      srcGithub: 'ซอร์สโค้ดบน GitHub',
+      srcGitlab: 'ซอร์สโค้ดบน GitLab',
+      srcCodeberg: 'ซอร์สโค้ดบน Codeberg',
+      allReleases: 'ทุกเวอร์ชัน',
+      capBoard: 'นาฬิกาทุกเรือนพร้อมกัน แต่ละเรือนมีสีตามท้องฟ้าของที่นั่น: กลางวัน สนธยา หรือกลางคืน',
+      capConvert: 'เลือกเวลาบนนาฬิกาเรือนหนึ่ง แล้วดูว่าตรงกับกี่โมงบนเรือนอื่น',
+      capSearch: 'ค้นหาประเทศหรือเมืองแล้วเพิ่มนาฬิกา'
+    },
+    sw: {
+      pageTitle: 'Deizar — saa ya dunia kwa Windows',
+      tagline: 'Saa ya kila nchi kwa mtazamo mmoja.',
+      intro: 'Saa ya dunia kwa Windows. Weka nchi na miji unayoijali kwenye ubao mmoja, uone ni saa ngapi kila mahali, tofauti yake na saa yako, na kama huko ni mchana au usiku.',
+      dlSetup: 'Pakua kwa Windows',
+      setupHint: 'Kisakinishi · hakihitaji haki za msimamizi',
+      dlPortable: 'Toleo linalobebeka',
+      portableHint: 'Faili moja, bila kusakinisha, hata kutoka kwenye USB',
+      appLangs: 'Programu yenyewe iko kwa Kiingereza, Kihispania na Kigalisia.',
+      needs: 'Kwa Windows 10 (toleo la 1809) au jipya zaidi, biti 64. Haihitaji akaunti wala intaneti: huunganishwa tu kutafuta masasisho.',
+      smartscreen: 'Windows ikisema “Windows protected your PC”, bofya “More info” → “Run anyway”: faili hazijatiwa saini kwa cheti cha Windows.',
+      srcGithub: 'Msimbo kwenye GitHub',
+      srcGitlab: 'Msimbo kwenye GitLab',
+      srcCodeberg: 'Msimbo kwenye Codeberg',
+      allReleases: 'Matoleo yote',
+      capBoard: 'Saa zote kwa pamoja, kila moja kwa rangi ya anga yake: mchana, machweo au usiku',
+      capConvert: 'Chagua wakati kwenye saa moja uone ni saa ngapi kwenye nyingine zote',
+      capSearch: 'Tafuta nchi au mji na uongeze saa yake'
+    },
+    te: {
+      pageTitle: 'Deizar — Windows కోసం ప్రపంచ గడియారం',
+      tagline: 'ప్రతి దేశంలోని సమయం, ఒక్క చూపులో.',
+      intro: 'Windows కోసం ఒక ప్రపంచ గడియారం. మీకు కావలసిన దేశాలను, నగరాలను ఒకే బోర్డుపై ఉంచి, ప్రతి చోటా సమయం ఎంతో, మీ సమయానికి ఎంత తేడా ఉందో, అక్కడ పగలో రాత్రో చూడండి.',
+      dlSetup: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
+      setupHint: 'ఇన్‌స్టాలర్ · అడ్మినిస్ట్రేటర్ హక్కులు అవసరం లేదు',
+      dlPortable: 'పోర్టబుల్ వెర్షన్',
+      portableHint: 'ఒకే ఫైల్, ఇన్‌స్టాల్ అవసరం లేదు, USB నుండి కూడా నడుస్తుంది',
+      appLangs: 'యాప్ ఇంగ్లీష్, స్పానిష్, గలీషియన్ భాషల్లో ఉంది.',
+      needs: '64-బిట్ Windows 10 (వెర్షన్ 1809) లేదా కొత్తదాని కోసం. ఖాతా అవసరం లేదు, ఇంటర్నెట్ అవసరం లేదు: అప్‌డేట్‌ల కోసం వెతకడానికి మాత్రమే కనెక్ట్ అవుతుంది.',
+      smartscreen: 'Windows “Windows మీ PCని రక్షించింది” అని చూపిస్తే, “మరింత సమాచారం” → “అయినా రన్ చేయి” క్లిక్ చేయండి: ఫైళ్లు Windows సర్టిఫికేట్‌తో సంతకం చేయబడలేదు.',
+      srcGithub: 'GitHub లో సోర్స్',
+      srcGitlab: 'GitLab లో సోర్స్',
+      srcCodeberg: 'Codeberg లో సోర్స్',
+      allReleases: 'అన్ని విడుదలలు',
+      capBoard: 'అన్ని గడియారాలు ఒకేసారి, ప్రతిదీ తన ఆకాశం రంగులో: పగలు, సంధ్య లేదా రాత్రి',
+      capConvert: 'ఒక గడియారంలో సమయాన్ని ఎంచుకుని, మిగతా వాటిలో ఎంత అవుతుందో చూడండి',
+      capSearch: 'దేశం లేదా నగరాన్ని వెతికి దాని గడియారాన్ని జోడించండి'
+    },
+    ta: {
+      pageTitle: 'Deizar — Windows-க்கான உலகக் கடிகாரம்',
+      tagline: 'ஒவ்வொரு நாட்டின் நேரமும் ஒரே பார்வையில்.',
+      intro: 'Windows-க்கான உலகக் கடிகாரம். உங்களுக்கு முக்கியமான நாடுகளையும் நகரங்களையும் ஒரே பலகையில் வைத்து, ஒவ்வோர் இடத்திலும் நேரம் என்ன, உங்கள் நேரத்திலிருந்து எவ்வளவு வேறுபாடு, அங்கே பகலா இரவா என்று பாருங்கள்.',
+      dlSetup: 'Windows-க்கு பதிவிறக்கு',
+      setupHint: 'நிறுவி · நிர்வாகி உரிமைகள் தேவையில்லை',
+      dlPortable: 'கையடக்கப் பதிப்பு',
+      portableHint: 'ஒரே கோப்பு, நிறுவத் தேவையில்லை, USB-இலிருந்தும் இயங்கும்',
+      appLangs: 'செயலி ஆங்கிலம், ஸ்பானிஷ் மற்றும் காலிசியனில் உள்ளது.',
+      needs: '64-பிட் Windows 10 (பதிப்பு 1809) அல்லது புதியதற்கு. கணக்கும் இணையமும் தேவையில்லை: புதுப்பிப்புகளைத் தேட மட்டுமே இணைகிறது.',
+      smartscreen: 'Windows “Windows உங்கள் கணினியைப் பாதுகாத்தது” என்று காட்டினால், “மேலும் தகவல்” → “எப்படியும் இயக்கு” என்பதைக் கிளிக் செய்யவும்: கோப்புகள் Windows சான்றிதழால் கையொப்பமிடப்படவில்லை.',
+      srcGithub: 'GitHub-இல் மூலக் குறியீடு',
+      srcGitlab: 'GitLab-இல் மூலக் குறியீடு',
+      srcCodeberg: 'Codeberg-இல் மூலக் குறியீடு',
+      allReleases: 'அனைத்து வெளியீடுகள்',
+      capBoard: 'எல்லாக் கடிகாரங்களும் ஒரே நேரத்தில், ஒவ்வொன்றும் அதன் வானத்தின் நிறத்தில்: பகல், அந்தி அல்லது இரவு',
+      capConvert: 'ஒரு கடிகாரத்தில் நேரத்தைத் தேர்ந்து, மற்றவற்றில் என்ன நேரம் என்று பாருங்கள்',
+      capSearch: 'ஒரு நாட்டையோ நகரத்தையோ தேடி அதன் கடிகாரத்தைச் சேருங்கள்'
+    },
+    pa: {
+      pageTitle: 'Deizar — Windows ਲਈ ਵਿਸ਼ਵ ਘੜੀ',
+      tagline: 'ਹਰ ਦੇਸ਼ ਦਾ ਸਮਾਂ, ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ।',
+      intro: 'Windows ਲਈ ਇੱਕ ਵਿਸ਼ਵ ਘੜੀ। ਆਪਣੀ ਲੋੜ ਦੇ ਦੇਸ਼ ਅਤੇ ਸ਼ਹਿਰ ਇੱਕੋ ਬੋਰਡ ’ਤੇ ਰੱਖੋ ਅਤੇ ਦੇਖੋ ਕਿ ਹਰ ਥਾਂ ਕੀ ਸਮਾਂ ਹੈ, ਤੁਹਾਡੇ ਸਮੇਂ ਨਾਲੋਂ ਕਿੰਨਾ ਫ਼ਰਕ ਹੈ ਅਤੇ ਉੱਥੇ ਦਿਨ ਹੈ ਜਾਂ ਰਾਤ।',
+      dlSetup: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
+      setupHint: 'ਇੰਸਟਾਲਰ · ਐਡਮਿਨਿਸਟ੍ਰੇਟਰ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਨਹੀਂ',
+      dlPortable: 'ਪੋਰਟੇਬਲ ਵਰਜਨ',
+      portableHint: 'ਇੱਕੋ ਫ਼ਾਈਲ, ਇੰਸਟਾਲ ਦੀ ਲੋੜ ਨਹੀਂ, USB ਤੋਂ ਵੀ ਚੱਲਦੀ ਹੈ',
+      appLangs: 'ਐਪ ਆਪ ਅੰਗਰੇਜ਼ੀ, ਸਪੇਨੀ ਅਤੇ ਗੈਲੀਸ਼ੀਅਨ ਵਿੱਚ ਹੈ।',
+      needs: '64-ਬਿਟ Windows 10 (ਵਰਜਨ 1809) ਜਾਂ ਨਵੇਂ ਲਈ। ਨਾ ਖਾਤਾ ਚਾਹੀਦਾ ਹੈ, ਨਾ ਇੰਟਰਨੈੱਟ: ਇਹ ਸਿਰਫ਼ ਅੱਪਡੇਟ ਲੱਭਣ ਲਈ ਕਨੈਕਟ ਹੁੰਦੀ ਹੈ।',
+      smartscreen: 'ਜੇ Windows ਕਹੇ “Windows ਨੇ ਤੁਹਾਡੇ PC ਦੀ ਰੱਖਿਆ ਕੀਤੀ”, ਤਾਂ “ਹੋਰ ਜਾਣਕਾਰੀ” → “ਫਿਰ ਵੀ ਚਲਾਓ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ: ਫ਼ਾਈਲਾਂ Windows ਸਰਟੀਫ਼ਿਕੇਟ ਨਾਲ ਦਸਤਖ਼ਤ ਨਹੀਂ ਹਨ।',
+      srcGithub: 'GitHub ਉੱਤੇ ਸੋਰਸ',
+      srcGitlab: 'GitLab ਉੱਤੇ ਸੋਰਸ',
+      srcCodeberg: 'Codeberg ਉੱਤੇ ਸੋਰਸ',
+      allReleases: 'ਸਾਰੀਆਂ ਰਿਲੀਜ਼ਾਂ',
+      capBoard: 'ਸਾਰੀਆਂ ਘੜੀਆਂ ਇਕੱਠੀਆਂ, ਹਰ ਇੱਕ ਆਪਣੇ ਅਸਮਾਨ ਦੇ ਰੰਗ ਵਿੱਚ: ਦਿਨ, ਘੁਸਮੁਸਾ ਜਾਂ ਰਾਤ',
+      capConvert: 'ਇੱਕ ਘੜੀ ’ਤੇ ਸਮਾਂ ਚੁਣੋ ਅਤੇ ਦੇਖੋ ਕਿ ਬਾਕੀ ਸਾਰੀਆਂ ’ਤੇ ਕੀ ਸਮਾਂ ਹੋਵੇਗਾ',
+      capSearch: 'ਕੋਈ ਦੇਸ਼ ਜਾਂ ਸ਼ਹਿਰ ਲੱਭੋ ਅਤੇ ਉਸ ਦੀ ਘੜੀ ਜੋੜੋ'
+    }
+  };
+
+  function applyTexts() {
+    document.title = t('pageTitle');
+    document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
+    var ids = {
+      'page-tagline': 'tagline', 'page-intro': 'intro',
+      'dl-setup-label': 'dlSetup', 'dl-setup-hint': 'setupHint', 'dl-portable-label': 'dlPortable',
+      'dl-portable-hint': 'portableHint', 'app-langs': 'appLangs', 'needs-text': 'needs',
+      'smartscreen': 'smartscreen', 'src-github': 'srcGithub', 'src-gitlab': 'srcGitlab',
+      'src-codeberg': 'srcCodeberg', 'all-releases': 'allReleases', 'cap-board': 'capBoard',
+      'cap-convert': 'capConvert', 'cap-search': 'capSearch'
+    };
+    Object.keys(ids).forEach(function (id) {
+      document.getElementById(id).textContent = t(ids[id]);
+    });
+  }
+
+  var page = BrerenCommon.createPage(STRINGS, {
+    applyTexts: applyTexts
+  });
+  var t = page.t;
+  page.start();
+  BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
+})();
+</script>
+</body>
+</html>

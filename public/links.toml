@@ -51,3 +51,11 @@ name = "Get started"
   description = "Windows tray app that shows how much of your Claude plan you’ve used — the session, the week and each model’s limit, with when each one resets."
   icon = "icons/burnwarden.svg"
   color = "#ff7a1f"
+
+  [[categories.items]]
+  id = "deizar"
+  name = "Deizar"
+  url = "https://breren.com/deizar/"
+  description = "World clock for Windows — the time in the countries and cities you choose on one board, with day and night and a time converter."
+  icon = "icons/deizar.svg"
+  color = "#f29d1f"

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/23 22:41:37.167395
++ Revised: 	2026/12/23 22:47:11.944656
 -->
 
 # Changelog
@@ -32,6 +32,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed the Reixa page's dark screenshot, which showed a few buttons in the
   light look because the picture was drawn mid-fade.
+
+- Fixed site deploys that failed when GitHub hadn't listed the uploaded
+  files yet: the workflow now tries again after 10 and 60 seconds
+  ([deploy-pages.yml](.github/workflows/deploy-pages.yml)). Its actions
+  moved to their current versions, off the deprecated Node.js 20.
 
 ## [1.1.0] - 2026-12-22
 

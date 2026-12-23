@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/23 21:41:35.579270
++ Revised: 	2026/12/23 21:50:20.794426
 -->
 
 # Changelog
@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   languages, what it needs and the SmartScreen warning, source links, and
   light/dark screenshots of the board, the time converter and the search,
   translated for every supported locale.
+
+- Added a Reixa portal tile and a page at `breren.com/reixa/`
+  ([public/reixa/index.html](public/reixa/index.html)): what the app does,
+  its animated logo, a light/dark screenshot and a notice that the first
+  version is on its way instead of download buttons, translated for every
+  supported locale.
 
 ## [1.1.0] - 2026-12-22
 

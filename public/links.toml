@@ -59,3 +59,11 @@ name = "Get started"
   description = "World clock for Windows — the time in the countries and cities you choose on one board, with day and night and a time converter."
   icon = "icons/deizar.svg"
   color = "#f29d1f"
+
+  [[categories.items]]
+  id = "reixa"
+  name = "Reixa"
+  url = "https://breren.com/reixa/"
+  description = "Grids for your monitors, on Windows — each window stays in its cell, and goes back if you move it by accident. Still being built."
+  icon = "icons/reixa.svg"
+  color = "#e0356b"

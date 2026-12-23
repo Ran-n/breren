@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = localStorage.getItem('breren-theme');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  html[data-theme="dark"] { background: #282828; }
+  html[data-theme="light"] { background: #fbf1c7; }
+</style>
+<title>Reixa</title>
+<meta name="description" content="Reixa: your windows, where you left them. A Windows app that divides your monitors into grids and keeps each window in its cell.">
+<link rel="icon" type="image/svg+xml" href="../icons/reixa.svg">
+<link rel="stylesheet" href="../common.css">
+<style>
+  .app-icon {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 0.75rem;
+  }
+  .intro {
+    max-width: 36rem;
+    margin: 0.9rem auto 0;
+    line-height: 1.55;
+  }
+  /* Takes the place of the download buttons until the first release. */
+  .status {
+    width: fit-content;
+    max-width: 36rem;
+    margin: 0 auto 1.25rem;
+    padding: 0.7rem 1.2rem;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-wrap: balance;
+    text-align: center;
+  }
+  .notes {
+    max-width: 36rem;
+    margin: 0 auto 1.4rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .notes p { margin: 0; }
+  .notes p + p { margin-top: 0.5rem; }
+  .shots { margin-top: 3rem; }
+  .shots figure { margin: 0; text-align: center; }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  /* Each screenshot comes in the app's light and dark theme; show the one
+     matching the page. Hidden lazy images are never fetched. */
+  html[data-theme="dark"] .shot-light,
+  html[data-theme="light"] .shot-dark { display: none; }
+  .shots figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+  @media (max-width: 560px) {
+    main { padding: 5rem 1rem 4rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand-home" id="brand-home" href="../"></a>
+  <div class="toolbar">
+    <div class="lang-picker">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+        <span class="flag" id="lang-trigger-flag"></span>
+        <span id="lang-trigger-name"></span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button"></button>
+  </div>
+  <header>
+    <img class="app-icon" src="../icons/reixa-animated.svg" alt="">
+    <h1>Reixa</h1>
+    <p class="tagline" id="page-tagline"></p>
+    <p class="intro" id="page-intro"></p>
+  </header>
+
+  <p class="status" id="status"></p>
+
+  <div class="notes">
+    <p id="how-text"></p>
+    <p id="layouts-text"></p>
+    <p id="app-langs"></p>
+  </div>
+
+  <section class="shots">
+    <figure>
+      <img class="shot-light" src="screenshots/grids-light.png" width="1140" height="620" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/grids-dark.png" width="1140" height="620" alt="" loading="lazy">
+      <figcaption id="cap-grids"></figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.1</a>
+  </footer>
+</main>
+<script src="../common.js"></script>
+<script>
+(function () {
+  var STRINGS = {
+    gl: {
+      pageTitle: 'Reixa — as túas xanelas, onde as deixaches',
+      tagline: 'As túas xanelas, onde as deixaches.',
+      intro: 'Reixa divide as túas pantallas en reixas e mantén cada xanela na súa cela. Se moves unha sen querer, volve ao seu sitio.',
+      status: 'Aínda en construción: a primeira versión para Windows está en camiño.',
+      how: 'Mantén Maiús mentres arrastras unha xanela e sóltaa nunha cela, ou preme na cela e escolle a xanela dunha lista. As que non escollas móvense libremente.',
+      layouts: 'Garda varias disposicións e cambia dunha a outra desde a bandexa ou cun atallo de teclado.',
+      appLangs: 'A app está en galego e inglés.',
+      capGrids: 'As túas pantallas, as súas reixas e a xanela que hai en cada cela'
+    },
+    en: {
+      pageTitle: 'Reixa — your windows, where you left them',
+      tagline: 'Your windows, where you left them.',
+      intro: 'Reixa divides your monitors into grids and keeps each window in its cell. Move one by accident and it goes back.',
+      status: 'Still being built: the first version for Windows is on its way.',
+      how: 'Hold Shift while you drag a window and drop it on a cell, or click the cell and pick the window from a list. Windows you don’t pick move freely.',
+      layouts: 'Save several layouts and switch between them from the tray or with a keyboard shortcut.',
+      appLangs: 'The app itself is in English and Galician.',
+      capGrids: 'Your monitors, their grids and the window in each cell'
+    },
+    eo: {
+      pageTitle: 'Reixa — viaj fenestroj, kie vi lasis ilin',
+      tagline: 'Viaj fenestroj, kie vi lasis ilin.',
+      intro: 'Reixa dividas viajn ekranojn en kradojn kaj tenas ĉiun fenestron en ĝia ĉelo. Se vi movas iun hazarde, ĝi revenas.',
+      status: 'Ankoraŭ konstruata: la unua versio por Windows estas survoje.',
+      how: 'Tenu Shift dum vi trenas fenestron kaj faligu ĝin sur ĉelon, aŭ alklaku la ĉelon kaj elektu la fenestron el listo. Fenestroj, kiujn vi ne elektas, moviĝas libere.',
+      layouts: 'Konservu plurajn aranĝojn kaj ŝanĝu inter ili el la sistempleto aŭ per klavkombino.',
+      appLangs: 'La aplikaĵo mem estas en la galega kaj la angla.',
+      capGrids: 'Viaj ekranoj, iliaj kradoj kaj la fenestro en ĉiu ĉelo'
+    },
+    es: {
+      pageTitle: 'Reixa — tus ventanas, donde las dejaste',
+      tagline: 'Tus ventanas, donde las dejaste.',
+      intro: 'Reixa divide tus monitores en cuadrículas y mantiene cada ventana en su celda. Si mueves una sin querer, vuelve a su sitio.',
+      status: 'Todavía en construcción: la primera versión para Windows está en camino.',
+      how: 'Mantén Mayús mientras arrastras una ventana y suéltala en una celda, o haz clic en la celda y elige la ventana de una lista. Las que no elijas se mueven libremente.',
+      layouts: 'Guarda varias disposiciones y cambia de una a otra desde la bandeja o con un atajo de teclado.',
+      appLangs: 'La app está en gallego e inglés.',
+      capGrids: 'Tus monitores, sus cuadrículas y la ventana que hay en cada celda'
+    },
+    fr: {
+      pageTitle: 'Reixa — vos fenêtres, là où vous les avez laissées',
+      tagline: 'Vos fenêtres, là où vous les avez laissées.',
+      intro: 'Reixa divise vos écrans en grilles et garde chaque fenêtre dans sa case. Déplacez-en une par accident, elle y revient.',
+      status: 'Encore en construction : la première version pour Windows arrive.',
+      how: 'Maintenez Maj en faisant glisser une fenêtre et déposez-la sur une case, ou cliquez sur la case et choisissez la fenêtre dans une liste. Les fenêtres que vous ne choisissez pas bougent librement.',
+      layouts: 'Enregistrez plusieurs dispositions et passez de l’une à l’autre depuis la zone de notification ou par un raccourci clavier.',
+      appLangs: 'L’appli elle-même est en galicien et en anglais.',
+      capGrids: 'Vos écrans, leurs grilles et la fenêtre de chaque case'
+    },
+    pt: {
+      pageTitle: 'Reixa — as tuas janelas, onde as deixaste',
+      tagline: 'As tuas janelas, onde as deixaste.',
+      intro: 'O Reixa divide os teus monitores em grelhas e mantém cada janela na sua célula. Se moveres uma sem querer, ela volta ao lugar.',
+      status: 'Ainda em construção: a primeira versão para Windows está a caminho.',
+      how: 'Mantém Shift premido enquanto arrastas uma janela e larga-a numa célula, ou clica na célula e escolhe a janela numa lista. As que não escolheres movem-se livremente.',
+      layouts: 'Guarda várias disposições e muda de uma para outra na área de notificação ou com um atalho de teclado.',
+      appLangs: 'A app está em galego e inglês.',
+      capGrids: 'Os teus monitores, as suas grelhas e a janela de cada célula'
+    },
+    de: {
+      pageTitle: 'Reixa — deine Fenster, wo du sie gelassen hast',
+      tagline: 'Deine Fenster, wo du sie gelassen hast.',
+      intro: 'Reixa teilt deine Monitore in Raster und hält jedes Fenster in seiner Zelle. Verschiebst du eines aus Versehen, kehrt es zurück.',
+      status: 'Noch im Bau: Die erste Version für Windows ist unterwegs.',
+      how: 'Halte beim Ziehen eines Fensters die Umschalttaste und lass es auf einer Zelle los, oder klicke auf die Zelle und wähle das Fenster aus einer Liste. Fenster, die du nicht auswählst, bleiben frei beweglich.',
+      layouts: 'Speichere mehrere Anordnungen und wechsle im Infobereich oder per Tastenkürzel zwischen ihnen.',
+      appLangs: 'Die App selbst gibt es auf Galicisch und Englisch.',
+      capGrids: 'Deine Monitore, ihre Raster und das Fenster in jeder Zelle'
+    },
+    it: {
+      pageTitle: 'Reixa — le tue finestre, dove le hai lasciate',
+      tagline: 'Le tue finestre, dove le hai lasciate.',
+      intro: 'Reixa divide i tuoi monitor in griglie e tiene ogni finestra nella sua cella. Se ne sposti una per sbaglio, torna al suo posto.',
+      status: 'Ancora in costruzione: la prima versione per Windows è in arrivo.',
+      how: 'Tieni premuto Maiusc mentre trascini una finestra e rilasciala su una cella, oppure fai clic sulla cella e scegli la finestra da un elenco. Quelle che non scegli si muovono liberamente.',
+      layouts: 'Salva più disposizioni e passa dall’una all’altra dall’area di notifica o con una scorciatoia da tastiera.',
+      appLangs: 'L’app è in galiziano e in inglese.',
+      capGrids: 'I tuoi monitor, le loro griglie e la finestra in ogni cella'
+    },
+    ru: {
+      pageTitle: 'Reixa — ваши окна там, где вы их оставили',
+      tagline: 'Ваши окна там, где вы их оставили.',
+      intro: 'Reixa делит мониторы на сетки и держит каждое окно в своей ячейке. Сдвинете окно случайно — оно вернётся.',
+      status: 'Ещё в разработке: первая версия для Windows уже на подходе.',
+      how: 'Удерживайте Shift, перетаскивая окно, и отпустите его над ячейкой или щёлкните ячейку и выберите окно из списка. Окна, которые вы не выбрали, двигаются свободно.',
+      layouts: 'Сохраняйте несколько раскладок и переключайтесь между ними из области уведомлений или сочетанием клавиш.',
+      appLangs: 'Само приложение на галисийском и английском.',
+      capGrids: 'Ваши мониторы, их сетки и окно в каждой ячейке'
+    },
+    zh: {
+      pageTitle: 'Reixa — 窗口始终在你放置的位置',
+      tagline: '窗口始终在你放置的位置。',
+      intro: 'Reixa 把你的显示器划分成网格,让每个窗口待在自己的格子里。不小心移动了,它会自己回去。',
+      status: '仍在开发中:首个 Windows 版本即将推出。',
+      how: '拖动窗口时按住 Shift,把它放到某个格子上;也可以点击格子,从列表中选择窗口。未选择的窗口可自由移动。',
+      layouts: '保存多个布局,从托盘或用键盘快捷键切换。',
+      appLangs: '应用本身提供加利西亚语和英语界面。',
+      capGrids: '你的显示器、各自的网格,以及每个格子里的窗口'
+    },
+    ja: {
+      pageTitle: 'Reixa — ウィンドウは、置いた場所のままに',
+      tagline: 'ウィンドウは、置いた場所のままに。',
+      intro: 'Reixa はモニターをグリッドに分け、各ウィンドウをそのマスに保ちます。うっかり動かしても元に戻ります。',
+      status: 'まだ開発中です。Windows 向けの最初のバージョンをまもなくお届けします。',
+      how: 'Shift を押しながらウィンドウをドラッグしてマスの上で離すか、マスをクリックして一覧からウィンドウを選びます。選んでいないウィンドウは自由に動かせます。',
+      layouts: '複数のレイアウトを保存し、トレイやキーボードショートカットで切り替えられます。',
+      appLangs: 'アプリ本体はガリシア語と英語に対応しています。',
+      capGrids: 'モニターとそのグリッド、各マスに入っているウィンドウ'
+    },
+    ko: {
+      pageTitle: 'Reixa — 창은 두었던 그 자리에',
+      tagline: '창은 두었던 그 자리에.',
+      intro: 'Reixa는 모니터를 격자로 나누고 창마다 제 칸에 머물게 합니다. 실수로 옮겨도 제자리로 돌아갑니다.',
+      status: '아직 개발 중입니다. Windows용 첫 버전이 곧 나옵니다.',
+      how: 'Shift를 누른 채 창을 끌어 칸 위에 놓거나, 칸을 클릭해 목록에서 창을 고르세요. 고르지 않은 창은 자유롭게 움직입니다.',
+      layouts: '여러 레이아웃을 저장하고 트레이나 키보드 단축키로 전환하세요.',
+      appLangs: '앱 자체는 갈리시아어와 영어를 지원합니다.',
+      capGrids: '모니터와 그 격자, 그리고 칸마다 들어 있는 창'
+    },
+    ar: {
+      pageTitle: 'Reixa — نوافذك حيث تركتها',
+      tagline: 'نوافذك حيث تركتها.',
+      intro: 'يقسم Reixa شاشاتك إلى شبكات ويبقي كل نافذة في خليتها. وإن حرّكت إحداها دون قصد عادت إلى مكانها.',
+      status: 'ما زال قيد التطوير: الإصدار الأول لنظام Windows في الطريق.',
+      how: 'اضغط Shift أثناء سحب نافذة وأفلتها فوق خلية، أو انقر الخلية واختر النافذة من قائمة. النوافذ التي لا تختارها تتحرك بحرية.',
+      layouts: 'احفظ عدة تخطيطات وانتقل بينها من شريط المهام أو باختصار من لوحة المفاتيح.',
+      appLangs: 'التطبيق نفسه متوفر بالجاليكية والإنجليزية.',
+      capGrids: 'شاشاتك وشبكاتها والنافذة الموجودة في كل خلية'
+    },
+    hi: {
+      pageTitle: 'Reixa — आपकी विंडो, जहाँ आपने छोड़ी थीं',
+      tagline: 'आपकी विंडो, जहाँ आपने छोड़ी थीं।',
+      intro: 'Reixa आपके मॉनिटरों को ग्रिड में बाँटता है और हर विंडो को उसके खाने में रखता है। गलती से हिल जाए तो वह वापस लौट आती है।',
+      status: 'अभी बन रहा है: Windows के लिए पहला संस्करण आने वाला है।',
+      how: 'Shift दबाए रखकर विंडो खींचें और किसी खाने पर छोड़ें, या खाने पर क्लिक करके सूची से विंडो चुनें। जो विंडो आप नहीं चुनते, वे आज़ादी से हिलती हैं।',
+      layouts: 'कई लेआउट सहेजें और ट्रे या कीबोर्ड शॉर्टकट से उनके बीच बदलें।',
+      appLangs: 'ऐप स्वयं गैलिशियन और अंग्रेज़ी में है।',
+      capGrids: 'आपके मॉनिटर, उनके ग्रिड और हर खाने की विंडो'
+    },
+    bn: {
+      pageTitle: 'Reixa — আপনার উইন্ডো, যেখানে রেখেছিলেন',
+      tagline: 'আপনার উইন্ডো, যেখানে রেখেছিলেন।',
+      intro: 'Reixa আপনার মনিটরগুলোকে গ্রিডে ভাগ করে এবং প্রতিটি উইন্ডোকে তার ঘরে রাখে। ভুলে সরিয়ে ফেললে সেটি ফিরে যায়।',
+      status: 'এখনও তৈরি হচ্ছে: Windows-এর প্রথম সংস্করণ আসছে।',
+      how: 'Shift চেপে ধরে উইন্ডো টেনে কোনো ঘরে ছাড়ুন, অথবা ঘরে ক্লিক করে তালিকা থেকে উইন্ডো বাছুন। যেগুলো বাছেননি সেগুলো অবাধে সরে।',
+      layouts: 'একাধিক লেআউট সংরক্ষণ করুন এবং ট্রে বা কিবোর্ড শর্টকাট দিয়ে বদলান।',
+      appLangs: 'অ্যাপটি নিজে গ্যালিসীয় ও ইংরেজিতে।',
+      capGrids: 'আপনার মনিটর, তাদের গ্রিড এবং প্রতিটি ঘরের উইন্ডো'
+    },
+    ur: {
+      pageTitle: 'Reixa — آپ کی ونڈوز، جہاں آپ نے چھوڑی تھیں',
+      tagline: 'آپ کی ونڈوز، جہاں آپ نے چھوڑی تھیں۔',
+      intro: 'Reixa آپ کے مانیٹروں کو گرڈ میں بانٹتی ہے اور ہر ونڈو کو اس کے خانے میں رکھتی ہے۔ غلطی سے ہل جائے تو وہ واپس لوٹ آتی ہے۔',
+      status: 'ابھی بن رہی ہے: Windows کے لیے پہلا ورژن آنے والا ہے۔',
+      how: 'Shift دبائے رکھ کر ونڈو کھینچیں اور کسی خانے پر چھوڑیں، یا خانے پر کلک کر کے فہرست سے ونڈو چنیں۔ جو ونڈوز آپ نہیں چنتے وہ آزادانہ حرکت کرتی ہیں۔',
+      layouts: 'کئی لے آؤٹ محفوظ کریں اور ٹرے یا کی بورڈ شارٹ کٹ سے ان کے درمیان بدلیں۔',
+      appLangs: 'ایپ خود گالیشیائی اور انگریزی میں ہے۔',
+      capGrids: 'آپ کے مانیٹر، ان کے گرڈ اور ہر خانے کی ونڈو'
+    },
+    fa: {
+      pageTitle: 'Reixa — پنجره‌هایتان، همان‌جا که گذاشتید',
+      tagline: 'پنجره‌هایتان، همان‌جا که گذاشتید.',
+      intro: 'Reixa نمایشگرهایتان را به شبکه تقسیم می‌کند و هر پنجره را در خانهٔ خودش نگه می‌دارد. اگر یکی را ناخواسته جابه‌جا کنید، برمی‌گردد.',
+      status: 'هنوز در دست ساخت است: نخستین نسخه برای Windows در راه است.',
+      how: 'هنگام کشیدن پنجره Shift را نگه دارید و آن را روی یک خانه رها کنید، یا روی خانه کلیک کنید و پنجره را از فهرست برگزینید. پنجره‌هایی که انتخاب نکنید آزادانه جابه‌جا می‌شوند.',
+      layouts: 'چند چیدمان ذخیره کنید و از سینی سیستم یا با میان‌بر صفحه‌کلید میان آن‌ها جابه‌جا شوید.',
+      appLangs: 'خود برنامه به زبان‌های گالیسیایی و انگلیسی است.',
+      capGrids: 'نمایشگرهای شما، شبکه‌هایشان و پنجرهٔ هر خانه'
+    },
+    tr: {
+      pageTitle: 'Reixa — pencerelerin, bıraktığın yerde',
+      tagline: 'Pencerelerin, bıraktığın yerde.',
+      intro: 'Reixa monitörlerini ızgaralara böler ve her pencereyi kendi hücresinde tutar. Birini yanlışlıkla oynatırsan yerine döner.',
+      status: 'Hâlâ yapım aşamasında: Windows için ilk sürüm yolda.',
+      how: 'Bir pencereyi sürüklerken Shift’i basılı tutup bir hücreye bırak ya da hücreye tıklayıp pencereyi listeden seç. Seçmediğin pencereler serbestçe hareket eder.',
+      layouts: 'Birden çok düzen kaydet, bildirim alanından ya da klavye kısayoluyla aralarında geçiş yap.',
+      appLangs: 'Uygulamanın kendisi Galiçyaca ve İngilizcedir.',
+      capGrids: 'Monitörlerin, ızgaraları ve her hücredeki pencere'
+    },
+    vi: {
+      pageTitle: 'Reixa — cửa sổ ở đúng nơi bạn để',
+      tagline: 'Cửa sổ ở đúng nơi bạn để.',
+      intro: 'Reixa chia màn hình của bạn thành các lưới và giữ mỗi cửa sổ trong ô của nó. Lỡ tay di chuyển, nó sẽ tự quay về.',
+      status: 'Vẫn đang được xây dựng: phiên bản đầu tiên cho Windows sắp ra mắt.',
+      how: 'Giữ Shift khi kéo cửa sổ rồi thả vào một ô, hoặc nhấn vào ô và chọn cửa sổ từ danh sách. Những cửa sổ bạn không chọn vẫn di chuyển tự do.',
+      layouts: 'Lưu nhiều bố cục và chuyển đổi từ khay hệ thống hoặc bằng phím tắt.',
+      appLangs: 'Bản thân ứng dụng có tiếng Galicia và tiếng Anh.',
+      capGrids: 'Các màn hình, lưới của chúng và cửa sổ trong từng ô'
+    },
+    id: {
+      pageTitle: 'Reixa — jendelamu, di tempat kamu meninggalkannya',
+      tagline: 'Jendelamu, di tempat kamu meninggalkannya.',
+      intro: 'Reixa membagi monitormu menjadi kisi dan menjaga tiap jendela di selnya. Jika tak sengaja tergeser, jendela itu kembali.',
+      status: 'Masih dibangun: versi pertama untuk Windows segera hadir.',
+      how: 'Tahan Shift sambil menyeret jendela lalu lepaskan di sebuah sel, atau klik selnya dan pilih jendela dari daftar. Jendela yang tidak kamu pilih bergerak bebas.',
+      layouts: 'Simpan beberapa tata letak dan beralih di antaranya dari baki sistem atau dengan pintasan keyboard.',
+      appLangs: 'Aplikasinya sendiri tersedia dalam bahasa Galisia dan Inggris.',
+      capGrids: 'Monitormu, kisinya, dan jendela di tiap sel'
+    },
+    th: {
+      pageTitle: 'Reixa — หน้าต่างของคุณ อยู่ตรงที่คุณวางไว้',
+      tagline: 'หน้าต่างของคุณ อยู่ตรงที่คุณวางไว้',
+      intro: 'Reixa แบ่งจอภาพของคุณเป็นตาราง และให้แต่ละหน้าต่างอยู่ในช่องของมัน ถ้าเผลอขยับ หน้าต่างจะกลับไปที่เดิม',
+      status: 'ยังอยู่ระหว่างพัฒนา เวอร์ชันแรกสำหรับ Windows กำลังจะมา',
+      how: 'กด Shift ค้างไว้ขณะลากหน้าต่างแล้วปล่อยลงในช่อง หรือคลิกที่ช่องแล้วเลือกหน้าต่างจากรายการ หน้าต่างที่คุณไม่ได้เลือกจะขยับได้อย่างอิสระ',
+      layouts: 'บันทึกได้หลายเลย์เอาต์ แล้วสลับจากถาดระบบหรือด้วยแป้นพิมพ์ลัด',
+      appLangs: 'ตัวแอปมีภาษากาลิเซียและภาษาอังกฤษ',
+      capGrids: 'จอภาพของคุณ ตารางของแต่ละจอ และหน้าต่างในแต่ละช่อง'
+    },
+    sw: {
+      pageTitle: 'Reixa — madirisha yako, pale ulipoyaacha',
+      tagline: 'Madirisha yako, pale ulipoyaacha.',
+      intro: 'Reixa hugawa skrini zako kuwa gridi na kuweka kila dirisha kwenye kisanduku chake. Ukilisogeza kwa bahati mbaya, linarudi.',
+      status: 'Bado inajengwa: toleo la kwanza kwa Windows liko njiani.',
+      how: 'Shikilia Shift unapoburuta dirisha na uliachie kwenye kisanduku, au bofya kisanduku na uchague dirisha kwenye orodha. Madirisha usiyoyachagua husogea kwa uhuru.',
+      layouts: 'Hifadhi mipangilio kadhaa na ubadilishe kati yake kutoka kwenye trei au kwa njia ya mkato ya kibodi.',
+      appLangs: 'Programu yenyewe iko kwa Kigalisia na Kiingereza.',
+      capGrids: 'Skrini zako, gridi zake na dirisha lililo kwenye kila kisanduku'
+    },
+    te: {
+      pageTitle: 'Reixa — మీ విండోలు, మీరు వదిలిన చోటే',
+      tagline: 'మీ విండోలు, మీరు వదిలిన చోటే.',
+      intro: 'Reixa మీ మానిటర్లను గ్రిడ్‌లుగా విభజించి, ప్రతి విండోను దాని గడిలోనే ఉంచుతుంది. పొరపాటున కదిపితే అది తిరిగి వెళ్తుంది.',
+      status: 'ఇంకా తయారవుతోంది: Windows కోసం మొదటి వెర్షన్ త్వరలో వస్తుంది.',
+      how: 'Shift నొక్కి ఉంచి విండోను లాగి ఒక గడిపై వదలండి, లేదా గడిపై క్లిక్ చేసి జాబితా నుండి విండోను ఎంచుకోండి. మీరు ఎంచుకోని విండోలు స్వేచ్ఛగా కదులుతాయి.',
+      layouts: 'అనేక లేఅవుట్‌లను సేవ్ చేసి, ట్రే నుండి లేదా కీబోర్డ్ షార్ట్‌కట్‌తో మార్చుకోండి.',
+      appLangs: 'యాప్ గలీషియన్, ఇంగ్లీష్ భాషల్లో ఉంది.',
+      capGrids: 'మీ మానిటర్లు, వాటి గ్రిడ్‌లు, ప్రతి గడిలోని విండో'
+    },
+    ta: {
+      pageTitle: 'Reixa — உங்கள் சாளரங்கள், நீங்கள் விட்ட இடத்திலேயே',
+      tagline: 'உங்கள் சாளரங்கள், நீங்கள் விட்ட இடத்திலேயே.',
+      intro: 'Reixa உங்கள் திரைகளைக் கட்டங்களாகப் பிரித்து, ஒவ்வொரு சாளரத்தையும் அதன் கட்டத்திலேயே வைத்திருக்கும். தவறுதலாக நகர்த்தினால் அது திரும்பிவிடும்.',
+      status: 'இன்னும் உருவாக்கத்தில் உள்ளது: Windows-க்கான முதல் பதிப்பு விரைவில் வருகிறது.',
+      how: 'Shift-ஐ அழுத்திக்கொண்டு சாளரத்தை இழுத்து ஒரு கட்டத்தில் விடுங்கள், அல்லது கட்டத்தைக் கிளிக் செய்து பட்டியலிலிருந்து சாளரத்தைத் தேர்ந்தெடுங்கள். நீங்கள் தேர்ந்தெடுக்காதவை தடையின்றி நகரும்.',
+      layouts: 'பல தளவமைப்புகளைச் சேமித்து, தட்டிலிருந்தோ விசைப்பலகைக் குறுக்குவழியாலோ மாற்றுங்கள்.',
+      appLangs: 'செயலி காலிசியன் மற்றும் ஆங்கிலத்தில் உள்ளது.',
+      capGrids: 'உங்கள் திரைகள், அவற்றின் கட்டங்கள், ஒவ்வொரு கட்டத்திலும் உள்ள சாளரம்'
+    },
+    pa: {
+      pageTitle: 'Reixa — ਤੁਹਾਡੀਆਂ ਵਿੰਡੋਆਂ, ਜਿੱਥੇ ਤੁਸੀਂ ਛੱਡੀਆਂ ਸਨ',
+      tagline: 'ਤੁਹਾਡੀਆਂ ਵਿੰਡੋਆਂ, ਜਿੱਥੇ ਤੁਸੀਂ ਛੱਡੀਆਂ ਸਨ।',
+      intro: 'Reixa ਤੁਹਾਡੇ ਮਾਨੀਟਰਾਂ ਨੂੰ ਗਰਿੱਡਾਂ ਵਿੱਚ ਵੰਡਦੀ ਹੈ ਅਤੇ ਹਰ ਵਿੰਡੋ ਨੂੰ ਉਸ ਦੇ ਖਾਨੇ ਵਿੱਚ ਰੱਖਦੀ ਹੈ। ਗਲਤੀ ਨਾਲ ਹਿੱਲ ਜਾਵੇ ਤਾਂ ਉਹ ਵਾਪਸ ਮੁੜ ਆਉਂਦੀ ਹੈ।',
+      status: 'ਹਾਲੇ ਬਣ ਰਹੀ ਹੈ: Windows ਲਈ ਪਹਿਲਾ ਵਰਜਨ ਆਉਣ ਵਾਲਾ ਹੈ।',
+      how: 'Shift ਦਬਾ ਕੇ ਰੱਖੋ, ਵਿੰਡੋ ਖਿੱਚੋ ਅਤੇ ਕਿਸੇ ਖਾਨੇ ’ਤੇ ਛੱਡੋ, ਜਾਂ ਖਾਨੇ ’ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਸੂਚੀ ਵਿੱਚੋਂ ਵਿੰਡੋ ਚੁਣੋ। ਜੋ ਵਿੰਡੋਆਂ ਤੁਸੀਂ ਨਹੀਂ ਚੁਣਦੇ, ਉਹ ਖੁੱਲ੍ਹ ਕੇ ਹਿੱਲਦੀਆਂ ਹਨ।',
+      layouts: 'ਕਈ ਲੇਆਉਟ ਸੰਭਾਲੋ ਅਤੇ ਟ੍ਰੇ ਜਾਂ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਨਾਲ ਉਨ੍ਹਾਂ ਵਿਚਕਾਰ ਬਦਲੋ।',
+      appLangs: 'ਐਪ ਆਪ ਗੈਲੀਸ਼ੀਅਨ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ।',
+      capGrids: 'ਤੁਹਾਡੇ ਮਾਨੀਟਰ, ਉਨ੍ਹਾਂ ਦੇ ਗਰਿੱਡ ਅਤੇ ਹਰ ਖਾਨੇ ਦੀ ਵਿੰਡੋ'
+    }
+  };
+
+  function applyTexts() {
+    document.title = t('pageTitle');
+    document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
+    var ids = {
+      'page-tagline': 'tagline', 'page-intro': 'intro', 'status': 'status', 'how-text': 'how',
+      'layouts-text': 'layouts', 'app-langs': 'appLangs', 'cap-grids': 'capGrids'
+    };
+    Object.keys(ids).forEach(function (id) {
+      document.getElementById(id).textContent = t(ids[id]);
+    });
+  }
+
+  var page = BrerenCommon.createPage(STRINGS, {
+    applyTexts: applyTexts
+  });
+  var t = page.t;
+  page.start();
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/23 21:41:34.913846
++ Revised: 	2026/12/23 21:50:20.721383
 -->
 
 # Breren
@@ -21,7 +21,7 @@ other file needs to change.
 ## Repo layout
 
 Everything actually served at breren.com lives under
-[public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`,
+[public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`, `reixa/`,
 `common.css`/`common.js`, `icons/`. Repo-only files (this README,
 `CHANGELOG.md`, `docs/`, the license text, ...) stay at the top level.
 Pushes to `main` publish `public/` on GitHub and GitLab:
@@ -61,8 +61,8 @@ pages are relative, so the mirrors' project-path URLs work too; tiles in
   Tyche, Vitralis and Life Path stay as they are in Latin-script
   languages. In other scripts Tyche and Vitralis are transliterated
   (`name_ru`, `name_zh`, ...) and Life Path is translated by meaning
-  (transliterated in ja and ko); timtapper, avalio lite, Burnwarden and Deizar keep
-  their Latin names everywhere, as the apps do.
+  (transliterated in ja and ko); timtapper, avalio lite, Burnwarden, Deizar and
+  Reixa keep their Latin names everywhere, as the apps do.
 
 ## Keeping an app's tile and page current
 
@@ -78,15 +78,20 @@ them with the app's repo:
 | `icons/avalio-lite.svg` | avalio-lite `assets/logo.svg` |
 | `icons/burnwarden.svg` | burnwarden `assets/icon/burnwarden.svg` |
 | `icons/deizar.svg` | deizar `assets/logo.svg` |
+| `icons/reixa.svg`, `icons/reixa-animated.svg` | reixa `assets/logo.svg`, `assets/logo-animated.svg` (the page shows the animated one) |
 | `timtapper/screenshots/` | timtapper `tests/rendered_rust/baselines/android/`: same names, except that the `picker-*` pair comes from `picker-*-narrow.png` |
 | `burnwarden/screenshots/` | burnwarden `crates/tools/ui-tests/baselines/`: `<name>-light-normal.png` and `<name>-dark-normal.png` as `<name>-light.png` and `<name>-dark.png` |
 | `deizar/screenshots/` | not copied: taken from a debug build of deizar in its test mode, see below |
+| `reixa/screenshots/` | reixa `target/pictures/light.png` and `dark.png`, which its tests draw, as `grids-light.png` and `grids-dark.png` |
 
 Screenshots come in `-light`/`-dark` pairs. The download buttons find
 their file by its ending in the app's latest GitHub release
 (`resolveLatestRelease` in `common.js`), so the endings in each page's
 script must match the names the app publishes (e.g.
 `-windows-x86_64-setup.exe`); check them when an app renames its files.
+
+Reixa has no release yet, so its page has a notice (`#status`) where the
+download buttons go; [TODO.md](TODO.md) says how to swap them in.
 
 Deizar's own baselines show a nearly empty board, so its three pairs were
 taken from a debug `deizar.exe` whose window stays hidden:

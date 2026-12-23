@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/23 21:50:20.794426
++ Revised: 	2026/12/23 22:41:37.167395
 -->
 
 # Changelog
@@ -27,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its animated logo, a light/dark screenshot and a notice that the first
   version is on its way instead of download buttons, translated for every
   supported locale.
+
+### Fixed
+
+- Fixed the Reixa page's dark screenshot, which showed a few buttons in the
+  light look because the picture was drawn mid-fade.
 
 ## [1.1.0] - 2026-12-22
 

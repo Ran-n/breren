@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/23 21:50:20.721383
++ Revised: 	2026/12/23 23:16:56.703870
 -->
 
 # Breren
@@ -24,12 +24,11 @@ Everything actually served at breren.com lives under
 [public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`, `reixa/`,
 `common.css`/`common.js`, `icons/`. Repo-only files (this README,
 `CHANGELOG.md`, `docs/`, the license text, ...) stay at the top level.
-Pushes to `main` publish `public/` on GitHub and GitLab:
+Pushes to `main` publish `public/` on GitHub:
 [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)
 deploys GitHub Pages (breren.com; GitHub Pages' classic "deploy from a
 branch" source can't serve an arbitrary folder like `public/`) when
-`public/` changed, and [.gitlab-ci.yml](.gitlab-ci.yml) deploys GitLab
-Pages on every push. Codeberg has no CI for this repo (its hosted runners
+`public/` changed. GitLab runs nothing. Codeberg has no CI for this repo (its hosted runners
 never took its jobs), so each push that changes `public/` also runs
 [tools/publish-codeberg-pages.sh](tools/publish-codeberg-pages.sh), which
 writes `public/` to Codeberg's `pages` branch as one signed commit. Links between the site's own

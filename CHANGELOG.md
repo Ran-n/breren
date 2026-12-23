@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/23 22:47:11.944656
++ Revised: 	2026/12/23 23:16:56.606408
 -->
 
 # Changelog
@@ -37,6 +37,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   files yet: the workflow now tries again after 10 and 60 seconds
   ([deploy-pages.yml](.github/workflows/deploy-pages.yml)). Its actions
   moved to their current versions, off the deprecated Node.js 20.
+
+### Removed
+
+- Removed the GitLab Pages copy of the site; GitHub Pages publishes it.
 
 ## [1.1.0] - 2026-12-22
 

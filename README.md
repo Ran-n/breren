@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/24 11:55:06.561945
++ Revised: 	2026/12/24 16:34:16.177504
 -->
 
 # Breren
@@ -89,6 +89,11 @@ their file by its ending in the app's latest GitHub release
 (`resolveLatestRelease` in `common.js`), so the endings in each page's
 script must match the names the app publishes (e.g.
 `-windows-x86_64-setup.exe`); check them when an app renames its files.
+
+Apps that need a licence key have a "Get a licence key" button (`id="get-key"`,
+with Clavren's product code in `data-product`); `common.js` gives it its label
+and its address, the product's page on `clavren.breren.com`. The presentation
+of an app (logo, pictures, text) lives here only; Clavren's page stays small.
 
 Deizar's own baselines show a nearly empty board, so its three pairs were
 taken from a debug `deizar.exe` whose window stays hidden:

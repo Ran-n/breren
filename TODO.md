@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/11 11:25:52.068407
-+ Revised: 	2026/12/23 21:50:20.897293
++ Revised: 	2026/12/24 10:08:18.113371
 -->
 
 # TODO
@@ -12,7 +12,7 @@ says otherwise. Ideas not planned yet live in `BACKLOG.md` (created with the fir
 
 | To do | Backlog |
 |:-----:|:-------:|
-| **4** | **0** |
+| **3** | **0** |
 
 Next item number: 5
 
@@ -21,7 +21,6 @@ Next item number: 5
 - [1. Tell avalio lite visitors how to get a licence key](#1-tell-avalio-lite-visitors-how-to-get-a-licence-key)
 - [2. Audit the whole history for leaked secrets and personal data](#2-audit-the-whole-history-for-leaked-secrets-and-personal-data)
 - [3. Check the project against the global standards and file the gaps](#3-check-the-project-against-the-global-standards-and-file-the-gaps)
-- [4. Give the Reixa page its download buttons](#4-give-the-reixa-page-its-download-buttons)
 
 ## Adding an item
 
@@ -103,6 +102,11 @@ ask with AskUserQuestion which route it is, and for the exact URL or wording,
 unless the decision is already written in the avalio-lite repo's README
 ("Do I need a licence?" answer) or in the Clavren project. Use the same
 wording as the app's README so the two don't disagree.
+
+The Reixa page ([public/reixa/index.html](public/reixa/index.html)) has the
+same gap since its 0.1.0: its `needs` text ends with the same "Needs a licence
+key (BRN-…)." sentence. The app itself links to the address Clavren gives it
+("How to get a key"). Give both pages the same sentence.
 
 **Goal:** on the download page, the notes box tells the visitor in one
 sentence how to get a key, with a link if there is a page for it, in the
@@ -385,43 +389,3 @@ audits and files; the filed items do the work.
 - [ ] The test suite's coverage figure is noted.
 - [ ] The user has the list of gaps and item numbers.
 
----
-
-## 4. Give the Reixa page its download buttons
-
-**Why:** `breren.com/reixa/` ([public/reixa/index.html](public/reixa/index.html)) went up on 2026-12-23, before
-Reixa's first release, so it has a notice (`<p class="status" id="status">`) saying the first version is on its way,
-and no download buttons or source links.
-
-**Blocked until** Reixa 0.1.0 is published: `https://github.com/Ran-n/reixa/releases/latest` must answer with its files.
-
-**Goal:** the page offers the installer and the portable version like the Deizar page, and no longer says Reixa is
-being built.
-
-### Behaviour
-- The buttons lead to the files of the latest release ending in `-windows-x86_64-setup.exe` and
-  `-windows-x86_64-portable.exe`.
-- The tile no longer ends in "Still being built." in any language.
-- The planned release asks for a licence key: if it does, the notes say so, in the app's README's words.
-
-### Out of scope
-- Any other app's page.
-
-### Implementation
-1. `public/reixa/index.html`: replace the `#status` paragraph and its style with the button rows, source links,
-   version line, their styles, `REPO`, `ASSET_SUFFIX` and the `resolveLatestRelease` call from
-   `public/deizar/index.html`. Copy that page's `dlSetup`, `setupHint`, `dlPortable`, `portableHint`, `smartscreen`,
-   `srcGithub`, `srcGitlab` and `allReleases` strings for all 25 languages; remove `status`.
-2. `public/links.toml` and `public/translations.toml`: drop the last sentence of Reixa's descriptions.
-3. `public/reixa/screenshots/`: copy the pictures again if the window has changed.
-
-### Tests
-- None automated: check as [CONTRIBUTING.md](CONTRIBUTING.md#checking-a-change) says, and that both buttons lead to
-  real files.
-
-### Docs
-- `README.md`: remove the sentence saying Reixa has no release. Changelog: "Added download buttons to the Reixa page."
-
-### Done when
-- [ ] Both buttons download the 0.1.0 files, and the version shows under them.
-- [ ] No language still says the app is being built, on the page or the tile.

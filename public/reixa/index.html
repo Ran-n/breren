@@ -31,19 +31,56 @@
     margin: 0.9rem auto 0;
     line-height: 1.55;
   }
-  /* Takes the place of the download buttons until the first release. */
-  .status {
-    width: fit-content;
-    max-width: 36rem;
-    margin: 0 auto 1.25rem;
-    padding: 0.7rem 1.2rem;
-    border: 2px solid var(--accent);
-    border-radius: 10px;
-    font-weight: 700;
-    line-height: 1.45;
-    text-wrap: balance;
-    text-align: center;
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
   }
+  .cta-row-primary { margin-bottom: 0.75rem; }
+  .cta-row-secondary { margin-bottom: 1.25rem; }
+  .cta-row-sources { margin-bottom: 0.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .btn svg { flex: none; width: 1.25em; height: 1.25em; }
+  .btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
+  .btn-hint { font-size: 0.74rem; font-weight: 500; margin-top: 0.1rem; }
+  .btn-lg {
+    padding: 0.85rem 1.5rem;
+    font-size: 1.05rem;
+    min-width: 17rem;
+    justify-content: center;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .btn-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow); }
+  .btn-download {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-md {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    color: var(--fg);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-md:hover { border-color: var(--accent); }
+  .btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-sm:hover { border-color: var(--accent); color: var(--fg); }
   .notes {
     max-width: 36rem;
     margin: 0 auto 1.4rem;
@@ -57,6 +94,14 @@
   }
   .notes p { margin: 0; }
   .notes p + p { margin-top: 0.5rem; }
+  .version-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin: 0 0 1.4rem;
+  }
+  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
+  .version-note a:hover { color: var(--accent); }
   .shots { margin-top: 3rem; }
   .shots figure { margin: 0; text-align: center; }
   .shots img {
@@ -78,6 +123,7 @@
   }
   @media (max-width: 560px) {
     main { padding: 5rem 1rem 4rem; }
+    .btn-lg { min-width: 0; width: 100%; }
   }
 </style>
 </head>
@@ -102,13 +148,40 @@
     <p class="intro" id="page-intro"></p>
   </header>
 
-  <p class="status" id="status"></p>
+  <div class="cta-row cta-row-primary">
+    <a class="btn btn-lg btn-download" id="dl-setup" href="https://github.com/Ran-n/reixa/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45Zm10.95-1.5L24 0v11.4H10.95V1.95ZM0 12.6h9.75v9.45L0 20.7v-8.1Zm10.95 0H24V24l-13.05-1.8V12.6Z"/></svg>
+      <span class="btn-text"><span id="dl-setup-label"></span><span class="btn-hint" id="dl-setup-hint"></span></span>
+    </a>
+  </div>
+  <div class="cta-row cta-row-secondary">
+    <a class="btn btn-md" id="dl-portable" href="https://github.com/Ran-n/reixa/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="13" rx="1.5"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><path d="M10 6h1M13 6h1"/></svg>
+      <span class="btn-text"><span id="dl-portable-label"></span><span class="btn-hint" id="dl-portable-hint"></span></span>
+    </a>
+  </div>
 
   <div class="notes">
     <p id="how-text"></p>
     <p id="layouts-text"></p>
     <p id="app-langs"></p>
+    <p id="needs-text"></p>
+    <p id="smartscreen"></p>
   </div>
+
+  <div class="cta-row cta-row-sources">
+    <a class="btn btn-sm" href="https://github.com/Ran-n/reixa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      <span id="src-github"></span>
+    </a>
+    <a class="btn btn-sm" href="https://gitlab.com/Ran-n/reixa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+      <span id="src-gitlab"></span>
+    </a>
+  </div>
+  <p class="version-note">
+    <a href="https://github.com/Ran-n/reixa/releases" target="_blank" rel="noopener" id="all-releases"></a><span id="version-tag"></span>
+  </p>
 
   <section class="shots">
     <figure>
@@ -125,12 +198,31 @@
 <script src="../common.js"></script>
 <script>
 (function () {
+  var REPO = 'Ran-n/reixa';
+  // Release asset suffixes behind each download button. The names are
+  // versioned (reixa-0.1.0-windows-x86_64-setup.exe), so they're resolved from the
+  // latest release at runtime; until then, and on failure, the buttons
+  // point at the releases/latest page. The suffixes can't match the
+  // .exe.minisig/.exe.b3 files published next to each exe.
+  var ASSET_SUFFIX = {
+    'dl-setup': '-windows-x86_64-setup.exe',
+    'dl-portable': '-windows-x86_64-portable.exe'
+  };
+
   var STRINGS = {
     gl: {
       pageTitle: 'Reixa — as túas xanelas, onde as deixaches',
       tagline: 'As túas xanelas, onde as deixaches.',
       intro: 'Reixa divide as túas pantallas en reixas e mantén cada xanela na súa cela. Se moves unha sen querer, volve ao seu sitio.',
-      status: 'Aínda en construción: a primeira versión para Windows está en camiño.',
+      needs: 'Para Windows 10 (versión 1809) ou posterior, de 64 bits. Precisa unha chave de licenza (BRN-…).',
+      dlSetup: 'Descargar para Windows',
+      setupHint: 'Instalador · non precisa permisos de administrador',
+      dlPortable: 'Versión portátil',
+      portableHint: 'Un só ficheiro, sen instalar, mesmo desde un USB',
+      smartscreen: 'Se Windows di «Windows protexeu o teu PC», preme «Máis información» → «Executar de todos os xeitos»: os ficheiros non están asinados cun certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      allReleases: 'Todas as versións',
       how: 'Mantén Maiús mentres arrastras unha xanela e sóltaa nunha cela, ou preme na cela e escolle a xanela dunha lista. As que non escollas móvense libremente.',
       layouts: 'Garda varias disposicións e cambia dunha a outra desde a bandexa ou cun atallo de teclado.',
       appLangs: 'A app está en galego e inglés.',
@@ -140,7 +232,15 @@
       pageTitle: 'Reixa — your windows, where you left them',
       tagline: 'Your windows, where you left them.',
       intro: 'Reixa divides your monitors into grids and keeps each window in its cell. Move one by accident and it goes back.',
-      status: 'Still being built: the first version for Windows is on its way.',
+      needs: 'For Windows 10 (version 1809) or newer, 64-bit. Needs a licence key (BRN-…).',
+      dlSetup: 'Download for Windows',
+      setupHint: 'Installer · no administrator rights needed',
+      dlPortable: 'Portable version',
+      portableHint: 'One file, nothing to install, runs from a USB stick',
+      smartscreen: 'If Windows says “Windows protected your PC”, click More info → Run anyway: the files aren’t signed with a Windows certificate.',
+      srcGithub: 'Source on GitHub',
+      srcGitlab: 'Source on GitLab',
+      allReleases: 'All releases',
       how: 'Hold Shift while you drag a window and drop it on a cell, or click the cell and pick the window from a list. Windows you don’t pick move freely.',
       layouts: 'Save several layouts and switch between them from the tray or with a keyboard shortcut.',
       appLangs: 'The app itself is in English and Galician.',
@@ -150,7 +250,15 @@
       pageTitle: 'Reixa — viaj fenestroj, kie vi lasis ilin',
       tagline: 'Viaj fenestroj, kie vi lasis ilin.',
       intro: 'Reixa dividas viajn ekranojn en kradojn kaj tenas ĉiun fenestron en ĝia ĉelo. Se vi movas iun hazarde, ĝi revenas.',
-      status: 'Ankoraŭ konstruata: la unua versio por Windows estas survoje.',
+      needs: 'Por Windows 10 (versio 1809) aŭ pli nova, 64-bita. Necesas licencoŝlosilo (BRN-…).',
+      dlSetup: 'Elŝuti por Windows',
+      setupHint: 'Instalilo · ne bezonas administrantajn rajtojn',
+      dlPortable: 'Portebla versio',
+      portableHint: 'Unu dosiero, nenio por instali, funkcias eĉ de USB-memorilo',
+      smartscreen: 'Se Windows diras “Windows protected your PC”, alklaku “More info” → “Run anyway”: la dosieroj ne estas subskribitaj per Windows-atestilo.',
+      srcGithub: 'Fontkodo ĉe GitHub',
+      srcGitlab: 'Fontkodo ĉe GitLab',
+      allReleases: 'Ĉiuj eldonoj',
       how: 'Tenu Shift dum vi trenas fenestron kaj faligu ĝin sur ĉelon, aŭ alklaku la ĉelon kaj elektu la fenestron el listo. Fenestroj, kiujn vi ne elektas, moviĝas libere.',
       layouts: 'Konservu plurajn aranĝojn kaj ŝanĝu inter ili el la sistempleto aŭ per klavkombino.',
       appLangs: 'La aplikaĵo mem estas en la galega kaj la angla.',
@@ -160,7 +268,15 @@
       pageTitle: 'Reixa — tus ventanas, donde las dejaste',
       tagline: 'Tus ventanas, donde las dejaste.',
       intro: 'Reixa divide tus monitores en cuadrículas y mantiene cada ventana en su celda. Si mueves una sin querer, vuelve a su sitio.',
-      status: 'Todavía en construcción: la primera versión para Windows está en camino.',
+      needs: 'Para Windows 10 (versión 1809) o posterior, de 64 bits. Necesita una clave de licencia (BRN-…).',
+      dlSetup: 'Descargar para Windows',
+      setupHint: 'Instalador · no necesita permisos de administrador',
+      dlPortable: 'Versión portátil',
+      portableHint: 'Un solo archivo, sin instalar, incluso desde un USB',
+      smartscreen: 'Si Windows dice «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas»: los archivos no están firmados con un certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      allReleases: 'Todas las versiones',
       how: 'Mantén Mayús mientras arrastras una ventana y suéltala en una celda, o haz clic en la celda y elige la ventana de una lista. Las que no elijas se mueven libremente.',
       layouts: 'Guarda varias disposiciones y cambia de una a otra desde la bandeja o con un atajo de teclado.',
       appLangs: 'La app está en gallego e inglés.',
@@ -170,7 +286,15 @@
       pageTitle: 'Reixa — vos fenêtres, là où vous les avez laissées',
       tagline: 'Vos fenêtres, là où vous les avez laissées.',
       intro: 'Reixa divise vos écrans en grilles et garde chaque fenêtre dans sa case. Déplacez-en une par accident, elle y revient.',
-      status: 'Encore en construction : la première version pour Windows arrive.',
+      needs: 'Pour Windows 10 (version 1809) ou plus récent, 64 bits. Une clé de licence (BRN-…) est nécessaire.',
+      dlSetup: 'Télécharger pour Windows',
+      setupHint: 'Installateur · sans droits d’administrateur',
+      dlPortable: 'Version portable',
+      portableHint: 'Un seul fichier, rien à installer, fonctionne depuis une clé USB',
+      smartscreen: 'Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » → « Exécuter quand même » : les fichiers ne sont pas signés avec un certificat Windows.',
+      srcGithub: 'Code source sur GitHub',
+      srcGitlab: 'Code source sur GitLab',
+      allReleases: 'Toutes les versions',
       how: 'Maintenez Maj en faisant glisser une fenêtre et déposez-la sur une case, ou cliquez sur la case et choisissez la fenêtre dans une liste. Les fenêtres que vous ne choisissez pas bougent librement.',
       layouts: 'Enregistrez plusieurs dispositions et passez de l’une à l’autre depuis la zone de notification ou par un raccourci clavier.',
       appLangs: 'L’appli elle-même est en galicien et en anglais.',
@@ -180,7 +304,15 @@
       pageTitle: 'Reixa — as tuas janelas, onde as deixaste',
       tagline: 'As tuas janelas, onde as deixaste.',
       intro: 'O Reixa divide os teus monitores em grelhas e mantém cada janela na sua célula. Se moveres uma sem querer, ela volta ao lugar.',
-      status: 'Ainda em construção: a primeira versão para Windows está a caminho.',
+      needs: 'Para Windows 10 (versão 1809) ou posterior, de 64 bits. Precisa de uma chave de licença (BRN-…).',
+      dlSetup: 'Transferir para Windows',
+      setupHint: 'Instalador · não precisa de permissões de administrador',
+      dlPortable: 'Versão portátil',
+      portableHint: 'Um só ficheiro, sem instalar, funciona até a partir de uma pen USB',
+      smartscreen: 'Se o Windows disser «O Windows protegeu o seu PC», clica em «Mais informações» → «Executar mesmo assim»: os ficheiros não estão assinados com um certificado Windows.',
+      srcGithub: 'Código no GitHub',
+      srcGitlab: 'Código no GitLab',
+      allReleases: 'Todas as versões',
       how: 'Mantém Shift premido enquanto arrastas uma janela e larga-a numa célula, ou clica na célula e escolhe a janela numa lista. As que não escolheres movem-se livremente.',
       layouts: 'Guarda várias disposições e muda de uma para outra na área de notificação ou com um atalho de teclado.',
       appLangs: 'A app está em galego e inglês.',
@@ -190,7 +322,15 @@
       pageTitle: 'Reixa — deine Fenster, wo du sie gelassen hast',
       tagline: 'Deine Fenster, wo du sie gelassen hast.',
       intro: 'Reixa teilt deine Monitore in Raster und hält jedes Fenster in seiner Zelle. Verschiebst du eines aus Versehen, kehrt es zurück.',
-      status: 'Noch im Bau: Die erste Version für Windows ist unterwegs.',
+      needs: 'Für Windows 10 (Version 1809) oder neuer, 64 Bit. Benötigt einen Lizenzschlüssel (BRN-…).',
+      dlSetup: 'Für Windows herunterladen',
+      setupHint: 'Installationsprogramm · keine Administratorrechte nötig',
+      dlPortable: 'Portable Version',
+      portableHint: 'Eine Datei, keine Installation, läuft auch vom USB-Stick',
+      smartscreen: 'Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“: Die Dateien sind nicht mit einem Windows-Zertifikat signiert.',
+      srcGithub: 'Quellcode auf GitHub',
+      srcGitlab: 'Quellcode auf GitLab',
+      allReleases: 'Alle Versionen',
       how: 'Halte beim Ziehen eines Fensters die Umschalttaste und lass es auf einer Zelle los, oder klicke auf die Zelle und wähle das Fenster aus einer Liste. Fenster, die du nicht auswählst, bleiben frei beweglich.',
       layouts: 'Speichere mehrere Anordnungen und wechsle im Infobereich oder per Tastenkürzel zwischen ihnen.',
       appLangs: 'Die App selbst gibt es auf Galicisch und Englisch.',
@@ -200,7 +340,15 @@
       pageTitle: 'Reixa — le tue finestre, dove le hai lasciate',
       tagline: 'Le tue finestre, dove le hai lasciate.',
       intro: 'Reixa divide i tuoi monitor in griglie e tiene ogni finestra nella sua cella. Se ne sposti una per sbaglio, torna al suo posto.',
-      status: 'Ancora in costruzione: la prima versione per Windows è in arrivo.',
+      needs: 'Per Windows 10 (versione 1809) o successivo, a 64 bit. Serve una chiave di licenza (BRN-…).',
+      dlSetup: 'Scarica per Windows',
+      setupHint: 'Programma di installazione · non servono diritti di amministratore',
+      dlPortable: 'Versione portatile',
+      portableHint: 'Un solo file, niente da installare, funziona anche da chiavetta USB',
+      smartscreen: 'Se Windows mostra «PC protetto da Windows», fai clic su «Ulteriori informazioni» → «Esegui comunque»: i file non sono firmati con un certificato Windows.',
+      srcGithub: 'Codice su GitHub',
+      srcGitlab: 'Codice su GitLab',
+      allReleases: 'Tutte le versioni',
       how: 'Tieni premuto Maiusc mentre trascini una finestra e rilasciala su una cella, oppure fai clic sulla cella e scegli la finestra da un elenco. Quelle che non scegli si muovono liberamente.',
       layouts: 'Salva più disposizioni e passa dall’una all’altra dall’area di notifica o con una scorciatoia da tastiera.',
       appLangs: 'L’app è in galiziano e in inglese.',
@@ -210,7 +358,15 @@
       pageTitle: 'Reixa — ваши окна там, где вы их оставили',
       tagline: 'Ваши окна там, где вы их оставили.',
       intro: 'Reixa делит мониторы на сетки и держит каждое окно в своей ячейке. Сдвинете окно случайно — оно вернётся.',
-      status: 'Ещё в разработке: первая версия для Windows уже на подходе.',
+      needs: 'Для Windows 10 (версия 1809) или новее, 64-разрядной. Нужен лицензионный ключ (BRN-…).',
+      dlSetup: 'Скачать для Windows',
+      setupHint: 'Установщик · права администратора не нужны',
+      dlPortable: 'Портативная версия',
+      portableHint: 'Один файл, без установки, запускается даже с флешки',
+      smartscreen: 'Если Windows пишет «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае»: файлы не подписаны сертификатом Windows.',
+      srcGithub: 'Исходный код на GitHub',
+      srcGitlab: 'Исходный код на GitLab',
+      allReleases: 'Все версии',
       how: 'Удерживайте Shift, перетаскивая окно, и отпустите его над ячейкой или щёлкните ячейку и выберите окно из списка. Окна, которые вы не выбрали, двигаются свободно.',
       layouts: 'Сохраняйте несколько раскладок и переключайтесь между ними из области уведомлений или сочетанием клавиш.',
       appLangs: 'Само приложение на галисийском и английском.',
@@ -220,7 +376,15 @@
       pageTitle: 'Reixa — 窗口始终在你放置的位置',
       tagline: '窗口始终在你放置的位置。',
       intro: 'Reixa 把你的显示器划分成网格,让每个窗口待在自己的格子里。不小心移动了,它会自己回去。',
-      status: '仍在开发中:首个 Windows 版本即将推出。',
+      needs: '适用于 64 位 Windows 10(版本 1809)或更高版本。需要许可证密钥(BRN-…)。',
+      dlSetup: '下载 Windows 版',
+      setupHint: '安装程序 · 无需管理员权限',
+      dlPortable: '便携版',
+      portableHint: '单个文件,无需安装,可从 U 盘运行',
+      smartscreen: '如果 Windows 显示“Windows 已保护你的电脑”,请点击“更多信息”→“仍要运行”:这些文件没有使用 Windows 证书签名。',
+      srcGithub: '在 GitHub 上查看源代码',
+      srcGitlab: '在 GitLab 上查看源代码',
+      allReleases: '所有版本',
       how: '拖动窗口时按住 Shift,把它放到某个格子上;也可以点击格子,从列表中选择窗口。未选择的窗口可自由移动。',
       layouts: '保存多个布局,从托盘或用键盘快捷键切换。',
       appLangs: '应用本身提供加利西亚语和英语界面。',
@@ -230,7 +394,15 @@
       pageTitle: 'Reixa — ウィンドウは、置いた場所のままに',
       tagline: 'ウィンドウは、置いた場所のままに。',
       intro: 'Reixa はモニターをグリッドに分け、各ウィンドウをそのマスに保ちます。うっかり動かしても元に戻ります。',
-      status: 'まだ開発中です。Windows 向けの最初のバージョンをまもなくお届けします。',
+      needs: '64 ビット版の Windows 10(バージョン 1809)以降に対応。ライセンスキー(BRN-…)が必要です。',
+      dlSetup: 'Windows 版をダウンロード',
+      setupHint: 'インストーラー · 管理者権限は不要',
+      dlPortable: 'ポータブル版',
+      portableHint: 'ファイル 1 つ、インストール不要、USB メモリからも起動',
+      smartscreen: '「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」をクリックしてください。ファイルは Windows 証明書で署名されていません。',
+      srcGithub: 'GitHub でソースを見る',
+      srcGitlab: 'GitLab でソースを見る',
+      allReleases: 'すべてのリリース',
       how: 'Shift を押しながらウィンドウをドラッグしてマスの上で離すか、マスをクリックして一覧からウィンドウを選びます。選んでいないウィンドウは自由に動かせます。',
       layouts: '複数のレイアウトを保存し、トレイやキーボードショートカットで切り替えられます。',
       appLangs: 'アプリ本体はガリシア語と英語に対応しています。',
@@ -240,7 +412,15 @@
       pageTitle: 'Reixa — 창은 두었던 그 자리에',
       tagline: '창은 두었던 그 자리에.',
       intro: 'Reixa는 모니터를 격자로 나누고 창마다 제 칸에 머물게 합니다. 실수로 옮겨도 제자리로 돌아갑니다.',
-      status: '아직 개발 중입니다. Windows용 첫 버전이 곧 나옵니다.',
+      needs: '64비트 Windows 10(버전 1809) 이상에서 실행됩니다. 라이선스 키(BRN-…)가 필요합니다.',
+      dlSetup: 'Windows용 다운로드',
+      setupHint: '설치 프로그램 · 관리자 권한 필요 없음',
+      dlPortable: '포터블 버전',
+      portableHint: '파일 하나, 설치 없이 USB에서도 실행',
+      smartscreen: '“Windows의 PC 보호” 창이 뜨면 “추가 정보” → “실행”을 누르세요. 파일이 Windows 인증서로 서명되어 있지 않기 때문입니다.',
+      srcGithub: 'GitHub에서 소스 보기',
+      srcGitlab: 'GitLab에서 소스 보기',
+      allReleases: '모든 릴리스',
       how: 'Shift를 누른 채 창을 끌어 칸 위에 놓거나, 칸을 클릭해 목록에서 창을 고르세요. 고르지 않은 창은 자유롭게 움직입니다.',
       layouts: '여러 레이아웃을 저장하고 트레이나 키보드 단축키로 전환하세요.',
       appLangs: '앱 자체는 갈리시아어와 영어를 지원합니다.',
@@ -250,7 +430,15 @@
       pageTitle: 'Reixa — نوافذك حيث تركتها',
       tagline: 'نوافذك حيث تركتها.',
       intro: 'يقسم Reixa شاشاتك إلى شبكات ويبقي كل نافذة في خليتها. وإن حرّكت إحداها دون قصد عادت إلى مكانها.',
-      status: 'ما زال قيد التطوير: الإصدار الأول لنظام Windows في الطريق.',
+      needs: 'لنظام Windows 10 (الإصدار 1809) أو أحدث، 64 بت. يحتاج إلى مفتاح ترخيص (BRN-…).',
+      dlSetup: 'تنزيل لنظام Windows',
+      setupHint: 'مثبّت · لا يحتاج صلاحيات المسؤول',
+      dlPortable: 'النسخة المحمولة',
+      portableHint: 'ملف واحد، دون تثبيت، يعمل حتى من ذاكرة USB',
+      smartscreen: 'إذا ظهرت رسالة «قام Windows بحماية الكمبيوتر»، فانقر «مزيد من المعلومات» ← «تشغيل على أي حال»: الملفات غير موقّعة بشهادة Windows.',
+      srcGithub: 'الشيفرة على GitHub',
+      srcGitlab: 'الشيفرة على GitLab',
+      allReleases: 'كل الإصدارات',
       how: 'اضغط Shift أثناء سحب نافذة وأفلتها فوق خلية، أو انقر الخلية واختر النافذة من قائمة. النوافذ التي لا تختارها تتحرك بحرية.',
       layouts: 'احفظ عدة تخطيطات وانتقل بينها من شريط المهام أو باختصار من لوحة المفاتيح.',
       appLangs: 'التطبيق نفسه متوفر بالجاليكية والإنجليزية.',
@@ -260,7 +448,15 @@
       pageTitle: 'Reixa — आपकी विंडो, जहाँ आपने छोड़ी थीं',
       tagline: 'आपकी विंडो, जहाँ आपने छोड़ी थीं।',
       intro: 'Reixa आपके मॉनिटरों को ग्रिड में बाँटता है और हर विंडो को उसके खाने में रखता है। गलती से हिल जाए तो वह वापस लौट आती है।',
-      status: 'अभी बन रहा है: Windows के लिए पहला संस्करण आने वाला है।',
+      needs: '64-बिट Windows 10 (संस्करण 1809) या नए के लिए। लाइसेंस कुंजी (BRN-…) ज़रूरी है।',
+      dlSetup: 'Windows के लिए डाउनलोड करें',
+      setupHint: 'इंस्टॉलर · एडमिनिस्ट्रेटर अधिकार की ज़रूरत नहीं',
+      dlPortable: 'पोर्टेबल संस्करण',
+      portableHint: 'एक ही फ़ाइल, इंस्टॉल की ज़रूरत नहीं, USB स्टिक से भी चलती है',
+      smartscreen: 'अगर Windows कहे “Windows ने आपके PC को सुरक्षित किया”, तो “अधिक जानकारी” → “फिर भी चलाएँ” पर क्लिक करें: फ़ाइलें Windows प्रमाणपत्र से हस्ताक्षरित नहीं हैं।',
+      srcGithub: 'GitHub पर सोर्स',
+      srcGitlab: 'GitLab पर सोर्स',
+      allReleases: 'सभी रिलीज़',
       how: 'Shift दबाए रखकर विंडो खींचें और किसी खाने पर छोड़ें, या खाने पर क्लिक करके सूची से विंडो चुनें। जो विंडो आप नहीं चुनते, वे आज़ादी से हिलती हैं।',
       layouts: 'कई लेआउट सहेजें और ट्रे या कीबोर्ड शॉर्टकट से उनके बीच बदलें।',
       appLangs: 'ऐप स्वयं गैलिशियन और अंग्रेज़ी में है।',
@@ -270,7 +466,15 @@
       pageTitle: 'Reixa — আপনার উইন্ডো, যেখানে রেখেছিলেন',
       tagline: 'আপনার উইন্ডো, যেখানে রেখেছিলেন।',
       intro: 'Reixa আপনার মনিটরগুলোকে গ্রিডে ভাগ করে এবং প্রতিটি উইন্ডোকে তার ঘরে রাখে। ভুলে সরিয়ে ফেললে সেটি ফিরে যায়।',
-      status: 'এখনও তৈরি হচ্ছে: Windows-এর প্রথম সংস্করণ আসছে।',
+      needs: '৬৪-বিট Windows 10 (সংস্করণ 1809) বা নতুনতরের জন্য। একটি লাইসেন্স কী (BRN-…) প্রয়োজন।',
+      dlSetup: 'Windows-এর জন্য ডাউনলোড করুন',
+      setupHint: 'ইনস্টলার · অ্যাডমিনিস্ট্রেটর অধিকার লাগে না',
+      dlPortable: 'পোর্টেবল সংস্করণ',
+      portableHint: 'একটিমাত্র ফাইল, ইনস্টল লাগে না, USB স্টিক থেকেও চলে',
+      smartscreen: 'Windows যদি বলে “Windows আপনার PC সুরক্ষিত করেছে”, তাহলে “আরও তথ্য” → “তবুও চালান” ক্লিক করুন: ফাইলগুলো Windows সার্টিফিকেট দিয়ে স্বাক্ষরিত নয়।',
+      srcGithub: 'GitHub-এ সোর্স',
+      srcGitlab: 'GitLab-এ সোর্স',
+      allReleases: 'সব রিলিজ',
       how: 'Shift চেপে ধরে উইন্ডো টেনে কোনো ঘরে ছাড়ুন, অথবা ঘরে ক্লিক করে তালিকা থেকে উইন্ডো বাছুন। যেগুলো বাছেননি সেগুলো অবাধে সরে।',
       layouts: 'একাধিক লেআউট সংরক্ষণ করুন এবং ট্রে বা কিবোর্ড শর্টকাট দিয়ে বদলান।',
       appLangs: 'অ্যাপটি নিজে গ্যালিসীয় ও ইংরেজিতে।',
@@ -280,7 +484,15 @@
       pageTitle: 'Reixa — آپ کی ونڈوز، جہاں آپ نے چھوڑی تھیں',
       tagline: 'آپ کی ونڈوز، جہاں آپ نے چھوڑی تھیں۔',
       intro: 'Reixa آپ کے مانیٹروں کو گرڈ میں بانٹتی ہے اور ہر ونڈو کو اس کے خانے میں رکھتی ہے۔ غلطی سے ہل جائے تو وہ واپس لوٹ آتی ہے۔',
-      status: 'ابھی بن رہی ہے: Windows کے لیے پہلا ورژن آنے والا ہے۔',
+      needs: '64 بٹ Windows 10 (ورژن 1809) یا اس سے نئے کے لیے۔ لائسنس کلید (BRN-…) درکار ہے۔',
+      dlSetup: 'Windows کے لیے ڈاؤن لوڈ کریں',
+      setupHint: 'انسٹالر · ایڈمنسٹریٹر اختیارات کی ضرورت نہیں',
+      dlPortable: 'پورٹیبل ورژن',
+      portableHint: 'ایک ہی فائل، انسٹال کی ضرورت نہیں، USB سے بھی چلتی ہے',
+      smartscreen: 'اگر Windows کہے ”Windows نے آپ کے PC کو محفوظ کیا“ تو ”مزید معلومات“ ← ”پھر بھی چلائیں“ پر کلک کریں: فائلیں Windows سرٹیفکیٹ سے دستخط شدہ نہیں ہیں۔',
+      srcGithub: 'GitHub پر سورس',
+      srcGitlab: 'GitLab پر سورس',
+      allReleases: 'تمام ریلیزز',
       how: 'Shift دبائے رکھ کر ونڈو کھینچیں اور کسی خانے پر چھوڑیں، یا خانے پر کلک کر کے فہرست سے ونڈو چنیں۔ جو ونڈوز آپ نہیں چنتے وہ آزادانہ حرکت کرتی ہیں۔',
       layouts: 'کئی لے آؤٹ محفوظ کریں اور ٹرے یا کی بورڈ شارٹ کٹ سے ان کے درمیان بدلیں۔',
       appLangs: 'ایپ خود گالیشیائی اور انگریزی میں ہے۔',
@@ -290,7 +502,15 @@
       pageTitle: 'Reixa — پنجره‌هایتان، همان‌جا که گذاشتید',
       tagline: 'پنجره‌هایتان، همان‌جا که گذاشتید.',
       intro: 'Reixa نمایشگرهایتان را به شبکه تقسیم می‌کند و هر پنجره را در خانهٔ خودش نگه می‌دارد. اگر یکی را ناخواسته جابه‌جا کنید، برمی‌گردد.',
-      status: 'هنوز در دست ساخت است: نخستین نسخه برای Windows در راه است.',
+      needs: 'برای Windows 10 (نسخهٔ 1809) یا جدیدتر، ۶۴ بیتی. به کلید مجوز (BRN-…) نیاز دارد.',
+      dlSetup: 'دانلود برای Windows',
+      setupHint: 'نصب‌کننده · بدون نیاز به دسترسی مدیر',
+      dlPortable: 'نسخهٔ قابل‌حمل',
+      portableHint: 'یک فایل، بدون نصب، حتی از روی فلش USB',
+      smartscreen: 'اگر Windows پیام «Windows از رایانهٔ شما محافظت کرد» را نشان داد، روی «اطلاعات بیشتر» ← «در هر صورت اجرا شود» بزنید: فایل‌ها با گواهی Windows امضا نشده‌اند.',
+      srcGithub: 'کد منبع در GitHub',
+      srcGitlab: 'کد منبع در GitLab',
+      allReleases: 'همه نسخه‌ها',
       how: 'هنگام کشیدن پنجره Shift را نگه دارید و آن را روی یک خانه رها کنید، یا روی خانه کلیک کنید و پنجره را از فهرست برگزینید. پنجره‌هایی که انتخاب نکنید آزادانه جابه‌جا می‌شوند.',
       layouts: 'چند چیدمان ذخیره کنید و از سینی سیستم یا با میان‌بر صفحه‌کلید میان آن‌ها جابه‌جا شوید.',
       appLangs: 'خود برنامه به زبان‌های گالیسیایی و انگلیسی است.',
@@ -300,7 +520,15 @@
       pageTitle: 'Reixa — pencerelerin, bıraktığın yerde',
       tagline: 'Pencerelerin, bıraktığın yerde.',
       intro: 'Reixa monitörlerini ızgaralara böler ve her pencereyi kendi hücresinde tutar. Birini yanlışlıkla oynatırsan yerine döner.',
-      status: 'Hâlâ yapım aşamasında: Windows için ilk sürüm yolda.',
+      needs: '64 bit Windows 10 (sürüm 1809) veya daha yenisi için. Bir lisans anahtarı (BRN-…) gerekir.',
+      dlSetup: 'Windows için indir',
+      setupHint: 'Yükleyici · yönetici hakları gerekmez',
+      dlPortable: 'Taşınabilir sürüm',
+      portableHint: 'Tek dosya, kurulum yok, USB bellekten bile çalışır',
+      smartscreen: 'Windows “Windows bilgisayarınızı korudu” derse “Ek bilgi” → “Yine de çalıştır”a tıkla: dosyalar bir Windows sertifikasıyla imzalanmamıştır.',
+      srcGithub: 'GitHub’da kaynak kod',
+      srcGitlab: 'GitLab’da kaynak kod',
+      allReleases: 'Tüm sürümler',
       how: 'Bir pencereyi sürüklerken Shift’i basılı tutup bir hücreye bırak ya da hücreye tıklayıp pencereyi listeden seç. Seçmediğin pencereler serbestçe hareket eder.',
       layouts: 'Birden çok düzen kaydet, bildirim alanından ya da klavye kısayoluyla aralarında geçiş yap.',
       appLangs: 'Uygulamanın kendisi Galiçyaca ve İngilizcedir.',
@@ -310,7 +538,15 @@
       pageTitle: 'Reixa — cửa sổ ở đúng nơi bạn để',
       tagline: 'Cửa sổ ở đúng nơi bạn để.',
       intro: 'Reixa chia màn hình của bạn thành các lưới và giữ mỗi cửa sổ trong ô của nó. Lỡ tay di chuyển, nó sẽ tự quay về.',
-      status: 'Vẫn đang được xây dựng: phiên bản đầu tiên cho Windows sắp ra mắt.',
+      needs: 'Dành cho Windows 10 (phiên bản 1809) trở lên, 64-bit. Cần có khóa bản quyền (BRN-…).',
+      dlSetup: 'Tải về cho Windows',
+      setupHint: 'Trình cài đặt · không cần quyền quản trị',
+      dlPortable: 'Bản di động',
+      portableHint: 'Một tệp duy nhất, không cần cài đặt, chạy được cả từ USB',
+      smartscreen: 'Nếu Windows báo “Windows đã bảo vệ PC của bạn”, hãy nhấn “Thông tin thêm” → “Vẫn chạy”: các tệp không được ký bằng chứng chỉ Windows.',
+      srcGithub: 'Mã nguồn trên GitHub',
+      srcGitlab: 'Mã nguồn trên GitLab',
+      allReleases: 'Tất cả phiên bản',
       how: 'Giữ Shift khi kéo cửa sổ rồi thả vào một ô, hoặc nhấn vào ô và chọn cửa sổ từ danh sách. Những cửa sổ bạn không chọn vẫn di chuyển tự do.',
       layouts: 'Lưu nhiều bố cục và chuyển đổi từ khay hệ thống hoặc bằng phím tắt.',
       appLangs: 'Bản thân ứng dụng có tiếng Galicia và tiếng Anh.',
@@ -320,7 +556,15 @@
       pageTitle: 'Reixa — jendelamu, di tempat kamu meninggalkannya',
       tagline: 'Jendelamu, di tempat kamu meninggalkannya.',
       intro: 'Reixa membagi monitormu menjadi kisi dan menjaga tiap jendela di selnya. Jika tak sengaja tergeser, jendela itu kembali.',
-      status: 'Masih dibangun: versi pertama untuk Windows segera hadir.',
+      needs: 'Untuk Windows 10 (versi 1809) atau lebih baru, 64-bit. Perlu kunci lisensi (BRN-…).',
+      dlSetup: 'Unduh untuk Windows',
+      setupHint: 'Penginstal · tidak perlu hak administrator',
+      dlPortable: 'Versi portabel',
+      portableHint: 'Satu berkas, tanpa instalasi, bisa dijalankan dari flashdisk',
+      smartscreen: 'Jika Windows menampilkan “Windows melindungi PC Anda”, klik “Info selengkapnya” → “Tetap jalankan”: berkasnya tidak ditandatangani dengan sertifikat Windows.',
+      srcGithub: 'Kode sumber di GitHub',
+      srcGitlab: 'Kode sumber di GitLab',
+      allReleases: 'Semua rilis',
       how: 'Tahan Shift sambil menyeret jendela lalu lepaskan di sebuah sel, atau klik selnya dan pilih jendela dari daftar. Jendela yang tidak kamu pilih bergerak bebas.',
       layouts: 'Simpan beberapa tata letak dan beralih di antaranya dari baki sistem atau dengan pintasan keyboard.',
       appLangs: 'Aplikasinya sendiri tersedia dalam bahasa Galisia dan Inggris.',
@@ -330,7 +574,15 @@
       pageTitle: 'Reixa — หน้าต่างของคุณ อยู่ตรงที่คุณวางไว้',
       tagline: 'หน้าต่างของคุณ อยู่ตรงที่คุณวางไว้',
       intro: 'Reixa แบ่งจอภาพของคุณเป็นตาราง และให้แต่ละหน้าต่างอยู่ในช่องของมัน ถ้าเผลอขยับ หน้าต่างจะกลับไปที่เดิม',
-      status: 'ยังอยู่ระหว่างพัฒนา เวอร์ชันแรกสำหรับ Windows กำลังจะมา',
+      needs: 'สำหรับ Windows 10 (เวอร์ชัน 1809) ขึ้นไป แบบ 64 บิต ต้องใช้คีย์ใบอนุญาต (BRN-…)',
+      dlSetup: 'ดาวน์โหลดสำหรับ Windows',
+      setupHint: 'ตัวติดตั้ง · ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ',
+      dlPortable: 'เวอร์ชันพกพา',
+      portableHint: 'ไฟล์เดียว ไม่ต้องติดตั้ง รันจาก USB ได้',
+      smartscreen: 'หาก Windows แสดง “Windows ปกป้องพีซีของคุณ” ให้คลิก “ข้อมูลเพิ่มเติม” → “เรียกใช้ต่อไป” เพราะไฟล์ไม่ได้ลงนามด้วยใบรับรองของ Windows',
+      srcGithub: 'ซอร์สโค้ดบน GitHub',
+      srcGitlab: 'ซอร์สโค้ดบน GitLab',
+      allReleases: 'ทุกเวอร์ชัน',
       how: 'กด Shift ค้างไว้ขณะลากหน้าต่างแล้วปล่อยลงในช่อง หรือคลิกที่ช่องแล้วเลือกหน้าต่างจากรายการ หน้าต่างที่คุณไม่ได้เลือกจะขยับได้อย่างอิสระ',
       layouts: 'บันทึกได้หลายเลย์เอาต์ แล้วสลับจากถาดระบบหรือด้วยแป้นพิมพ์ลัด',
       appLangs: 'ตัวแอปมีภาษากาลิเซียและภาษาอังกฤษ',
@@ -340,7 +592,15 @@
       pageTitle: 'Reixa — madirisha yako, pale ulipoyaacha',
       tagline: 'Madirisha yako, pale ulipoyaacha.',
       intro: 'Reixa hugawa skrini zako kuwa gridi na kuweka kila dirisha kwenye kisanduku chake. Ukilisogeza kwa bahati mbaya, linarudi.',
-      status: 'Bado inajengwa: toleo la kwanza kwa Windows liko njiani.',
+      needs: 'Kwa Windows 10 (toleo la 1809) au jipya zaidi, biti 64. Inahitaji ufunguo wa leseni (BRN-…).',
+      dlSetup: 'Pakua kwa Windows',
+      setupHint: 'Kisakinishi · hakihitaji haki za msimamizi',
+      dlPortable: 'Toleo linalobebeka',
+      portableHint: 'Faili moja, bila kusakinisha, hata kutoka kwenye USB',
+      smartscreen: 'Windows ikisema “Windows protected your PC”, bofya “More info” → “Run anyway”: faili hazijatiwa saini kwa cheti cha Windows.',
+      srcGithub: 'Msimbo kwenye GitHub',
+      srcGitlab: 'Msimbo kwenye GitLab',
+      allReleases: 'Matoleo yote',
       how: 'Shikilia Shift unapoburuta dirisha na uliachie kwenye kisanduku, au bofya kisanduku na uchague dirisha kwenye orodha. Madirisha usiyoyachagua husogea kwa uhuru.',
       layouts: 'Hifadhi mipangilio kadhaa na ubadilishe kati yake kutoka kwenye trei au kwa njia ya mkato ya kibodi.',
       appLangs: 'Programu yenyewe iko kwa Kigalisia na Kiingereza.',
@@ -350,7 +610,15 @@
       pageTitle: 'Reixa — మీ విండోలు, మీరు వదిలిన చోటే',
       tagline: 'మీ విండోలు, మీరు వదిలిన చోటే.',
       intro: 'Reixa మీ మానిటర్లను గ్రిడ్‌లుగా విభజించి, ప్రతి విండోను దాని గడిలోనే ఉంచుతుంది. పొరపాటున కదిపితే అది తిరిగి వెళ్తుంది.',
-      status: 'ఇంకా తయారవుతోంది: Windows కోసం మొదటి వెర్షన్ త్వరలో వస్తుంది.',
+      needs: '64-బిట్ Windows 10 (వెర్షన్ 1809) లేదా కొత్తదాని కోసం. లైసెన్స్ కీ (BRN-…) అవసరం.',
+      dlSetup: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
+      setupHint: 'ఇన్‌స్టాలర్ · అడ్మినిస్ట్రేటర్ హక్కులు అవసరం లేదు',
+      dlPortable: 'పోర్టబుల్ వెర్షన్',
+      portableHint: 'ఒకే ఫైల్, ఇన్‌స్టాల్ అవసరం లేదు, USB నుండి కూడా నడుస్తుంది',
+      smartscreen: 'Windows “Windows మీ PCని రక్షించింది” అని చూపిస్తే, “మరింత సమాచారం” → “అయినా రన్ చేయి” క్లిక్ చేయండి: ఫైళ్లు Windows సర్టిఫికేట్‌తో సంతకం చేయబడలేదు.',
+      srcGithub: 'GitHub లో సోర్స్',
+      srcGitlab: 'GitLab లో సోర్స్',
+      allReleases: 'అన్ని విడుదలలు',
       how: 'Shift నొక్కి ఉంచి విండోను లాగి ఒక గడిపై వదలండి, లేదా గడిపై క్లిక్ చేసి జాబితా నుండి విండోను ఎంచుకోండి. మీరు ఎంచుకోని విండోలు స్వేచ్ఛగా కదులుతాయి.',
       layouts: 'అనేక లేఅవుట్‌లను సేవ్ చేసి, ట్రే నుండి లేదా కీబోర్డ్ షార్ట్‌కట్‌తో మార్చుకోండి.',
       appLangs: 'యాప్ గలీషియన్, ఇంగ్లీష్ భాషల్లో ఉంది.',
@@ -360,7 +628,15 @@
       pageTitle: 'Reixa — உங்கள் சாளரங்கள், நீங்கள் விட்ட இடத்திலேயே',
       tagline: 'உங்கள் சாளரங்கள், நீங்கள் விட்ட இடத்திலேயே.',
       intro: 'Reixa உங்கள் திரைகளைக் கட்டங்களாகப் பிரித்து, ஒவ்வொரு சாளரத்தையும் அதன் கட்டத்திலேயே வைத்திருக்கும். தவறுதலாக நகர்த்தினால் அது திரும்பிவிடும்.',
-      status: 'இன்னும் உருவாக்கத்தில் உள்ளது: Windows-க்கான முதல் பதிப்பு விரைவில் வருகிறது.',
+      needs: '64-பிட் Windows 10 (பதிப்பு 1809) அல்லது புதியதற்கு. உரிம விசை (BRN-…) தேவை.',
+      dlSetup: 'Windows-க்கு பதிவிறக்கு',
+      setupHint: 'நிறுவி · நிர்வாகி உரிமைகள் தேவையில்லை',
+      dlPortable: 'கையடக்கப் பதிப்பு',
+      portableHint: 'ஒரே கோப்பு, நிறுவத் தேவையில்லை, USB-இலிருந்தும் இயங்கும்',
+      smartscreen: 'Windows “Windows உங்கள் கணினியைப் பாதுகாத்தது” என்று காட்டினால், “மேலும் தகவல்” → “எப்படியும் இயக்கு” என்பதைக் கிளிக் செய்யவும்: கோப்புகள் Windows சான்றிதழால் கையொப்பமிடப்படவில்லை.',
+      srcGithub: 'GitHub-இல் மூலக் குறியீடு',
+      srcGitlab: 'GitLab-இல் மூலக் குறியீடு',
+      allReleases: 'அனைத்து வெளியீடுகள்',
       how: 'Shift-ஐ அழுத்திக்கொண்டு சாளரத்தை இழுத்து ஒரு கட்டத்தில் விடுங்கள், அல்லது கட்டத்தைக் கிளிக் செய்து பட்டியலிலிருந்து சாளரத்தைத் தேர்ந்தெடுங்கள். நீங்கள் தேர்ந்தெடுக்காதவை தடையின்றி நகரும்.',
       layouts: 'பல தளவமைப்புகளைச் சேமித்து, தட்டிலிருந்தோ விசைப்பலகைக் குறுக்குவழியாலோ மாற்றுங்கள்.',
       appLangs: 'செயலி காலிசியன் மற்றும் ஆங்கிலத்தில் உள்ளது.',
@@ -370,7 +646,15 @@
       pageTitle: 'Reixa — ਤੁਹਾਡੀਆਂ ਵਿੰਡੋਆਂ, ਜਿੱਥੇ ਤੁਸੀਂ ਛੱਡੀਆਂ ਸਨ',
       tagline: 'ਤੁਹਾਡੀਆਂ ਵਿੰਡੋਆਂ, ਜਿੱਥੇ ਤੁਸੀਂ ਛੱਡੀਆਂ ਸਨ।',
       intro: 'Reixa ਤੁਹਾਡੇ ਮਾਨੀਟਰਾਂ ਨੂੰ ਗਰਿੱਡਾਂ ਵਿੱਚ ਵੰਡਦੀ ਹੈ ਅਤੇ ਹਰ ਵਿੰਡੋ ਨੂੰ ਉਸ ਦੇ ਖਾਨੇ ਵਿੱਚ ਰੱਖਦੀ ਹੈ। ਗਲਤੀ ਨਾਲ ਹਿੱਲ ਜਾਵੇ ਤਾਂ ਉਹ ਵਾਪਸ ਮੁੜ ਆਉਂਦੀ ਹੈ।',
-      status: 'ਹਾਲੇ ਬਣ ਰਹੀ ਹੈ: Windows ਲਈ ਪਹਿਲਾ ਵਰਜਨ ਆਉਣ ਵਾਲਾ ਹੈ।',
+      needs: '64-ਬਿਟ Windows 10 (ਵਰਜਨ 1809) ਜਾਂ ਨਵੇਂ ਲਈ। ਲਾਇਸੈਂਸ ਕੁੰਜੀ (BRN-…) ਲੋੜੀਂਦੀ ਹੈ।',
+      dlSetup: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
+      setupHint: 'ਇੰਸਟਾਲਰ · ਐਡਮਿਨਿਸਟ੍ਰੇਟਰ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਨਹੀਂ',
+      dlPortable: 'ਪੋਰਟੇਬਲ ਵਰਜਨ',
+      portableHint: 'ਇੱਕੋ ਫ਼ਾਈਲ, ਇੰਸਟਾਲ ਦੀ ਲੋੜ ਨਹੀਂ, USB ਤੋਂ ਵੀ ਚੱਲਦੀ ਹੈ',
+      smartscreen: 'ਜੇ Windows ਕਹੇ “Windows ਨੇ ਤੁਹਾਡੇ PC ਦੀ ਰੱਖਿਆ ਕੀਤੀ”, ਤਾਂ “ਹੋਰ ਜਾਣਕਾਰੀ” → “ਫਿਰ ਵੀ ਚਲਾਓ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ: ਫ਼ਾਈਲਾਂ Windows ਸਰਟੀਫ਼ਿਕੇਟ ਨਾਲ ਦਸਤਖ਼ਤ ਨਹੀਂ ਹਨ।',
+      srcGithub: 'GitHub ਉੱਤੇ ਸੋਰਸ',
+      srcGitlab: 'GitLab ਉੱਤੇ ਸੋਰਸ',
+      allReleases: 'ਸਾਰੀਆਂ ਰਿਲੀਜ਼ਾਂ',
       how: 'Shift ਦਬਾ ਕੇ ਰੱਖੋ, ਵਿੰਡੋ ਖਿੱਚੋ ਅਤੇ ਕਿਸੇ ਖਾਨੇ ’ਤੇ ਛੱਡੋ, ਜਾਂ ਖਾਨੇ ’ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਸੂਚੀ ਵਿੱਚੋਂ ਵਿੰਡੋ ਚੁਣੋ। ਜੋ ਵਿੰਡੋਆਂ ਤੁਸੀਂ ਨਹੀਂ ਚੁਣਦੇ, ਉਹ ਖੁੱਲ੍ਹ ਕੇ ਹਿੱਲਦੀਆਂ ਹਨ।',
       layouts: 'ਕਈ ਲੇਆਉਟ ਸੰਭਾਲੋ ਅਤੇ ਟ੍ਰੇ ਜਾਂ ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ ਨਾਲ ਉਨ੍ਹਾਂ ਵਿਚਕਾਰ ਬਦਲੋ।',
       appLangs: 'ਐਪ ਆਪ ਗੈਲੀਸ਼ੀਅਨ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ।',
@@ -382,8 +666,11 @@
     document.title = t('pageTitle');
     document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
     var ids = {
-      'page-tagline': 'tagline', 'page-intro': 'intro', 'status': 'status', 'how-text': 'how',
-      'layouts-text': 'layouts', 'app-langs': 'appLangs', 'cap-grids': 'capGrids'
+      'page-tagline': 'tagline', 'page-intro': 'intro', 'how-text': 'how',
+      'layouts-text': 'layouts', 'app-langs': 'appLangs', 'cap-grids': 'capGrids',
+      'dl-setup-label': 'dlSetup', 'dl-setup-hint': 'setupHint', 'dl-portable-label': 'dlPortable',
+      'dl-portable-hint': 'portableHint', 'needs-text': 'needs', 'smartscreen': 'smartscreen',
+      'src-github': 'srcGithub', 'src-gitlab': 'srcGitlab', 'all-releases': 'allReleases'
     };
     Object.keys(ids).forEach(function (id) {
       document.getElementById(id).textContent = t(ids[id]);
@@ -395,6 +682,7 @@
   });
   var t = page.t;
   page.start();
+  BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
 })();
 </script>
 </body>

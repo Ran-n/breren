@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/24 10:05:51.307375
++ Revised: 	2026/12/24 10:08:18.066838
 -->
 
 # Changelog
@@ -24,9 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added a Reixa portal tile and a page at `breren.com/reixa/`
   ([public/reixa/index.html](public/reixa/index.html)): what the app does,
-  its animated logo, a light/dark screenshot and a notice that the first
-  version is on its way instead of download buttons, translated for every
-  supported locale.
+  its animated logo, a light/dark screenshot, Windows installer and portable
+  buttons resolved to the latest release, what it needs and the SmartScreen
+  warning, and source links, translated for every supported locale.
 
 - Added a Renar portal tile and a download page at `breren.com/renar/`
   ([public/renar/index.html](public/renar/index.html)): Android and Windows

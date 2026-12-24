@@ -64,7 +64,7 @@ name = "Get started"
   id = "reixa"
   name = "Reixa"
   url = "https://breren.com/reixa/"
-  description = "Grids for your monitors, on Windows — each window stays in its cell, and goes back if you move it by accident. Still being built."
+  description = "Grids for your monitors, on Windows — each window stays in its cell, and goes back if you move it by accident."
   icon = "icons/reixa.svg"
   color = "#e0356b"
 

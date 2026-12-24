@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/24 10:05:51.271757
++ Revised: 	2026/12/24 10:08:18.019203
 -->
 
 # Breren
@@ -89,9 +89,6 @@ their file by its ending in the app's latest GitHub release
 (`resolveLatestRelease` in `common.js`), so the endings in each page's
 script must match the names the app publishes (e.g.
 `-windows-x86_64-setup.exe`); check them when an app renames its files.
-
-Reixa has no release yet, so its page has a notice (`#status`) where the
-download buttons go; [TODO.md](TODO.md) says how to swap them in.
 
 Deizar's own baselines show a nearly empty board, so its three pairs were
 taken from a debug `deizar.exe` whose window stays hidden:

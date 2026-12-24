@@ -67,3 +67,11 @@ name = "Get started"
   description = "Grids for your monitors, on Windows — each window stays in its cell, and goes back if you move it by accident. Still being built."
   icon = "icons/reixa.svg"
   color = "#e0356b"
+
+  [[categories.items]]
+  id = "renar"
+  name = "Renar"
+  url = "https://breren.com/renar/"
+  description = "Keeps track of your films, series and books — what you’re on, what comes next and what you thought of it. Android and Windows, pre-release."
+  icon = "icons/renar.svg"
+  color = "#3f6c5f"

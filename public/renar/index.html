@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = localStorage.getItem('breren-theme');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  html[data-theme="dark"] { background: #282828; }
+  html[data-theme="light"] { background: #fbf1c7; }
+</style>
+<title>Renar</title>
+<meta name="description" content="Everything you watch and read, in one place. Renar keeps track of your films, series and books: what you’re on, what comes next and what you thought of it. Mark an episode with one tap, note the page you reached, and follow your friends.">
+<link rel="icon" type="image/svg+xml" href="../icons/renar.svg">
+<link rel="stylesheet" href="../common.css">
+<style>
+  .app-icon {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 0.75rem;
+  }
+  .intro {
+    max-width: 36rem;
+    margin: 0.9rem auto 0;
+    line-height: 1.55;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .cta-row-primary { margin-bottom: 0.75rem; }
+  .cta-row-sources { margin-bottom: 0.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .btn svg { flex: none; width: 1.25em; height: 1.25em; }
+  .btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
+  .btn-hint { font-size: 0.74rem; font-weight: 500; margin-top: 0.1rem; }
+  .btn-lg {
+    padding: 0.85rem 1.5rem;
+    font-size: 1.05rem;
+    min-width: 17rem;
+    justify-content: center;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .btn-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow); }
+  .btn-download {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-sm:hover { border-color: var(--accent); color: var(--fg); }
+  .status {
+    max-width: 36rem;
+    margin: 0 auto 1.25rem;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    text-wrap: balance;
+    color: var(--fg-muted);
+  }
+  .notes {
+    max-width: 36rem;
+    margin: 0 auto 1.4rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .notes p { margin: 0; }
+  .notes p + p { margin-top: 0.5rem; }
+  .notes a { color: var(--fg); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .notes a:hover { color: var(--accent); }
+  .version-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin: 0 0 1.4rem;
+  }
+  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
+  .version-note a:hover { color: var(--accent); }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 1.25rem 1rem;
+    margin-top: 3rem;
+  }
+  .shots figure { margin: 0; text-align: center; }
+  .shots img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .shots figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+  }
+  .credit {
+    max-width: 36rem;
+    margin: 1.75rem auto 0;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .credit a { color: var(--fg-muted); text-underline-offset: 2px; }
+  .credit a:hover { color: var(--accent); }
+  @media (max-width: 560px) {
+    main { padding: 5rem 1rem 4rem; }
+    .btn-lg { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand-home" id="brand-home" href="../"></a>
+  <div class="toolbar">
+    <div class="lang-picker">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+        <span class="flag" id="lang-trigger-flag"></span>
+        <span id="lang-trigger-name"></span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button"></button>
+  </div>
+  <header>
+    <img class="app-icon" src="../icons/renar.svg" alt="">
+    <h1>Renar</h1>
+    <p class="tagline" id="page-tagline"></p>
+    <p class="intro" id="page-intro"></p>
+  </header>
+
+  <div class="cta-row cta-row-primary">
+    <a class="btn btn-lg btn-download" id="dl-android" href="https://github.com/Ran-n/renar-frontend/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>
+      <span class="btn-text"><span id="dl-android-label"></span><span class="btn-hint" id="dl-android-hint"></span></span>
+    </a>
+    <a class="btn btn-lg btn-download" id="dl-windows" href="https://github.com/Ran-n/renar-frontend/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45Zm10.95-1.5L24 0v11.4H10.95V1.95ZM0 12.6h9.75v9.45L0 20.7v-8.1Zm10.95 0H24V24l-13.05-1.8V12.6Z"/></svg>
+      <span class="btn-text"><span id="dl-windows-label"></span><span class="btn-hint" id="dl-windows-hint"></span></span>
+    </a>
+  </div>
+  <p class="status" id="status"></p>
+
+  <div class="notes">
+    <p id="app-langs"></p>
+    <p id="needs-text"></p>
+    <p id="play-protect"></p>
+    <p id="smartscreen"></p>
+  </div>
+
+  <div class="cta-row cta-row-sources">
+    <a class="btn btn-sm" href="https://github.com/Ran-n/renar-frontend" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      <span id="src-github"></span>
+    </a>
+    <a class="btn btn-sm" href="https://gitlab.com/Ran-n/renar-frontend" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+      <span id="src-gitlab"></span>
+    </a>
+  </div>
+  <p class="version-note">
+    <a href="https://github.com/Ran-n/renar-frontend/releases" target="_blank" rel="noopener" id="all-releases"></a><span id="version-tag"></span>
+  </p>
+
+  <section class="shots">
+    <figure>
+      <img src="screenshots/home-dark.webp" width="824" height="1720" alt="" loading="lazy">
+      <figcaption id="cap-home"></figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/library-dark.webp" width="824" height="1720" alt="" loading="lazy">
+      <figcaption id="cap-library"></figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/upcoming-dark.webp" width="824" height="1720" alt="" loading="lazy">
+      <figcaption id="cap-upcoming"></figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/stats-dark.webp" width="824" height="1720" alt="" loading="lazy">
+      <figcaption id="cap-stats"></figcaption>
+    </figure>
+  </section>
+  <p class="credit" lang="en" dir="ltr">Film and TV data and pictures from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>; books and covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+
+  <footer>
+    <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.1</a>
+  </footer>
+</main>
+<script src="../common.js"></script>
+<script>
+(function () {
+  var REPO = 'Ran-n/renar-frontend';
+  // Release asset suffixes behind each download button. The names are
+  // versioned (renar-0.30.0-arm64-v8a.apk), so they're resolved from the
+  // latest release at runtime; until then, and on failure, the buttons
+  // point at the releases/latest page.
+  var ASSET_SUFFIX = {
+    'dl-android': '-arm64-v8a.apk',
+    'dl-windows': '-windows-x64.zip'
+  };
+
+  var STRINGS = {
+    gl: {
+      pageTitle: 'Renar — series, películas e libros nun só lugar',
+      tagline: 'Todo o que ves e les, nun só lugar.',
+      intro: 'Renar leva a conta das túas películas, series e libros: por onde vas, que vén despois e que che pareceu. Marca un episodio cun toque, apunta a páxina na que quedaches e segue os teus amigos.',
+      status: 'Versión previa: funciona e úsase a diario, pero aínda pode cambiar antes da 1.0.',
+      dlAndroid: 'Descargar para Android',
+      androidHint: 'Para case todos os móbiles',
+      dlWindows: 'Descargar para Windows',
+      windowsHint: 'Portátil · descomprime o zip e abre renar-frontend.exe',
+      appLangs: 'A app está en galego, inglés, portugués, español e esperanto.',
+      needs: 'Fai falta internet e unha conta gratuíta, cun nome de usuario e un correo electrónico. Tes que ter 14 anos ou máis. Sen anuncios nin rastrexadores.',
+      playProtect: 'Android pide permiso unha vez para instalar apps desde o navegador. Play Protect tamén pode avisar ou parar a instalación, porque a app non vén de Google Play; nos detalles do aviso podes instalala igualmente.',
+      smartscreen: 'Se Windows di «Windows protexeu o teu PC», preme «Máis información» → «Executar de todos os xeitos»: os ficheiros non están asinados cun certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      allReleases: 'Todas as versións',
+      capHome: 'Inicio: por onde vas, co seguinte episodio a un toque',
+      capLibrary: 'Biblioteca: todo o que gardaches',
+      capUpcoming: 'Próximos: canto falta para cada episodio',
+      capStats: 'Estatísticas: o tempo que levas visto e lido'
+    },
+    en: {
+      pageTitle: 'Renar — films, series and books in one place',
+      tagline: 'Everything you watch and read, in one place.',
+      intro: 'Renar keeps track of your films, series and books: what you’re on, what comes next and what you thought of it. Mark an episode with one tap, note the page you reached, and follow your friends.',
+      status: 'Pre-release: it works and is in daily use, but things may still change before 1.0.',
+      dlAndroid: 'Download for Android',
+      androidHint: 'For nearly every phone',
+      dlWindows: 'Download for Windows',
+      windowsHint: 'Portable · unzip it and open renar-frontend.exe',
+      appLangs: 'The app itself is in English, Galician, Portuguese, Spanish and Esperanto.',
+      needs: 'You need internet and a free account, with a username and an e-mail address. You must be 14 or older. No ads, no trackers.',
+      playProtect: 'Android asks once for permission to install apps from your browser. Play Protect may also warn you or stop the installation, because the app doesn’t come from Google Play; the warning’s details let you install it anyway.',
+      smartscreen: 'If Windows says “Windows protected your PC”, click More info → Run anyway: the files aren’t signed with a Windows certificate.',
+      srcGithub: 'Source on GitHub',
+      srcGitlab: 'Source on GitLab',
+      allReleases: 'All releases',
+      capHome: 'Home: what you’re on, with the next episode one tap away',
+      capLibrary: 'Library: everything you’ve saved',
+      capUpcoming: 'Upcoming: how long until each episode',
+      capStats: 'Stats: the time you’ve spent watching and reading'
+    },
+    eo: {
+      pageTitle: 'Renar — filmoj, serioj kaj libroj en unu loko',
+      tagline: 'Ĉio, kion vi spektas kaj legas, en unu loko.',
+      intro: 'Renar memoras viajn filmojn, seriojn kaj librojn: kie vi estas, kio sekvas kaj kion vi opiniis. Marku epizodon per unu tuŝo, notu la paĝon, kiun vi atingis, kaj sekvu viajn amikojn.',
+      status: 'Antaŭversio: ĝi funkcias kaj estas uzata ĉiutage, sed aferoj ankoraŭ povas ŝanĝiĝi antaŭ 1.0.',
+      dlAndroid: 'Elŝuti por Android',
+      androidHint: 'Por preskaŭ ĉiu telefono',
+      dlWindows: 'Elŝuti por Windows',
+      windowsHint: 'Portebla · malpaku la zip-dosieron kaj malfermu renar-frontend.exe',
+      appLangs: 'La aplikaĵo mem estas en Esperanto, la angla, la galega, la portugala kaj la hispana.',
+      needs: 'Vi bezonas interreton kaj senpagan konton kun uzantnomo kaj retpoŝtadreso. Vi devas havi almenaŭ 14 jarojn. Sen reklamoj, sen spuriloj.',
+      playProtect: 'Android unufoje petas permeson instali aplikaĵojn el via retumilo. Ankaŭ Play Protect povas averti vin aŭ haltigi la instaladon, ĉar la aplikaĵo ne venas el Google Play; en la detaloj de la averto vi povas tamen instali ĝin.',
+      smartscreen: 'Se Windows diras “Windows protected your PC”, alklaku “More info” → “Run anyway”: la dosieroj ne estas subskribitaj per Windows-atestilo.',
+      srcGithub: 'Fontkodo ĉe GitHub',
+      srcGitlab: 'Fontkodo ĉe GitLab',
+      allReleases: 'Ĉiuj eldonoj',
+      capHome: 'Hejmo: kie vi estas, kun la sekva epizodo je unu tuŝo',
+      capLibrary: 'Biblioteko: ĉio, kion vi konservis',
+      capUpcoming: 'Venontaj: kiom da tempo ĝis ĉiu epizodo',
+      capStats: 'Statistikoj: la tempo, kiun vi pasigis spektante kaj legante'
+    },
+    es: {
+      pageTitle: 'Renar — series, películas y libros en un solo lugar',
+      tagline: 'Todo lo que ves y lees, en un solo lugar.',
+      intro: 'Renar lleva la cuenta de tus películas, series y libros: por dónde vas, qué viene después y qué te pareció. Marca un episodio con un toque, apunta la página en la que te quedaste y sigue a tus amigos.',
+      status: 'Versión preliminar: funciona y se usa a diario, pero aún puede cambiar antes de la 1.0.',
+      dlAndroid: 'Descargar para Android',
+      androidHint: 'Para casi todos los móviles',
+      dlWindows: 'Descargar para Windows',
+      windowsHint: 'Portátil · descomprime el zip y abre renar-frontend.exe',
+      appLangs: 'La app está en español, gallego, inglés, portugués y esperanto.',
+      needs: 'Hace falta internet y una cuenta gratuita, con un nombre de usuario y un correo electrónico. Tienes que tener 14 años o más. Sin anuncios ni rastreadores.',
+      playProtect: 'Android pide permiso una vez para instalar apps desde el navegador. Play Protect también puede avisar o detener la instalación, porque la app no viene de Google Play; en los detalles del aviso puedes instalarla igualmente.',
+      smartscreen: 'Si Windows dice «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas»: los archivos no están firmados con un certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      allReleases: 'Todas las versiones',
+      capHome: 'Inicio: por dónde vas, con el siguiente episodio a un toque',
+      capLibrary: 'Biblioteca: todo lo que has guardado',
+      capUpcoming: 'Próximos: cuánto falta para cada episodio',
+      capStats: 'Estadísticas: el tiempo que llevas visto y leído'
+    },
+    fr: {
+      pageTitle: 'Renar — films, séries et livres au même endroit',
+      tagline: 'Tout ce que vous regardez et lisez, au même endroit.',
+      intro: 'Renar garde le fil de vos films, séries et livres : où vous en êtes, ce qui vient ensuite et ce que vous en avez pensé. Marquez un épisode d’un geste, notez la page où vous êtes et suivez vos amis.',
+      status: 'Préversion : elle fonctionne et sert tous les jours, mais des choses peuvent encore changer avant la 1.0.',
+      dlAndroid: 'Télécharger pour Android',
+      androidHint: 'Pour presque tous les téléphones',
+      dlWindows: 'Télécharger pour Windows',
+      windowsHint: 'Portable · décompressez le zip et ouvrez renar-frontend.exe',
+      appLangs: 'L’appli elle-même est en anglais, galicien, portugais, espagnol et espéranto.',
+      needs: 'Il faut internet et un compte gratuit, avec un nom d’utilisateur et une adresse e-mail. Vous devez avoir au moins 14 ans. Sans publicité ni traceurs.',
+      playProtect: 'Android demande une fois l’autorisation d’installer des applis depuis votre navigateur. Play Protect peut aussi vous avertir ou arrêter l’installation, car l’appli ne vient pas de Google Play ; les détails de l’avertissement permettent de l’installer quand même.',
+      smartscreen: 'Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » → « Exécuter quand même » : les fichiers ne sont pas signés avec un certificat Windows.',
+      srcGithub: 'Code source sur GitHub',
+      srcGitlab: 'Code source sur GitLab',
+      allReleases: 'Toutes les versions',
+      capHome: 'Accueil : où vous en êtes, avec l’épisode suivant à portée de doigt',
+      capLibrary: 'Bibliothèque : tout ce que vous avez enregistré',
+      capUpcoming: 'À venir : le temps restant avant chaque épisode',
+      capStats: 'Statistiques : le temps passé à regarder et à lire'
+    },
+    pt: {
+      pageTitle: 'Renar — filmes, séries e livros num só lugar',
+      tagline: 'Tudo o que vês e lês, num só lugar.',
+      intro: 'O Renar acompanha os teus filmes, séries e livros: onde vais, o que vem a seguir e o que achaste. Marca um episódio com um toque, anota a página onde ficaste e segue os teus amigos.',
+      status: 'Pré-lançamento: funciona e é usado todos os dias, mas ainda pode mudar antes da 1.0.',
+      dlAndroid: 'Transferir para Android',
+      androidHint: 'Para quase todos os telemóveis',
+      dlWindows: 'Transferir para Windows',
+      windowsHint: 'Portátil · descomprime o zip e abre renar-frontend.exe',
+      appLangs: 'A app está em português, galego, inglês, espanhol e esperanto.',
+      needs: 'Precisas de internet e de uma conta gratuita, com um nome de utilizador e um e-mail. Tens de ter 14 anos ou mais. Sem anúncios nem rastreadores.',
+      playProtect: 'O Android pede autorização uma vez para instalar apps a partir do navegador. O Play Protect também pode avisar ou parar a instalação, porque a app não vem do Google Play; nos detalhes do aviso podes instalá-la na mesma.',
+      smartscreen: 'Se o Windows disser «O Windows protegeu o seu PC», clica em «Mais informações» → «Executar mesmo assim»: os ficheiros não estão assinados com um certificado Windows.',
+      srcGithub: 'Código no GitHub',
+      srcGitlab: 'Código no GitLab',
+      allReleases: 'Todas as versões',
+      capHome: 'Início: onde vais, com o próximo episódio a um toque',
+      capLibrary: 'Biblioteca: tudo o que guardaste',
+      capUpcoming: 'Próximos: quanto falta para cada episódio',
+      capStats: 'Estatísticas: o tempo que passaste a ver e a ler'
+    },
+    de: {
+      pageTitle: 'Renar — Filme, Serien und Bücher an einem Ort',
+      tagline: 'Alles, was du schaust und liest, an einem Ort.',
+      intro: 'Renar merkt sich deine Filme, Serien und Bücher: wo du gerade bist, was als Nächstes kommt und wie es dir gefallen hat. Hake eine Folge mit einem Tippen ab, notiere die Seite, auf der du bist, und folge deinen Freunden.',
+      status: 'Vorabversion: Sie funktioniert und ist täglich im Einsatz, aber bis 1.0 kann sich noch etwas ändern.',
+      dlAndroid: 'Für Android herunterladen',
+      androidHint: 'Für fast jedes Handy',
+      dlWindows: 'Für Windows herunterladen',
+      windowsHint: 'Portabel · ZIP entpacken und renar-frontend.exe öffnen',
+      appLangs: 'Die App selbst gibt es auf Englisch, Galicisch, Portugiesisch, Spanisch und Esperanto.',
+      needs: 'Du brauchst Internet und ein kostenloses Konto mit Benutzername und E-Mail-Adresse. Du musst mindestens 14 Jahre alt sein. Keine Werbung, keine Tracker.',
+      playProtect: 'Android fragt einmal, ob Apps aus deinem Browser installiert werden dürfen. Auch Play Protect kann warnen oder die Installation stoppen, weil die App nicht aus Google Play kommt; in den Details der Warnung kannst du sie trotzdem installieren.',
+      smartscreen: 'Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“: Die Dateien sind nicht mit einem Windows-Zertifikat signiert.',
+      srcGithub: 'Quellcode auf GitHub',
+      srcGitlab: 'Quellcode auf GitLab',
+      allReleases: 'Alle Versionen',
+      capHome: 'Start: wo du gerade bist, die nächste Folge nur ein Tippen entfernt',
+      capLibrary: 'Bibliothek: alles, was du gespeichert hast',
+      capUpcoming: 'Demnächst: wie lange es bis zu jeder Folge dauert',
+      capStats: 'Statistik: wie viel Zeit du geschaut und gelesen hast'
+    },
+    it: {
+      pageTitle: 'Renar — film, serie e libri in un unico posto',
+      tagline: 'Tutto quello che guardi e leggi, in un unico posto.',
+      intro: 'Renar tiene traccia dei tuoi film, serie e libri: a che punto sei, cosa viene dopo e cosa ne hai pensato. Segna un episodio con un tocco, annota la pagina a cui sei arrivato e segui i tuoi amici.',
+      status: 'Versione preliminare: funziona ed è usata ogni giorno, ma qualcosa può ancora cambiare prima della 1.0.',
+      dlAndroid: 'Scarica per Android',
+      androidHint: 'Per quasi tutti i telefoni',
+      dlWindows: 'Scarica per Windows',
+      windowsHint: 'Portatile · estrai lo zip e apri renar-frontend.exe',
+      appLangs: 'L’app è in inglese, galiziano, portoghese, spagnolo ed esperanto.',
+      needs: 'Servono internet e un account gratuito, con un nome utente e un indirizzo e-mail. Devi avere almeno 14 anni. Niente pubblicità, niente tracciatori.',
+      playProtect: 'Android chiede una volta il permesso di installare app dal browser. Anche Play Protect può avvisarti o fermare l’installazione, perché l’app non viene da Google Play; nei dettagli dell’avviso puoi installarla comunque.',
+      smartscreen: 'Se Windows mostra «PC protetto da Windows», fai clic su «Ulteriori informazioni» → «Esegui comunque»: i file non sono firmati con un certificato Windows.',
+      srcGithub: 'Codice su GitHub',
+      srcGitlab: 'Codice su GitLab',
+      allReleases: 'Tutte le versioni',
+      capHome: 'Home: a che punto sei, con l’episodio successivo a un tocco',
+      capLibrary: 'Libreria: tutto quello che hai salvato',
+      capUpcoming: 'In arrivo: quanto manca a ogni episodio',
+      capStats: 'Statistiche: il tempo che hai passato a guardare e leggere'
+    },
+    ru: {
+      pageTitle: 'Renar — фильмы, сериалы и книги в одном месте',
+      tagline: 'Всё, что вы смотрите и читаете, в одном месте.',
+      intro: 'Renar ведёт учёт ваших фильмов, сериалов и книг: где вы остановились, что дальше и что вы об этом думаете. Отмечайте серию одним касанием, записывайте страницу, до которой дошли, и подписывайтесь на друзей.',
+      status: 'Предварительная версия: она работает и используется каждый день, но до 1.0 что-то ещё может измениться.',
+      dlAndroid: 'Скачать для Android',
+      androidHint: 'Почти для любого телефона',
+      dlWindows: 'Скачать для Windows',
+      windowsHint: 'Портативная · распакуйте zip и откройте renar-frontend.exe',
+      appLangs: 'Само приложение на английском, галисийском, португальском, испанском и эсперанто.',
+      needs: 'Нужны интернет и бесплатная учётная запись с именем пользователя и адресом электронной почты. Вам должно быть не меньше 14 лет. Без рекламы и трекеров.',
+      playProtect: 'Android один раз спросит разрешение на установку приложений из браузера. Play Protect тоже может предупредить или остановить установку, потому что приложение не из Google Play; в подробностях предупреждения можно всё равно его установить.',
+      smartscreen: 'Если Windows пишет «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае»: файлы не подписаны сертификатом Windows.',
+      srcGithub: 'Исходный код на GitHub',
+      srcGitlab: 'Исходный код на GitLab',
+      allReleases: 'Все версии',
+      capHome: 'Главная: где вы остановились, следующая серия в одно касание',
+      capLibrary: 'Библиотека: всё, что вы сохранили',
+      capUpcoming: 'Скоро: сколько осталось до каждой серии',
+      capStats: 'Статистика: сколько времени вы смотрели и читали'
+    },
+    zh: {
+      pageTitle: 'Renar — 电影、剧集和书籍,尽在一处',
+      tagline: '你看的、读的,尽在一处。',
+      intro: 'Renar 记录你的电影、剧集和书籍:看到哪里、接下来是什么、你觉得怎么样。轻点一下即可标记一集,记下读到的页码,还能关注朋友。',
+      status: '预发布版本:功能可用,每天都有人在用,但在 1.0 之前仍可能有变化。',
+      dlAndroid: '下载 Android 版',
+      androidHint: '适用于几乎所有手机',
+      dlWindows: '下载 Windows 版',
+      windowsHint: '便携版 · 解压 zip 后打开 renar-frontend.exe',
+      appLangs: '应用本身提供英语、加利西亚语、葡萄牙语、西班牙语和世界语界面。',
+      needs: '需要联网,并注册免费账户(用户名和电子邮箱)。须年满 14 岁。无广告,无跟踪器。',
+      playProtect: 'Android 会询问一次是否允许从浏览器安装应用。由于应用不是来自 Google Play,Play Protect 也可能发出警告或中止安装;在警告的详细信息中仍可选择安装。',
+      smartscreen: '如果 Windows 显示“Windows 已保护你的电脑”,请点击“更多信息”→“仍要运行”:这些文件没有使用 Windows 证书签名。',
+      srcGithub: '在 GitHub 上查看源代码',
+      srcGitlab: '在 GitLab 上查看源代码',
+      allReleases: '所有版本',
+      capHome: '主页:看到哪里一目了然,轻点即可标记下一集',
+      capLibrary: '资料库:你保存的一切',
+      capUpcoming: '即将播出:距离每一集还有多久',
+      capStats: '统计:你观看和阅读的时间'
+    },
+    ja: {
+      pageTitle: 'Renar — 映画・ドラマ・本を 1 か所で',
+      tagline: '観るものも読むものも、すべて 1 か所に。',
+      intro: 'Renar は映画、ドラマ、本を記録します。どこまで進んだか、次は何か、どう感じたか。ワンタップでエピソードをチェックし、読んだページを書き留め、友だちをフォローできます。',
+      status: 'プレリリース版:動作しており毎日使われていますが、1.0 までに変わる可能性があります。',
+      dlAndroid: 'Android 版をダウンロード',
+      androidHint: 'ほぼすべてのスマートフォンに対応',
+      dlWindows: 'Windows 版をダウンロード',
+      windowsHint: 'ポータブル · zip を展開して renar-frontend.exe を開く',
+      appLangs: 'アプリ本体は英語、ガリシア語、ポルトガル語、スペイン語、エスペラントに対応しています。',
+      needs: 'インターネット接続と無料アカウント(ユーザー名とメールアドレス)が必要です。14 歳以上の方が対象です。広告もトラッカーもありません。',
+      playProtect: 'Android では、ブラウザからのアプリのインストールを許可するか一度だけ確認されます。Google Play のアプリではないため、Play Protect が警告したりインストールを止めたりすることもありますが、警告の詳細からインストールを続けられます。',
+      smartscreen: '「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」をクリックしてください。ファイルは Windows 証明書で署名されていません。',
+      srcGithub: 'GitHub でソースを見る',
+      srcGitlab: 'GitLab でソースを見る',
+      allReleases: 'すべてのリリース',
+      capHome: 'ホーム:今どこまで進んだか、次のエピソードもワンタップで',
+      capLibrary: 'ライブラリ:保存したすべての作品',
+      capUpcoming: '放送予定:各エピソードまであと何日か',
+      capStats: '統計:観た時間と読んだ量'
+    },
+    ko: {
+      pageTitle: 'Renar — 영화, 시리즈, 책을 한곳에',
+      tagline: '보고 읽는 모든 것을 한곳에.',
+      intro: 'Renar는 영화, 시리즈, 책을 기록합니다. 어디까지 봤는지, 다음은 무엇인지, 어떻게 느꼈는지. 한 번의 탭으로 에피소드를 표시하고, 읽은 쪽수를 적고, 친구를 팔로우하세요.',
+      status: '사전 출시 버전: 잘 작동하고 매일 쓰이고 있지만 1.0 전까지 바뀔 수 있습니다.',
+      dlAndroid: 'Android용 다운로드',
+      androidHint: '거의 모든 휴대전화용',
+      dlWindows: 'Windows용 다운로드',
+      windowsHint: '포터블 · zip을 풀고 renar-frontend.exe 실행',
+      appLangs: '앱 자체는 영어, 갈리시아어, 포르투갈어, 스페인어, 에스페란토를 지원합니다.',
+      needs: '인터넷과 무료 계정(사용자 이름과 이메일 주소)이 필요합니다. 만 14세 이상이어야 합니다. 광고도 추적기도 없습니다.',
+      playProtect: 'Android가 브라우저에서 앱을 설치하도록 허용할지 한 번 묻습니다. Google Play에서 받은 앱이 아니어서 Play Protect가 경고하거나 설치를 멈출 수도 있지만, 경고의 세부정보에서 그대로 설치할 수 있습니다.',
+      smartscreen: '“Windows의 PC 보호” 창이 뜨면 “추가 정보” → “실행”을 누르세요. 파일이 Windows 인증서로 서명되어 있지 않기 때문입니다.',
+      srcGithub: 'GitHub에서 소스 보기',
+      srcGitlab: 'GitLab에서 소스 보기',
+      allReleases: '모든 릴리스',
+      capHome: '홈: 어디까지 봤는지, 다음 에피소드도 탭 한 번으로',
+      capLibrary: '라이브러리: 저장한 모든 것',
+      capUpcoming: '공개 예정: 각 에피소드까지 남은 시간',
+      capStats: '통계: 보고 읽은 시간'
+    },
+    ar: {
+      pageTitle: 'Renar — أفلامك ومسلسلاتك وكتبك في مكان واحد',
+      tagline: 'كل ما تشاهده وتقرؤه، في مكان واحد.',
+      intro: 'يتابع Renar أفلامك ومسلسلاتك وكتبك: أين وصلت، وما التالي، وما رأيك فيه. علّم الحلقة بلمسة واحدة، ودوّن الصفحة التي بلغتها، وتابع أصدقاءك.',
+      status: 'إصدار تجريبي مبكر: يعمل ويُستخدم يوميًا، لكن قد تتغير بعض الأمور قبل الإصدار 1.0.',
+      dlAndroid: 'تنزيل لنظام Android',
+      androidHint: 'لجميع الهواتف تقريبًا',
+      dlWindows: 'تنزيل لنظام Windows',
+      windowsHint: 'نسخة محمولة · فك ضغط ملف zip وافتح renar-frontend.exe',
+      appLangs: 'التطبيق نفسه متاح بالإنجليزية والجاليكية والبرتغالية والإسبانية والإسبرانتو.',
+      needs: 'تحتاج إلى الإنترنت وحساب مجاني باسم مستخدم وبريد إلكتروني. يجب أن يكون عمرك 14 عامًا أو أكثر. بلا إعلانات وبلا أدوات تتبع.',
+      playProtect: 'يطلب Android الإذن مرة واحدة لتثبيت التطبيقات من متصفحك. وقد يحذّرك Play Protect أيضًا أو يوقف التثبيت لأن التطبيق ليس من Google Play؛ ويمكنك تثبيته رغم ذلك من تفاصيل التحذير.',
+      smartscreen: 'إذا ظهرت رسالة «قام Windows بحماية الكمبيوتر»، فانقر «مزيد من المعلومات» ← «تشغيل على أي حال»: الملفات غير موقّعة بشهادة Windows.',
+      srcGithub: 'الشيفرة على GitHub',
+      srcGitlab: 'الشيفرة على GitLab',
+      allReleases: 'كل الإصدارات',
+      capHome: 'الرئيسية: أين وصلت، والحلقة التالية على بُعد لمسة',
+      capLibrary: 'المكتبة: كل ما حفظته',
+      capUpcoming: 'القادم: كم بقي على كل حلقة',
+      capStats: 'الإحصاءات: الوقت الذي قضيته في المشاهدة والقراءة'
+    },
+    hi: {
+      pageTitle: 'Renar — फ़िल्में, सीरीज़ और किताबें एक ही जगह',
+      tagline: 'जो कुछ आप देखते और पढ़ते हैं, सब एक ही जगह।',
+      intro: 'Renar आपकी फ़िल्मों, सीरीज़ और किताबों का हिसाब रखता है: आप कहाँ तक पहुँचे, आगे क्या है और आपको कैसा लगा। एक टैप से एपिसोड पर निशान लगाएँ, जिस पेज तक पढ़ा उसे लिख लें और दोस्तों को फ़ॉलो करें।',
+      status: 'प्री-रिलीज़: यह काम करता है और रोज़ इस्तेमाल होता है, पर 1.0 से पहले कुछ चीज़ें बदल सकती हैं।',
+      dlAndroid: 'Android के लिए डाउनलोड करें',
+      androidHint: 'लगभग हर फ़ोन के लिए',
+      dlWindows: 'Windows के लिए डाउनलोड करें',
+      windowsHint: 'पोर्टेबल · zip खोलें और renar-frontend.exe चलाएँ',
+      appLangs: 'ऐप खुद अंग्रेज़ी, गैलिशियन, पुर्तगाली, स्पेनिश और एस्पेरांतो में है।',
+      needs: 'इंटरनेट और एक मुफ़्त खाता चाहिए, जिसमें यूज़रनेम और ईमेल पता हो। आपकी उम्र 14 साल या उससे ज़्यादा होनी चाहिए। न विज्ञापन, न ट्रैकर।',
+      playProtect: 'Android एक बार आपके ब्राउज़र से ऐप इंस्टॉल करने की अनुमति माँगता है। ऐप Google Play से नहीं आता, इसलिए Play Protect भी चेतावनी दे सकता है या इंस्टॉल रोक सकता है; चेतावनी के विवरण में जाकर आप इसे फिर भी इंस्टॉल कर सकते हैं।',
+      smartscreen: 'अगर Windows कहे “Windows ने आपके PC को सुरक्षित किया”, तो “अधिक जानकारी” → “फिर भी चलाएँ” पर क्लिक करें: फ़ाइलें Windows प्रमाणपत्र से हस्ताक्षरित नहीं हैं।',
+      srcGithub: 'GitHub पर सोर्स',
+      srcGitlab: 'GitLab पर सोर्स',
+      allReleases: 'सभी रिलीज़',
+      capHome: 'होम: आप कहाँ हैं, और अगला एपिसोड एक टैप दूर',
+      capLibrary: 'लाइब्रेरी: आपका सहेजा हुआ सब कुछ',
+      capUpcoming: 'आने वाले: हर एपिसोड में कितना समय बाकी है',
+      capStats: 'आँकड़े: देखने और पढ़ने में बिताया समय'
+    },
+    bn: {
+      pageTitle: 'Renar — সিনেমা, সিরিজ আর বই এক জায়গায়',
+      tagline: 'আপনি যা দেখেন আর পড়েন, সব এক জায়গায়।',
+      intro: 'Renar আপনার সিনেমা, সিরিজ আর বইয়ের হিসাব রাখে: কোথায় আছেন, এরপর কী, আর কেমন লেগেছে। এক ট্যাপে পর্ব চিহ্নিত করুন, কত পাতা পর্যন্ত পড়েছেন লিখে রাখুন, আর বন্ধুদের অনুসরণ করুন।',
+      status: 'প্রাক-প্রকাশ সংস্করণ: এটি কাজ করে এবং প্রতিদিন ব্যবহৃত হয়, তবে 1.0-এর আগে কিছু বদলাতে পারে।',
+      dlAndroid: 'Android-এর জন্য ডাউনলোড করুন',
+      androidHint: 'প্রায় সব ফোনের জন্য',
+      dlWindows: 'Windows-এর জন্য ডাউনলোড করুন',
+      windowsHint: 'পোর্টেবল · zip খুলে renar-frontend.exe চালান',
+      appLangs: 'অ্যাপটি ইংরেজি, গ্যালিশীয়, পর্তুগিজ, স্প্যানিশ ও এস্পেরান্তো ভাষায় আছে।',
+      needs: 'ইন্টারনেট এবং ব্যবহারকারীর নাম ও ইমেল ঠিকানাসহ একটি বিনামূল্যের অ্যাকাউন্ট লাগবে। আপনার বয়স ১৪ বা তার বেশি হতে হবে। কোনো বিজ্ঞাপন নেই, ট্র্যাকার নেই।',
+      playProtect: 'Android একবার আপনার ব্রাউজার থেকে অ্যাপ ইনস্টল করার অনুমতি চায়। অ্যাপটি Google Play থেকে আসে না বলে Play Protect-ও সতর্ক করতে বা ইনস্টল থামাতে পারে; সতর্কতার বিস্তারিত অংশ থেকে তবুও ইনস্টল করা যায়।',
+      smartscreen: 'Windows যদি বলে “Windows আপনার PC সুরক্ষিত করেছে”, তাহলে “আরও তথ্য” → “তবুও চালান” ক্লিক করুন: ফাইলগুলো Windows সার্টিফিকেট দিয়ে স্বাক্ষরিত নয়।',
+      srcGithub: 'GitHub-এ সোর্স',
+      srcGitlab: 'GitLab-এ সোর্স',
+      allReleases: 'সব রিলিজ',
+      capHome: 'হোম: কোথায় আছেন, পরের পর্ব এক ট্যাপ দূরে',
+      capLibrary: 'লাইব্রেরি: আপনার সংরক্ষিত সবকিছু',
+      capUpcoming: 'আসছে: প্রতিটি পর্বের আর কত বাকি',
+      capStats: 'পরিসংখ্যান: দেখা আর পড়ায় কাটানো সময়'
+    },
+    ur: {
+      pageTitle: 'Renar — فلمیں، سیریز اور کتابیں ایک ہی جگہ',
+      tagline: 'جو کچھ آپ دیکھتے اور پڑھتے ہیں، سب ایک ہی جگہ۔',
+      intro: 'Renar آپ کی فلموں، سیریز اور کتابوں کا حساب رکھتا ہے: آپ کہاں تک پہنچے، آگے کیا ہے اور آپ کو کیسا لگا۔ ایک ٹیپ سے قسط پر نشان لگائیں، جس صفحے تک پڑھا وہ لکھ لیں اور دوستوں کو فالو کریں۔',
+      status: 'ابتدائی ورژن: یہ کام کرتا ہے اور روزانہ استعمال ہوتا ہے، لیکن 1.0 سے پہلے کچھ چیزیں بدل سکتی ہیں۔',
+      dlAndroid: 'Android کے لیے ڈاؤن لوڈ کریں',
+      androidHint: 'تقریباً ہر فون کے لیے',
+      dlWindows: 'Windows کے لیے ڈاؤن لوڈ کریں',
+      windowsHint: 'پورٹیبل · zip کھولیں اور renar-frontend.exe چلائیں',
+      appLangs: 'ایپ خود انگریزی، گالیشیائی، پرتگالی، ہسپانوی اور اسپرانتو میں ہے۔',
+      needs: 'انٹرنیٹ اور ایک مفت اکاؤنٹ درکار ہے، جس میں صارف نام اور ای میل پتہ ہو۔ آپ کی عمر 14 سال یا اس سے زیادہ ہونی چاہیے۔ نہ اشتہار، نہ ٹریکر۔',
+      playProtect: 'Android ایک بار آپ کے براؤزر سے ایپس انسٹال کرنے کی اجازت مانگتا ہے۔ چونکہ ایپ Google Play سے نہیں آتی، Play Protect بھی خبردار کر سکتا ہے یا انسٹالیشن روک سکتا ہے؛ انتباہ کی تفصیل میں جا کر آپ اسے پھر بھی انسٹال کر سکتے ہیں۔',
+      smartscreen: 'اگر Windows کہے ”Windows نے آپ کے PC کو محفوظ کیا“ تو ”مزید معلومات“ ← ”پھر بھی چلائیں“ پر کلک کریں: فائلیں Windows سرٹیفکیٹ سے دستخط شدہ نہیں ہیں۔',
+      srcGithub: 'GitHub پر سورس',
+      srcGitlab: 'GitLab پر سورس',
+      allReleases: 'تمام ریلیزز',
+      capHome: 'ہوم: آپ کہاں ہیں، اگلی قسط ایک ٹیپ کے فاصلے پر',
+      capLibrary: 'لائبریری: آپ کا محفوظ کیا ہوا سب کچھ',
+      capUpcoming: 'آنے والی: ہر قسط میں کتنا وقت باقی ہے',
+      capStats: 'اعداد و شمار: دیکھنے اور پڑھنے میں گزارا وقت'
+    },
+    fa: {
+      pageTitle: 'Renar — فیلم‌ها، سریال‌ها و کتاب‌ها در یک جا',
+      tagline: 'هر چه می‌بینید و می‌خوانید، در یک جا.',
+      intro: 'Renar حساب فیلم‌ها، سریال‌ها و کتاب‌هایتان را نگه می‌دارد: کجا هستید، بعدی چیست و نظرتان چه بود. با یک لمس قسمتی را علامت بزنید، صفحه‌ای را که به آن رسیده‌اید یادداشت کنید و دوستانتان را دنبال کنید.',
+      status: 'نسخهٔ پیش‌انتشار: کار می‌کند و هر روز استفاده می‌شود، اما ممکن است تا نسخهٔ 1.0 چیزهایی تغییر کند.',
+      dlAndroid: 'دانلود برای Android',
+      androidHint: 'برای تقریباً همهٔ گوشی‌ها',
+      dlWindows: 'دانلود برای Windows',
+      windowsHint: 'قابل‌حمل · فایل zip را باز کنید و renar-frontend.exe را اجرا کنید',
+      appLangs: 'خود برنامه به انگلیسی، گالیسیایی، پرتغالی، اسپانیایی و اسپرانتو است.',
+      needs: 'به اینترنت و یک حساب رایگان با نام کاربری و نشانی ایمیل نیاز دارید. باید ۱۴ سال یا بیشتر داشته باشید. بدون تبلیغات و بدون ردیاب.',
+      playProtect: 'Android یک بار برای نصب برنامه از مرورگر اجازه می‌گیرد. چون برنامه از Google Play نمی‌آید، Play Protect هم ممکن است هشدار دهد یا نصب را متوقف کند؛ از جزئیات هشدار می‌توانید با این حال آن را نصب کنید.',
+      smartscreen: 'اگر Windows پیام «Windows از رایانهٔ شما محافظت کرد» را نشان داد، روی «اطلاعات بیشتر» ← «در هر صورت اجرا شود» بزنید: فایل‌ها با گواهی Windows امضا نشده‌اند.',
+      srcGithub: 'کد منبع در GitHub',
+      srcGitlab: 'کد منبع در GitLab',
+      allReleases: 'همه نسخه‌ها',
+      capHome: 'خانه: کجا هستید، و قسمت بعدی با یک لمس',
+      capLibrary: 'کتابخانه: هر چه ذخیره کرده‌اید',
+      capUpcoming: 'در راه: چقدر تا هر قسمت مانده',
+      capStats: 'آمار: زمانی که صرف دیدن و خواندن کرده‌اید'
+    },
+    tr: {
+      pageTitle: 'Renar — filmler, diziler ve kitaplar tek yerde',
+      tagline: 'İzlediğin ve okuduğun her şey tek yerde.',
+      intro: 'Renar filmlerini, dizilerini ve kitaplarını takip eder: nerede kaldığını, sırada ne olduğunu ve ne düşündüğünü. Bir dokunuşla bölümü işaretle, kaldığın sayfayı not et ve arkadaşlarını takip et.',
+      status: 'Ön sürüm: çalışıyor ve her gün kullanılıyor, ama 1.0’dan önce bazı şeyler değişebilir.',
+      dlAndroid: 'Android için indir',
+      androidHint: 'Hemen her telefon için',
+      dlWindows: 'Windows için indir',
+      windowsHint: 'Taşınabilir · zip’i aç ve renar-frontend.exe’yi çalıştır',
+      appLangs: 'Uygulamanın kendisi İngilizce, Galiçyaca, Portekizce, İspanyolca ve Esperanto dillerinde.',
+      needs: 'İnternet ve kullanıcı adı ile e-posta adresi içeren ücretsiz bir hesap gerekir. 14 yaşında veya daha büyük olmalısın. Reklam yok, izleyici yok.',
+      playProtect: 'Android, tarayıcından uygulama yüklemek için bir kez izin ister. Uygulama Google Play’den gelmediği için Play Protect de uyarabilir veya yüklemeyi durdurabilir; uyarının ayrıntılarından yine de yükleyebilirsin.',
+      smartscreen: 'Windows “Windows bilgisayarınızı korudu” derse “Ek bilgi” → “Yine de çalıştır”a tıkla: dosyalar bir Windows sertifikasıyla imzalanmamıştır.',
+      srcGithub: 'GitHub’da kaynak kod',
+      srcGitlab: 'GitLab’da kaynak kod',
+      allReleases: 'Tüm sürümler',
+      capHome: 'Ana sayfa: nerede kaldığın, sonraki bölüm bir dokunuş uzakta',
+      capLibrary: 'Kitaplık: kaydettiğin her şey',
+      capUpcoming: 'Yakında: her bölüme ne kadar kaldığı',
+      capStats: 'İstatistikler: izlemeye ve okumaya ayırdığın süre'
+    },
+    vi: {
+      pageTitle: 'Renar — phim, phim bộ và sách ở cùng một nơi',
+      tagline: 'Mọi thứ bạn xem và đọc, ở cùng một nơi.',
+      intro: 'Renar theo dõi phim, phim bộ và sách của bạn: bạn đang ở đâu, tiếp theo là gì và bạn nghĩ sao về nó. Đánh dấu một tập chỉ bằng một chạm, ghi lại trang bạn đã đọc tới và theo dõi bạn bè.',
+      status: 'Bản phát hành trước: ứng dụng hoạt động và được dùng hằng ngày, nhưng vẫn có thể thay đổi trước bản 1.0.',
+      dlAndroid: 'Tải về cho Android',
+      androidHint: 'Cho hầu hết mọi điện thoại',
+      dlWindows: 'Tải về cho Windows',
+      windowsHint: 'Bản di động · giải nén tệp zip và mở renar-frontend.exe',
+      appLangs: 'Ứng dụng có tiếng Anh, tiếng Galicia, tiếng Bồ Đào Nha, tiếng Tây Ban Nha và Quốc tế ngữ.',
+      needs: 'Bạn cần internet và một tài khoản miễn phí, gồm tên người dùng và địa chỉ email. Bạn phải từ 14 tuổi trở lên. Không quảng cáo, không trình theo dõi.',
+      playProtect: 'Android sẽ hỏi một lần để cho phép cài ứng dụng từ trình duyệt. Play Protect cũng có thể cảnh báo hoặc dừng việc cài đặt vì ứng dụng không đến từ Google Play; trong phần chi tiết của cảnh báo, bạn vẫn có thể cài đặt.',
+      smartscreen: 'Nếu Windows báo “Windows đã bảo vệ PC của bạn”, hãy nhấn “Thông tin thêm” → “Vẫn chạy”: các tệp không được ký bằng chứng chỉ Windows.',
+      srcGithub: 'Mã nguồn trên GitHub',
+      srcGitlab: 'Mã nguồn trên GitLab',
+      allReleases: 'Tất cả phiên bản',
+      capHome: 'Trang chủ: bạn đang ở đâu, tập tiếp theo chỉ cách một chạm',
+      capLibrary: 'Thư viện: mọi thứ bạn đã lưu',
+      capUpcoming: 'Sắp chiếu: còn bao lâu nữa đến mỗi tập',
+      capStats: 'Thống kê: thời gian bạn đã xem và đọc'
+    },
+    id: {
+      pageTitle: 'Renar — film, serial, dan buku di satu tempat',
+      tagline: 'Semua yang kamu tonton dan baca, di satu tempat.',
+      intro: 'Renar mencatat film, serial, dan bukumu: sampai mana, apa selanjutnya, dan bagaimana pendapatmu. Tandai episode dengan satu ketukan, catat halaman terakhirmu, dan ikuti teman-temanmu.',
+      status: 'Pra-rilis: sudah berfungsi dan dipakai setiap hari, tetapi masih bisa berubah sebelum 1.0.',
+      dlAndroid: 'Unduh untuk Android',
+      androidHint: 'Untuk hampir semua ponsel',
+      dlWindows: 'Unduh untuk Windows',
+      windowsHint: 'Portabel · ekstrak zip lalu buka renar-frontend.exe',
+      appLangs: 'Aplikasinya tersedia dalam bahasa Inggris, Galisia, Portugis, Spanyol, dan Esperanto.',
+      needs: 'Kamu perlu internet dan akun gratis dengan nama pengguna dan alamat email. Kamu harus berusia 14 tahun atau lebih. Tanpa iklan, tanpa pelacak.',
+      playProtect: 'Android meminta izin satu kali untuk memasang aplikasi dari browser. Play Protect juga bisa memperingatkan atau menghentikan pemasangan karena aplikasi ini bukan dari Google Play; lewat detail peringatan kamu tetap bisa memasangnya.',
+      smartscreen: 'Jika Windows menampilkan “Windows melindungi PC Anda”, klik “Info selengkapnya” → “Tetap jalankan”: berkasnya tidak ditandatangani dengan sertifikat Windows.',
+      srcGithub: 'Kode sumber di GitHub',
+      srcGitlab: 'Kode sumber di GitLab',
+      allReleases: 'Semua rilis',
+      capHome: 'Beranda: sampai mana kamu, episode berikutnya tinggal satu ketukan',
+      capLibrary: 'Pustaka: semua yang kamu simpan',
+      capUpcoming: 'Mendatang: berapa lama lagi tiap episode',
+      capStats: 'Statistik: waktu yang kamu habiskan menonton dan membaca'
+    },
+    th: {
+      pageTitle: 'Renar — ภาพยนตร์ ซีรีส์ และหนังสือในที่เดียว',
+      tagline: 'ทุกอย่างที่คุณดูและอ่าน ในที่เดียว',
+      intro: 'Renar ช่วยบันทึกภาพยนตร์ ซีรีส์ และหนังสือของคุณ ว่าถึงไหนแล้ว ต่อไปคืออะไร และคุณคิดอย่างไร ทำเครื่องหมายตอนที่ดูแล้วด้วยการแตะครั้งเดียว จดหน้าที่อ่านถึง และติดตามเพื่อนของคุณ',
+      status: 'รุ่นก่อนเผยแพร่: ใช้งานได้และมีการใช้ทุกวัน แต่อาจมีการเปลี่ยนแปลงก่อนถึงรุ่น 1.0',
+      dlAndroid: 'ดาวน์โหลดสำหรับ Android',
+      androidHint: 'สำหรับโทรศัพท์เกือบทุกรุ่น',
+      dlWindows: 'ดาวน์โหลดสำหรับ Windows',
+      windowsHint: 'แบบพกพา · แตกไฟล์ zip แล้วเปิด renar-frontend.exe',
+      appLangs: 'ตัวแอปมีภาษาอังกฤษ กาลิเซีย โปรตุเกส สเปน และเอสเปรันโต',
+      needs: 'ต้องใช้อินเทอร์เน็ตและบัญชีฟรีที่มีชื่อผู้ใช้และที่อยู่อีเมล คุณต้องมีอายุ 14 ปีขึ้นไป ไม่มีโฆษณา ไม่มีตัวติดตาม',
+      playProtect: 'Android จะขออนุญาตหนึ่งครั้งเพื่อติดตั้งแอปจากเบราว์เซอร์ Play Protect อาจเตือนหรือหยุดการติดตั้งด้วย เพราะแอปไม่ได้มาจาก Google Play แต่คุณยังติดตั้งต่อได้จากรายละเอียดของคำเตือน',
+      smartscreen: 'หาก Windows แสดง “Windows ปกป้องพีซีของคุณ” ให้คลิก “ข้อมูลเพิ่มเติม” → “เรียกใช้ต่อไป” เพราะไฟล์ไม่ได้ลงนามด้วยใบรับรองของ Windows',
+      srcGithub: 'ซอร์สโค้ดบน GitHub',
+      srcGitlab: 'ซอร์สโค้ดบน GitLab',
+      allReleases: 'ทุกเวอร์ชัน',
+      capHome: 'หน้าแรก: คุณดูถึงไหนแล้ว ตอนต่อไปแค่แตะครั้งเดียว',
+      capLibrary: 'คลัง: ทุกอย่างที่คุณบันทึกไว้',
+      capUpcoming: 'เร็ว ๆ นี้: อีกนานแค่ไหนกว่าจะถึงแต่ละตอน',
+      capStats: 'สถิติ: เวลาที่คุณใช้ดูและอ่าน'
+    },
+    sw: {
+      pageTitle: 'Renar — filamu, tamthilia na vitabu mahali pamoja',
+      tagline: 'Kila unachotazama na kusoma, mahali pamoja.',
+      intro: 'Renar huweka kumbukumbu ya filamu, tamthilia na vitabu vyako: umefika wapi, kinachofuata ni nini na ulikionaje. Weka alama kwenye kipindi kwa mguso mmoja, andika ukurasa uliofikia na ufuate marafiki zako.',
+      status: 'Toleo la awali: linafanya kazi na linatumika kila siku, lakini mambo yanaweza kubadilika kabla ya 1.0.',
+      dlAndroid: 'Pakua kwa Android',
+      androidHint: 'Kwa karibu kila simu',
+      dlWindows: 'Pakua kwa Windows',
+      windowsHint: 'Ya kubebeka · fungua zip kisha uendeshe renar-frontend.exe',
+      appLangs: 'Programu yenyewe ipo kwa Kiingereza, Kigalisia, Kireno, Kihispania na Kiesperanto.',
+      needs: 'Unahitaji intaneti na akaunti ya bure yenye jina la mtumiaji na anwani ya barua pepe. Lazima uwe na umri wa miaka 14 au zaidi. Hakuna matangazo, hakuna vifuatiliaji.',
+      playProtect: 'Android huomba ruhusa mara moja ya kusakinisha programu kutoka kwenye kivinjari chako. Play Protect pia inaweza kukuonya au kusimamisha usakinishaji, kwa sababu programu haitoki Google Play; kwenye maelezo ya onyo bado unaweza kuisakinisha.',
+      smartscreen: 'Windows ikisema “Windows protected your PC”, bofya “More info” → “Run anyway”: faili hazijatiwa saini kwa cheti cha Windows.',
+      srcGithub: 'Msimbo kwenye GitHub',
+      srcGitlab: 'Msimbo kwenye GitLab',
+      allReleases: 'Matoleo yote',
+      capHome: 'Mwanzo: umefika wapi, kipindi kinachofuata kwa mguso mmoja',
+      capLibrary: 'Maktaba: kila ulichohifadhi',
+      capUpcoming: 'Zinazokuja: muda uliobaki kwa kila kipindi',
+      capStats: 'Takwimu: muda uliotumia kutazama na kusoma'
+    },
+    te: {
+      pageTitle: 'Renar — సినిమాలు, సిరీస్‌లు, పుస్తకాలు ఒకే చోట',
+      tagline: 'మీరు చూసేవి, చదివేవి అన్నీ ఒకే చోట.',
+      intro: 'Renar మీ సినిమాలు, సిరీస్‌లు, పుస్తకాల వివరాలు గుర్తుంచుకుంటుంది: ఎక్కడి వరకు వచ్చారు, తర్వాత ఏమిటి, మీకు ఎలా అనిపించింది. ఒక్క ట్యాప్‌తో ఎపిసోడ్‌ను గుర్తించండి, చదివిన పేజీని రాసుకోండి, మీ స్నేహితులను అనుసరించండి.',
+      status: 'ముందస్తు విడుదల: ఇది పనిచేస్తుంది, రోజూ వాడుతున్నారు, కానీ 1.0కి ముందు కొన్ని మారవచ్చు.',
+      dlAndroid: 'Android కోసం డౌన్‌లోడ్ చేయండి',
+      androidHint: 'దాదాపు అన్ని ఫోన్‌లకు',
+      dlWindows: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
+      windowsHint: 'పోర్టబుల్ · zipను అన్‌జిప్ చేసి renar-frontend.exe తెరవండి',
+      appLangs: 'యాప్ ఇంగ్లీష్, గలీషియన్, పోర్చుగీస్, స్పానిష్, ఎస్పెరాంటో భాషల్లో ఉంది.',
+      needs: 'ఇంటర్నెట్, అలాగే వినియోగదారు పేరు, ఇమెయిల్ చిరునామాతో ఉచిత ఖాతా అవసరం. మీ వయసు 14 ఏళ్లు లేదా అంతకంటే ఎక్కువ ఉండాలి. ప్రకటనలు లేవు, ట్రాకర్లు లేవు.',
+      playProtect: 'మీ బ్రౌజర్ నుండి యాప్‌లను ఇన్‌స్టాల్ చేయడానికి Android ఒకసారి అనుమతి అడుగుతుంది. యాప్ Google Play నుండి రాదు కాబట్టి Play Protect కూడా హెచ్చరించవచ్చు లేదా ఇన్‌స్టాలేషన్‌ను ఆపవచ్చు; హెచ్చరిక వివరాల నుండి మీరు దాన్ని ఇన్‌స్టాల్ చేయవచ్చు.',
+      smartscreen: 'Windows “Windows మీ PCని రక్షించింది” అని చూపిస్తే, “మరింత సమాచారం” → “అయినా రన్ చేయి” క్లిక్ చేయండి: ఫైళ్లు Windows సర్టిఫికేట్‌తో సంతకం చేయబడలేదు.',
+      srcGithub: 'GitHub లో సోర్స్',
+      srcGitlab: 'GitLab లో సోర్స్',
+      allReleases: 'అన్ని విడుదలలు',
+      capHome: 'హోమ్: మీరు ఎక్కడ ఉన్నారు, తర్వాతి ఎపిసోడ్ ఒక్క ట్యాప్ దూరంలో',
+      capLibrary: 'లైబ్రరీ: మీరు సేవ్ చేసినవన్నీ',
+      capUpcoming: 'రాబోయేవి: ప్రతి ఎపిసోడ్‌కు ఇంకా ఎంత సమయం',
+      capStats: 'గణాంకాలు: చూడటానికి, చదవడానికి గడిపిన సమయం'
+    },
+    ta: {
+      pageTitle: 'Renar — திரைப்படங்கள், தொடர்கள், புத்தகங்கள் ஒரே இடத்தில்',
+      tagline: 'நீங்கள் பார்ப்பதும் படிப்பதும் எல்லாம் ஒரே இடத்தில்.',
+      intro: 'Renar உங்கள் திரைப்படங்கள், தொடர்கள், புத்தகங்களைப் பதிவு செய்கிறது: எங்கே இருக்கிறீர்கள், அடுத்தது என்ன, உங்களுக்கு எப்படி இருந்தது. ஒரே தட்டலில் அத்தியாயத்தைக் குறியுங்கள், படித்த பக்கத்தைக் குறித்துக்கொள்ளுங்கள், நண்பர்களைப் பின்தொடருங்கள்.',
+      status: 'முன்வெளியீடு: இது வேலை செய்கிறது, தினமும் பயன்படுத்தப்படுகிறது; ஆனால் 1.0-க்கு முன் சில மாறலாம்.',
+      dlAndroid: 'Android-க்கு பதிவிறக்கு',
+      androidHint: 'கிட்டத்தட்ட எல்லா ஃபோன்களுக்கும்',
+      dlWindows: 'Windows-க்கு பதிவிறக்கு',
+      windowsHint: 'கையடக்கப் பதிப்பு · zip-ஐ விரித்து renar-frontend.exe-ஐத் திறக்கவும்',
+      appLangs: 'செயலி ஆங்கிலம், கலீசியன், போர்த்துகீசியம், ஸ்பானிஷ், எஸ்பெராண்டோ மொழிகளில் உள்ளது.',
+      needs: 'இணையமும், பயனர்பெயர் மற்றும் மின்னஞ்சல் முகவரியுடன் கூடிய இலவசக் கணக்கும் தேவை. உங்களுக்கு 14 வயது அல்லது அதற்கு மேல் இருக்க வேண்டும். விளம்பரங்கள் இல்லை, கண்காணிப்பான்கள் இல்லை.',
+      playProtect: 'உங்கள் உலாவியிலிருந்து செயலிகளை நிறுவ Android ஒருமுறை அனுமதி கேட்கும். செயலி Google Play-இலிருந்து வராததால் Play Protect-உம் எச்சரிக்கலாம் அல்லது நிறுவலை நிறுத்தலாம்; எச்சரிக்கையின் விவரங்களில் இருந்து அப்படியும் நிறுவலாம்.',
+      smartscreen: 'Windows “Windows உங்கள் கணினியைப் பாதுகாத்தது” என்று காட்டினால், “மேலும் தகவல்” → “எப்படியும் இயக்கு” என்பதைக் கிளிக் செய்யவும்: கோப்புகள் Windows சான்றிதழால் கையொப்பமிடப்படவில்லை.',
+      srcGithub: 'GitHub-இல் மூலக் குறியீடு',
+      srcGitlab: 'GitLab-இல் மூலக் குறியீடு',
+      allReleases: 'அனைத்து வெளியீடுகள்',
+      capHome: 'முகப்பு: எங்கே இருக்கிறீர்கள், அடுத்த அத்தியாயம் ஒரு தட்டலில்',
+      capLibrary: 'நூலகம்: நீங்கள் சேமித்த அனைத்தும்',
+      capUpcoming: 'வரவிருப்பவை: ஒவ்வொரு அத்தியாயத்திற்கும் இன்னும் எவ்வளவு நேரம்',
+      capStats: 'புள்ளிவிவரங்கள்: பார்க்கவும் படிக்கவும் செலவிட்ட நேரம்'
+    },
+    pa: {
+      pageTitle: 'Renar — ਫ਼ਿਲਮਾਂ, ਸੀਰੀਜ਼ ਅਤੇ ਕਿਤਾਬਾਂ ਇੱਕੋ ਥਾਂ',
+      tagline: 'ਜੋ ਕੁਝ ਤੁਸੀਂ ਦੇਖਦੇ ਅਤੇ ਪੜ੍ਹਦੇ ਹੋ, ਸਭ ਇੱਕੋ ਥਾਂ।',
+      intro: 'Renar ਤੁਹਾਡੀਆਂ ਫ਼ਿਲਮਾਂ, ਸੀਰੀਜ਼ ਅਤੇ ਕਿਤਾਬਾਂ ਦਾ ਹਿਸਾਬ ਰੱਖਦਾ ਹੈ: ਤੁਸੀਂ ਕਿੱਥੇ ਪਹੁੰਚੇ, ਅੱਗੇ ਕੀ ਹੈ ਅਤੇ ਤੁਹਾਨੂੰ ਕਿਵੇਂ ਲੱਗਿਆ। ਇੱਕ ਟੈਪ ਨਾਲ ਐਪੀਸੋਡ ’ਤੇ ਨਿਸ਼ਾਨ ਲਗਾਓ, ਜਿਸ ਪੰਨੇ ਤੱਕ ਪੜ੍ਹਿਆ ਉਹ ਲਿਖ ਲਓ ਅਤੇ ਦੋਸਤਾਂ ਨੂੰ ਫਾਲੋ ਕਰੋ।',
+      status: 'ਪ੍ਰੀ-ਰਿਲੀਜ਼: ਇਹ ਕੰਮ ਕਰਦਾ ਹੈ ਅਤੇ ਰੋਜ਼ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਪਰ 1.0 ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਚੀਜ਼ਾਂ ਬਦਲ ਸਕਦੀਆਂ ਹਨ।',
+      dlAndroid: 'Android ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
+      androidHint: 'ਲਗਭਗ ਹਰ ਫ਼ੋਨ ਲਈ',
+      dlWindows: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
+      windowsHint: 'ਪੋਰਟੇਬਲ · zip ਖੋਲ੍ਹੋ ਅਤੇ renar-frontend.exe ਚਲਾਓ',
+      appLangs: 'ਐਪ ਖੁਦ ਅੰਗਰੇਜ਼ੀ, ਗੈਲੀਸ਼ੀਅਨ, ਪੁਰਤਗਾਲੀ, ਸਪੇਨੀ ਅਤੇ ਐਸਪੇਰਾਂਤੋ ਵਿੱਚ ਹੈ।',
+      needs: 'ਇੰਟਰਨੈੱਟ ਅਤੇ ਇੱਕ ਮੁਫ਼ਤ ਖਾਤਾ ਚਾਹੀਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਵਰਤੋਂਕਾਰ ਨਾਮ ਅਤੇ ਈਮੇਲ ਪਤਾ ਹੋਵੇ। ਤੁਹਾਡੀ ਉਮਰ 14 ਸਾਲ ਜਾਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ। ਨਾ ਇਸ਼ਤਿਹਾਰ, ਨਾ ਟਰੈਕਰ।',
+      playProtect: 'Android ਇੱਕ ਵਾਰ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਤੋਂ ਐਪਾਂ ਸਥਾਪਤ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਮੰਗਦਾ ਹੈ। ਐਪ Google Play ਤੋਂ ਨਹੀਂ ਆਉਂਦੀ, ਇਸ ਲਈ Play Protect ਵੀ ਚੇਤਾਵਨੀ ਦੇ ਸਕਦਾ ਹੈ ਜਾਂ ਸਥਾਪਨਾ ਰੋਕ ਸਕਦਾ ਹੈ; ਚੇਤਾਵਨੀ ਦੇ ਵੇਰਵਿਆਂ ਵਿੱਚੋਂ ਤੁਸੀਂ ਇਸਨੂੰ ਫਿਰ ਵੀ ਸਥਾਪਤ ਕਰ ਸਕਦੇ ਹੋ।',
+      smartscreen: 'ਜੇ Windows ਕਹੇ “Windows ਨੇ ਤੁਹਾਡੇ PC ਦੀ ਰੱਖਿਆ ਕੀਤੀ”, ਤਾਂ “ਹੋਰ ਜਾਣਕਾਰੀ” → “ਫਿਰ ਵੀ ਚਲਾਓ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ: ਫ਼ਾਈਲਾਂ Windows ਸਰਟੀਫ਼ਿਕੇਟ ਨਾਲ ਦਸਤਖ਼ਤ ਨਹੀਂ ਹਨ।',
+      srcGithub: 'GitHub ਉੱਤੇ ਸੋਰਸ',
+      srcGitlab: 'GitLab ਉੱਤੇ ਸੋਰਸ',
+      allReleases: 'ਸਾਰੀਆਂ ਰਿਲੀਜ਼ਾਂ',
+      capHome: 'ਹੋਮ: ਤੁਸੀਂ ਕਿੱਥੇ ਹੋ, ਅਗਲਾ ਐਪੀਸੋਡ ਇੱਕ ਟੈਪ ਦੂਰ',
+      capLibrary: 'ਲਾਇਬ੍ਰੇਰੀ: ਤੁਹਾਡਾ ਸਾਂਭਿਆ ਸਭ ਕੁਝ',
+      capUpcoming: 'ਆਉਣ ਵਾਲੇ: ਹਰ ਐਪੀਸੋਡ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਬਾਕੀ ਹੈ',
+      capStats: 'ਅੰਕੜੇ: ਦੇਖਣ ਅਤੇ ਪੜ੍ਹਨ ਵਿੱਚ ਬਿਤਾਇਆ ਸਮਾਂ'
+    }
+  };
+
+  function applyTexts() {
+    document.title = t('pageTitle');
+    document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
+    var ids = {
+      'page-tagline': 'tagline', 'page-intro': 'intro', 'status': 'status',
+      'dl-android-label': 'dlAndroid', 'dl-android-hint': 'androidHint',
+      'dl-windows-label': 'dlWindows', 'dl-windows-hint': 'windowsHint',
+      'app-langs': 'appLangs', 'needs-text': 'needs', 'play-protect': 'playProtect',
+      'smartscreen': 'smartscreen', 'src-github': 'srcGithub', 'src-gitlab': 'srcGitlab',
+      'all-releases': 'allReleases', 'cap-home': 'capHome', 'cap-library': 'capLibrary',
+      'cap-upcoming': 'capUpcoming', 'cap-stats': 'capStats'
+    };
+    Object.keys(ids).forEach(function (id) {
+      document.getElementById(id).textContent = t(ids[id]);
+    });
+  }
+
+  var page = BrerenCommon.createPage(STRINGS, {
+    applyTexts: applyTexts
+  });
+  var t = page.t;
+  page.start();
+  BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
+})();
+</script>
+</body>
+</html>

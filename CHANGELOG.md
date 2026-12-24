@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/23 23:20:17.582162
++ Revised: 	2026/12/24 10:05:51.307375
 -->
 
 # Changelog
@@ -27,6 +27,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its animated logo, a light/dark screenshot and a notice that the first
   version is on its way instead of download buttons, translated for every
   supported locale.
+
+- Added a Renar portal tile and a download page at `breren.com/renar/`
+  ([public/renar/index.html](public/renar/index.html)): Android and Windows
+  buttons resolved to the latest release, a pre-release note, what the app
+  needs, the Play Protect and SmartScreen warnings, source links and four
+  screenshots, translated for every supported locale.
 
 ### Fixed
 

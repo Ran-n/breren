@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/24 10:08:18.019203
++ Revised: 	2026/12/24 11:55:06.561945
 -->
 
 # Breren
@@ -75,7 +75,7 @@ them with the app's repo:
 | `icons/burnwarden.svg` | burnwarden `assets/icon/burnwarden.svg` |
 | `icons/deizar.svg` | deizar `assets/logo.svg` |
 | `icons/reixa.svg`, `icons/reixa-animated.svg` | reixa `assets/logo.svg`, `assets/logo-animated.svg` (the page shows the animated one) |
-| `icons/renar.svg` | renar-frontend `assets/renar-mark.svg` |
+| `icons/renar.svg` | renar-frontend `assets/renar-mark.svg`, with the app icon's ground behind it (`#17191a` dark, `#ffffff` light, as in its `branding-tools/gen_logo.py`): the bare mark takes the tile's tint |
 | `timtapper/screenshots/` | timtapper `tests/rendered_rust/baselines/android/`: same names, except that the `picker-*` pair comes from `picker-*-narrow.png` |
 | `burnwarden/screenshots/` | burnwarden `crates/tools/ui-tests/baselines/`: `<name>-light-normal.png` and `<name>-dark-normal.png` as `<name>-light.png` and `<name>-dark.png` |
 | `deizar/screenshots/` | not copied: taken from a debug build of deizar in its test mode, see below |

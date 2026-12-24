@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/24 10:08:18.066838
++ Revised: 	2026/12/24 11:55:06.669095
 -->
 
 # Changelog
@@ -35,6 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   screenshots, translated for every supported locale.
 
 ### Fixed
+
+- Fixed the Renar icon, which showed the bare spiral on the tile's green tint:
+  it now has the app icon's own ground, near-black in dark and white in light.
 
 - Fixed the Reixa page's dark screenshot, which showed a few buttons in the
   light look because the picture was drawn mid-fade.

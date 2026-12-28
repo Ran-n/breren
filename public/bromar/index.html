@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = localStorage.getItem('breren-theme');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  html[data-theme="dark"] { background: #282828; }
+  html[data-theme="light"] { background: #fbf1c7; }
+</style>
+<title>Bromar</title>
+<meta name="description" content="Bromar: conquer the world with plans, treaties and betrayal. A Windows strategy game on the map of the real world, where everyone gives orders in secret.">
+<link rel="icon" type="image/png" href="../icons/bromar.png">
+<link rel="stylesheet" href="../common.css">
+<style>
+  .app-icon {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 0.75rem;
+  }
+  .intro {
+    max-width: 36rem;
+    margin: 0.9rem auto 0;
+    line-height: 1.55;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .cta-row-primary { margin-bottom: 0.75rem; }
+  .cta-row-secondary { margin-bottom: 1.25rem; }
+  .cta-row-sources { margin-bottom: 0.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .btn svg { flex: none; width: 1.25em; height: 1.25em; }
+  .btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
+  .btn-hint { font-size: 0.74rem; font-weight: 500; margin-top: 0.1rem; }
+  .btn-lg {
+    padding: 0.85rem 1.5rem;
+    font-size: 1.05rem;
+    min-width: 17rem;
+    justify-content: center;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .btn-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow); }
+  .btn-download {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-md {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    color: var(--fg);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-md:hover { border-color: var(--accent); }
+  .btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-sm:hover { border-color: var(--accent); color: var(--fg); }
+  .notes {
+    max-width: 36rem;
+    margin: 0 auto 1.4rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .notes p { margin: 0; }
+  .notes p + p { margin-top: 0.5rem; }
+  .version-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin: 0 0 1.4rem;
+  }
+  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
+  .version-note a:hover { color: var(--accent); }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 1.75rem 1.25rem;
+    margin-top: 3rem;
+  }
+  .shots figure:first-child { grid-column: 1 / -1; }
+  .shots figure { margin: 0; text-align: center; }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  /* Each screenshot comes in the app's light and dark theme; show the one
+     matching the page. Hidden lazy images are never fetched. */
+  html[data-theme="dark"] .shot-light,
+  html[data-theme="light"] .shot-dark { display: none; }
+  .shots figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+  @media (max-width: 560px) {
+    main { padding: 5rem 1rem 4rem; }
+    .btn-lg { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand-home" id="brand-home" href="../"></a>
+  <div class="toolbar">
+    <div class="lang-picker">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+        <span class="flag" id="lang-trigger-flag"></span>
+        <span id="lang-trigger-name"></span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button"></button>
+  </div>
+  <header>
+    <img class="app-icon" src="../icons/bromar.png" alt="">
+    <h1>Bromar</h1>
+    <p class="tagline" id="page-tagline"></p>
+    <p class="intro" id="page-intro"></p>
+  </header>
+
+  <div class="cta-row cta-row-primary">
+    <a class="btn btn-lg btn-download" id="dl-setup" href="https://github.com/Ran-n/bromar/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45Zm10.95-1.5L24 0v11.4H10.95V1.95ZM0 12.6h9.75v9.45L0 20.7v-8.1Zm10.95 0H24V24l-13.05-1.8V12.6Z"/></svg>
+      <span class="btn-text"><span id="dl-setup-label"></span><span class="btn-hint" id="dl-setup-hint"></span></span>
+    </a>
+  </div>
+  <div class="cta-row cta-row-secondary">
+    <a class="btn btn-md" id="dl-portable" href="https://github.com/Ran-n/bromar/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="13" rx="1.5"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><path d="M10 6h1M13 6h1"/></svg>
+      <span class="btn-text"><span id="dl-portable-label"></span><span class="btn-hint" id="dl-portable-hint"></span></span>
+    </a>
+  </div>
+
+  <div class="notes">
+    <p id="how-text"></p>
+    <p id="more-text"></p>
+    <p id="app-langs"></p>
+    <p id="needs-text"></p>
+    <p id="smartscreen"></p>
+  </div>
+
+  <div class="cta-row cta-row-sources">
+    <a class="btn btn-sm" href="https://github.com/Ran-n/bromar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      <span id="src-github"></span>
+    </a>
+    <a class="btn btn-sm" href="https://gitlab.com/Ran-n/bromar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+      <span id="src-gitlab"></span>
+    </a>
+  </div>
+  <p class="version-note">
+    <a href="https://github.com/Ran-n/bromar/releases" target="_blank" rel="noopener" id="all-releases"></a><span id="version-tag"></span>
+  </p>
+
+  <section class="shots">
+    <figure>
+      <img class="shot-light" src="screenshots/painted-light.webp" width="1440" height="810" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/painted-dark.webp" width="1440" height="810" alt="" loading="lazy">
+      <figcaption id="cap-painted"></figcaption>
+    </figure>
+    <figure>
+      <img class="shot-light" src="screenshots/atlas-light.webp" width="1440" height="810" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/atlas-dark.webp" width="1440" height="810" alt="" loading="lazy">
+      <figcaption id="cap-atlas"></figcaption>
+    </figure>
+    <figure>
+      <img class="shot-light" src="screenshots/war-room-light.webp" width="1440" height="810" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/war-room-dark.webp" width="1440" height="810" alt="" loading="lazy">
+      <figcaption id="cap-war"></figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.1</a>
+  </footer>
+</main>
+<script src="../common.js"></script>
+<script>
+(function () {
+  var REPO = 'Ran-n/bromar';
+  // Release asset suffixes behind each download button. The names are
+  // versioned (bromar-0.1.0-windows-x86_64-setup.exe), so they're resolved from the
+  // latest release at runtime; until then, and on failure, the buttons
+  // point at the releases/latest page. The suffixes can't match the
+  // .exe.minisig/.exe.b3 files published next to each exe.
+  var ASSET_SUFFIX = {
+    'dl-setup': '-windows-x86_64-setup.exe',
+    'dl-portable': '-windows-x86_64-portable.exe'
+  };
+
+  var STRINGS = {
+    gl: {
+      pageTitle: 'Bromar — conquista o mundo con plans, tratados e traizóns',
+      tagline: 'Conquista o mundo con plans, tratados e traizóns.',
+      intro: 'Un xogo de estratexia sobre o mapa do mundo real. Todos dan as ordes en segredo e logo cúmprense todas á vez.',
+      needs: 'Para Windows 10 (versión 1809) ou posterior, de 64 bits. As vindeiras versións precisarán unha chave de licenza.',
+      dlSetup: 'Descargar para Windows',
+      setupHint: 'Instalador',
+      dlPortable: 'Versión portátil',
+      portableHint: 'Un só ficheiro, sen instalar, mesmo desde un USB',
+      smartscreen: 'Se Windows di «Windows protexeu o teu PC», preme «Máis información» → «Executar de todos os xeitos»: os ficheiros non están asinados cun certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      allReleases: 'Todas as versións',
+      how: 'Non hai azar: un soldado anula outro soldado. Só ves a túa terra e o que ten ao lado, e calquera tratado se pode romper, pagando un prezo.',
+      more: 'Xogas en solitario contra un a cinco rivais que leva o ordenador, nun mundo dividido en 41, 85 ou 134 rexións.',
+      appLangs: 'O xogo está en galego e inglés.',
+      capPainted: 'O mundo pintado',
+      capAtlas: 'O atlas antigo',
+      capWar: 'A sala de guerra'
+    },
+    en: {
+      pageTitle: 'Bromar — conquer the world with plans, treaties and betrayal',
+      tagline: 'Conquer the world with plans, treaties and betrayal.',
+      intro: 'A strategy game on the map of the real world. Everyone gives orders in secret, and then all of them happen at once.',
+      needs: 'For Windows 10 (version 1809) or newer, 64-bit. Coming versions will need a licence key.',
+      dlSetup: 'Download for Windows',
+      setupHint: 'Installer',
+      dlPortable: 'Portable version',
+      portableHint: 'One file, nothing to install, runs from a USB stick',
+      smartscreen: 'If Windows says “Windows protected your PC”, click More info → Run anyway: the files aren’t signed with a Windows certificate.',
+      srcGithub: 'Source on GitHub',
+      srcGitlab: 'Source on GitLab',
+      allReleases: 'All releases',
+      how: 'There is no luck: one soldier cancels one soldier. You see only your own land and what lies next to it, and any treaty can be broken, at a price.',
+      more: 'You play alone against one to five rivals run by the computer, on a world divided into 41, 85 or 134 regions.',
+      appLangs: 'The game is in English and Galician.',
+      capPainted: 'The painted world',
+      capAtlas: 'The old atlas',
+      capWar: 'The war room'
+    },
+    eo: {
+      pageTitle: 'Bromar — konkeru la mondon per planoj, traktatoj kaj perfidoj',
+      tagline: 'Konkeru la mondon per planoj, traktatoj kaj perfidoj.',
+      intro: 'Strategia ludo sur la mapo de la reala mondo. Ĉiuj donas ordonojn sekrete, kaj poste ĉio okazas samtempe.',
+      needs: 'Por Windows 10 (versio 1809) aŭ pli nova, 64-bita. La venontaj versioj bezonos licencoŝlosilon.',
+      dlSetup: 'Elŝuti por Windows',
+      setupHint: 'Instalilo',
+      dlPortable: 'Portebla versio',
+      portableHint: 'Unu dosiero, nenio por instali, funkcias eĉ de USB-memorilo',
+      smartscreen: 'Se Windows diras “Windows protected your PC”, alklaku “More info” → “Run anyway”: la dosieroj ne estas subskribitaj per Windows-atestilo.',
+      srcGithub: 'Fontkodo ĉe GitHub',
+      srcGitlab: 'Fontkodo ĉe GitLab',
+      allReleases: 'Ĉiuj eldonoj',
+      how: 'Ne estas hazardo: unu soldato nuligas unu soldaton. Vi vidas nur vian landon kaj tion, kio apudas, kaj ĉiu traktato estas rompebla, kontraŭ prezo.',
+      more: 'Vi ludas sola kontraŭ unu ĝis kvin rivaloj gvidataj de la komputilo, en mondo dividita en 41, 85 aŭ 134 regionojn.',
+      appLangs: 'La ludo estas en la galega kaj la angla.',
+      capPainted: 'La pentrita mondo',
+      capAtlas: 'La malnova atlaso',
+      capWar: 'La militĉambro'
+    },
+    es: {
+      pageTitle: 'Bromar — conquista el mundo con planes, tratados y traiciones',
+      tagline: 'Conquista el mundo con planes, tratados y traiciones.',
+      intro: 'Un juego de estrategia sobre el mapa del mundo real. Todos dan sus órdenes en secreto y luego se cumplen todas a la vez.',
+      needs: 'Para Windows 10 (versión 1809) o posterior, de 64 bits. Las próximas versiones necesitarán una clave de licencia.',
+      dlSetup: 'Descargar para Windows',
+      setupHint: 'Instalador',
+      dlPortable: 'Versión portátil',
+      portableHint: 'Un solo archivo, sin instalar, incluso desde un USB',
+      smartscreen: 'Si Windows dice «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas»: los archivos no están firmados con un certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      allReleases: 'Todas las versiones',
+      how: 'No hay azar: un soldado anula a otro soldado. Solo ves tu tierra y lo que tiene al lado, y cualquier tratado se puede romper, pagando un precio.',
+      more: 'Juegas en solitario contra uno a cinco rivales que lleva el ordenador, en un mundo dividido en 41, 85 o 134 regiones.',
+      appLangs: 'El juego está en gallego e inglés.',
+      capPainted: 'El mundo pintado',
+      capAtlas: 'El atlas antiguo',
+      capWar: 'La sala de guerra'
+    },
+    fr: {
+      pageTitle: 'Bromar — conquérez le monde à coups de plans, de traités et de trahisons',
+      tagline: 'Conquérez le monde à coups de plans, de traités et de trahisons.',
+      intro: 'Un jeu de stratégie sur la carte du monde réel. Chacun donne ses ordres en secret, puis tous s’exécutent en même temps.',
+      needs: 'Pour Windows 10 (version 1809) ou plus récent, 64 bits. Les prochaines versions nécessiteront une clé de licence.',
+      dlSetup: 'Télécharger pour Windows',
+      setupHint: 'Installateur',
+      dlPortable: 'Version portable',
+      portableHint: 'Un seul fichier, rien à installer, fonctionne depuis une clé USB',
+      smartscreen: 'Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » → « Exécuter quand même » : les fichiers ne sont pas signés avec un certificat Windows.',
+      srcGithub: 'Code source sur GitHub',
+      srcGitlab: 'Code source sur GitLab',
+      allReleases: 'Toutes les versions',
+      how: 'Pas de hasard : un soldat annule un soldat. Vous ne voyez que vos terres et ce qui les borde, et tout traité peut être rompu, à un certain prix.',
+      more: 'Vous jouez seul contre un à cinq rivaux dirigés par l’ordinateur, dans un monde divisé en 41, 85 ou 134 régions.',
+      appLangs: 'Le jeu est en galicien et en anglais.',
+      capPainted: 'Le monde peint',
+      capAtlas: 'L’atlas ancien',
+      capWar: 'La salle de guerre'
+    },
+    pt: {
+      pageTitle: 'Bromar — conquista o mundo com planos, tratados e traições',
+      tagline: 'Conquista o mundo com planos, tratados e traições.',
+      intro: 'Um jogo de estratégia sobre o mapa do mundo real. Todos dão as suas ordens em segredo e depois cumprem-se todas ao mesmo tempo.',
+      needs: 'Para Windows 10 (versão 1809) ou posterior, de 64 bits. As próximas versões vão precisar de uma chave de licença.',
+      dlSetup: 'Transferir para Windows',
+      setupHint: 'Instalador',
+      dlPortable: 'Versão portátil',
+      portableHint: 'Um só ficheiro, sem instalar, funciona até a partir de uma pen USB',
+      smartscreen: 'Se o Windows disser «O Windows protegeu o seu PC», clica em «Mais informações» → «Executar mesmo assim»: os ficheiros não estão assinados com um certificado Windows.',
+      srcGithub: 'Código no GitHub',
+      srcGitlab: 'Código no GitLab',
+      allReleases: 'Todas as versões',
+      how: 'Não há sorte: um soldado anula outro soldado. Só vês a tua terra e o que fica ao lado, e qualquer tratado pode ser quebrado, por um preço.',
+      more: 'Jogas sozinho contra um a cinco rivais controlados pelo computador, num mundo dividido em 41, 85 ou 134 regiões.',
+      appLangs: 'O jogo está em galego e inglês.',
+      capPainted: 'O mundo pintado',
+      capAtlas: 'O atlas antigo',
+      capWar: 'A sala de guerra'
+    },
+    de: {
+      pageTitle: 'Bromar — erobere die Welt mit Plänen, Verträgen und Verrat',
+      tagline: 'Erobere die Welt mit Plänen, Verträgen und Verrat.',
+      intro: 'Ein Strategiespiel auf der Karte der echten Welt. Alle geben ihre Befehle im Geheimen, dann geschieht alles gleichzeitig.',
+      needs: 'Für Windows 10 (Version 1809) oder neuer, 64 Bit. Kommende Versionen benötigen einen Lizenzschlüssel.',
+      dlSetup: 'Für Windows herunterladen',
+      setupHint: 'Installationsprogramm',
+      dlPortable: 'Portable Version',
+      portableHint: 'Eine Datei, keine Installation, läuft auch vom USB-Stick',
+      smartscreen: 'Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“: Die Dateien sind nicht mit einem Windows-Zertifikat signiert.',
+      srcGithub: 'Quellcode auf GitHub',
+      srcGitlab: 'Quellcode auf GitLab',
+      allReleases: 'Alle Versionen',
+      how: 'Es gibt kein Glück: Ein Soldat hebt einen Soldaten auf. Du siehst nur dein eigenes Land und was daran grenzt, und jeder Vertrag lässt sich brechen, zu einem Preis.',
+      more: 'Du spielst allein gegen einen bis fünf Rivalen, die der Computer lenkt, auf einer Welt aus 41, 85 oder 134 Regionen.',
+      appLangs: 'Das Spiel gibt es auf Galicisch und Englisch.',
+      capPainted: 'Die gemalte Welt',
+      capAtlas: 'Der alte Atlas',
+      capWar: 'Der Kriegsraum'
+    },
+    it: {
+      pageTitle: 'Bromar — conquista il mondo con piani, trattati e tradimenti',
+      tagline: 'Conquista il mondo con piani, trattati e tradimenti.',
+      intro: 'Un gioco di strategia sulla mappa del mondo reale. Tutti danno gli ordini in segreto, poi si eseguono tutti insieme.',
+      needs: 'Per Windows 10 (versione 1809) o successivo, a 64 bit. Le prossime versioni richiederanno una chiave di licenza.',
+      dlSetup: 'Scarica per Windows',
+      setupHint: 'Programma di installazione',
+      dlPortable: 'Versione portatile',
+      portableHint: 'Un solo file, niente da installare, funziona anche da chiavetta USB',
+      smartscreen: 'Se Windows mostra «PC protetto da Windows», fai clic su «Ulteriori informazioni» → «Esegui comunque»: i file non sono firmati con un certificato Windows.',
+      srcGithub: 'Codice su GitHub',
+      srcGitlab: 'Codice su GitLab',
+      allReleases: 'Tutte le versioni',
+      how: 'Niente fortuna: un soldato annulla un soldato. Vedi solo la tua terra e ciò che le sta accanto, e ogni trattato si può rompere, a un prezzo.',
+      more: 'Giochi da solo contro uno fino a cinque rivali guidati dal computer, in un mondo diviso in 41, 85 o 134 regioni.',
+      appLangs: 'Il gioco è in galiziano e in inglese.',
+      capPainted: 'Il mondo dipinto',
+      capAtlas: 'L’atlante antico',
+      capWar: 'La sala di guerra'
+    },
+    ru: {
+      pageTitle: 'Bromar — завоюйте мир планами, договорами и предательством',
+      tagline: 'Завоюйте мир планами, договорами и предательством.',
+      intro: 'Стратегическая игра на карте реального мира. Все отдают приказы тайно, а затем они исполняются одновременно.',
+      needs: 'Для Windows 10 (версия 1809) или новее, 64-разрядной. Для следующих версий понадобится лицензионный ключ.',
+      dlSetup: 'Скачать для Windows',
+      setupHint: 'Установщик',
+      dlPortable: 'Портативная версия',
+      portableHint: 'Один файл, без установки, запускается даже с флешки',
+      smartscreen: 'Если Windows пишет «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае»: файлы не подписаны сертификатом Windows.',
+      srcGithub: 'Исходный код на GitHub',
+      srcGitlab: 'Исходный код на GitLab',
+      allReleases: 'Все версии',
+      how: 'Никакой удачи: один солдат уравновешивает одного солдата. Вы видите только свою землю и то, что рядом с ней, а любой договор можно нарушить — за определённую цену.',
+      more: 'Вы играете в одиночку против одного–пяти соперников под управлением компьютера, в мире из 41, 85 или 134 регионов.',
+      appLangs: 'Игра на галисийском и английском.',
+      capPainted: 'Нарисованный мир',
+      capAtlas: 'Старинный атлас',
+      capWar: 'Военный штаб'
+    },
+    zh: {
+      pageTitle: 'Bromar — 用计划、条约和背叛征服世界',
+      tagline: '用计划、条约和背叛征服世界。',
+      intro: '在真实世界地图上进行的策略游戏。所有人秘密下达命令,然后同时执行。',
+      needs: '适用于 64 位 Windows 10(版本 1809)或更高版本。今后的版本将需要许可证密钥。',
+      dlSetup: '下载 Windows 版',
+      setupHint: '安装程序',
+      dlPortable: '便携版',
+      portableHint: '单个文件,无需安装,可从 U 盘运行',
+      smartscreen: '如果 Windows 显示“Windows 已保护你的电脑”,请点击“更多信息”→“仍要运行”:这些文件没有使用 Windows 证书签名。',
+      srcGithub: '在 GitHub 上查看源代码',
+      srcGitlab: '在 GitLab 上查看源代码',
+      allReleases: '所有版本',
+      how: '没有运气:一名士兵抵消一名士兵。你只能看到自己的领土和相邻的地方,任何条约都可以撕毁,但要付出代价。',
+      more: '你独自对抗一到五个由电脑控制的对手,世界可划分为 41、85 或 134 个地区。',
+      appLangs: '游戏提供加利西亚语和英语。',
+      capPainted: '彩绘世界',
+      capAtlas: '古老地图集',
+      capWar: '作战室'
+    },
+    ja: {
+      pageTitle: 'Bromar — 計画と条約と裏切りで、世界を征服せよ',
+      tagline: '計画と条約と裏切りで、世界を征服せよ。',
+      intro: '現実の世界地図で戦うストラテジーゲーム。全員がひそかに命令を出し、そのすべてが同時に実行されます。',
+      needs: '64 ビット版の Windows 10(バージョン 1809)以降に対応。今後のバージョンではライセンスキーが必要になります。',
+      dlSetup: 'Windows 版をダウンロード',
+      setupHint: 'インストーラー',
+      dlPortable: 'ポータブル版',
+      portableHint: 'ファイル 1 つ、インストール不要、USB メモリからも起動',
+      smartscreen: '「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」をクリックしてください。ファイルは Windows 証明書で署名されていません。',
+      srcGithub: 'GitHub でソースを見る',
+      srcGitlab: 'GitLab でソースを見る',
+      allReleases: 'すべてのリリース',
+      how: '運の要素はなく、兵士 1 人は兵士 1 人と相殺されます。見えるのは自分の領土とその隣だけ。どんな条約も、代償を払えば破れます。',
+      more: '41、85、134 の地域に分かれた世界で、コンピューターが操る 1~5 人のライバルに 1 人で挑みます。',
+      appLangs: 'ゲームはガリシア語と英語に対応しています。',
+      capPainted: '絵画の世界',
+      capAtlas: '古い地図帳',
+      capWar: '作戦室'
+    },
+    ko: {
+      pageTitle: 'Bromar — 계획과 조약, 배신으로 세계를 정복하세요',
+      tagline: '계획과 조약, 배신으로 세계를 정복하세요.',
+      intro: '실제 세계 지도에서 펼쳐지는 전략 게임입니다. 모두가 비밀리에 명령을 내리고, 모든 명령이 동시에 실행됩니다.',
+      needs: '64비트 Windows 10(버전 1809) 이상에서 실행됩니다. 앞으로 나올 버전에는 라이선스 키가 필요합니다.',
+      dlSetup: 'Windows용 다운로드',
+      setupHint: '설치 프로그램',
+      dlPortable: '포터블 버전',
+      portableHint: '파일 하나, 설치 없이 USB에서도 실행',
+      smartscreen: '“Windows의 PC 보호” 창이 뜨면 “추가 정보” → “실행”을 누르세요. 파일이 Windows 인증서로 서명되어 있지 않기 때문입니다.',
+      srcGithub: 'GitHub에서 소스 보기',
+      srcGitlab: 'GitLab에서 소스 보기',
+      allReleases: '모든 릴리스',
+      how: '운은 없습니다. 병사 하나가 병사 하나를 상쇄합니다. 자기 땅과 그 옆만 볼 수 있고, 어떤 조약이든 대가를 치르면 깰 수 있습니다.',
+      more: '41, 85 또는 134개 지역으로 나뉜 세계에서 컴퓨터가 조종하는 경쟁자 1~5명과 혼자 겨룹니다.',
+      appLangs: '게임은 갈리시아어와 영어를 지원합니다.',
+      capPainted: '그림으로 그린 세계',
+      capAtlas: '오래된 지도책',
+      capWar: '작전실'
+    },
+    ar: {
+      pageTitle: 'Bromar — اغزُ العالم بالخطط والمعاهدات والخيانة',
+      tagline: 'اغزُ العالم بالخطط والمعاهدات والخيانة.',
+      intro: 'لعبة استراتيجية على خريطة العالم الحقيقي. يصدر الجميع أوامرهم سرًّا، ثم تُنفَّذ كلها في وقت واحد.',
+      needs: 'لنظام Windows 10 (الإصدار 1809) أو أحدث، 64 بت. ستحتاج الإصدارات القادمة إلى مفتاح ترخيص.',
+      dlSetup: 'تنزيل لنظام Windows',
+      setupHint: 'مثبّت',
+      dlPortable: 'النسخة المحمولة',
+      portableHint: 'ملف واحد، دون تثبيت، يعمل حتى من ذاكرة USB',
+      smartscreen: 'إذا ظهرت رسالة «قام Windows بحماية الكمبيوتر»، فانقر «مزيد من المعلومات» ← «تشغيل على أي حال»: الملفات غير موقّعة بشهادة Windows.',
+      srcGithub: 'الشيفرة على GitHub',
+      srcGitlab: 'الشيفرة على GitLab',
+      allReleases: 'كل الإصدارات',
+      how: 'لا مكان للحظ: كل جندي يلغي جنديًا. لا ترى إلا أرضك وما يجاورها، ويمكن نقض أي معاهدة، مقابل ثمن.',
+      more: 'تلعب وحدك ضد منافس واحد إلى خمسة منافسين يديرهم الحاسوب، في عالم مقسّم إلى 41 أو 85 أو 134 منطقة.',
+      appLangs: 'اللعبة متوفرة بالجاليكية والإنجليزية.',
+      capPainted: 'العالم المرسوم',
+      capAtlas: 'الأطلس القديم',
+      capWar: 'غرفة الحرب'
+    },
+    hi: {
+      pageTitle: 'Bromar — योजनाओं, संधियों और विश्वासघात से दुनिया जीतें',
+      tagline: 'योजनाओं, संधियों और विश्वासघात से दुनिया जीतें।',
+      intro: 'असली दुनिया के नक्शे पर एक रणनीति गेम। सब गुप्त रूप से आदेश देते हैं, और फिर सब एक साथ पूरे होते हैं।',
+      needs: '64-बिट Windows 10 (संस्करण 1809) या नए के लिए। आने वाले संस्करणों के लिए लाइसेंस कुंजी ज़रूरी होगी।',
+      dlSetup: 'Windows के लिए डाउनलोड करें',
+      setupHint: 'इंस्टॉलर',
+      dlPortable: 'पोर्टेबल संस्करण',
+      portableHint: 'एक ही फ़ाइल, इंस्टॉल की ज़रूरत नहीं, USB स्टिक से भी चलती है',
+      smartscreen: 'अगर Windows कहे “Windows ने आपके PC को सुरक्षित किया”, तो “अधिक जानकारी” → “फिर भी चलाएँ” पर क्लिक करें: फ़ाइलें Windows प्रमाणपत्र से हस्ताक्षरित नहीं हैं।',
+      srcGithub: 'GitHub पर सोर्स',
+      srcGitlab: 'GitLab पर सोर्स',
+      allReleases: 'सभी रिलीज़',
+      how: 'किस्मत का कोई खेल नहीं: एक सैनिक एक सैनिक को बराबर कर देता है। आपको सिर्फ़ अपनी ज़मीन और उससे सटी जगहें दिखती हैं, और कोई भी संधि तोड़ी जा सकती है, एक क़ीमत पर।',
+      more: 'आप अकेले कंप्यूटर के चलाए एक से पाँच प्रतिद्वंद्वियों के ख़िलाफ़ खेलते हैं, 41, 85 या 134 क्षेत्रों में बँटी दुनिया पर।',
+      appLangs: 'गेम गैलिशियन और अंग्रेज़ी में है।',
+      capPainted: 'चित्रित दुनिया',
+      capAtlas: 'पुराना एटलस',
+      capWar: 'युद्ध कक्ष'
+    },
+    bn: {
+      pageTitle: 'Bromar — পরিকল্পনা, চুক্তি আর বিশ্বাসঘাতকতায় বিশ্ব জয় করুন',
+      tagline: 'পরিকল্পনা, চুক্তি আর বিশ্বাসঘাতকতায় বিশ্ব জয় করুন।',
+      intro: 'বাস্তব বিশ্বের মানচিত্রে একটি কৌশলের গেম। সবাই গোপনে আদেশ দেয়, তারপর সব একসঙ্গে ঘটে।',
+      needs: '৬৪-বিট Windows 10 (সংস্করণ 1809) বা নতুনতরের জন্য। আগামী সংস্করণগুলোর জন্য লাইসেন্স কী লাগবে।',
+      dlSetup: 'Windows-এর জন্য ডাউনলোড করুন',
+      setupHint: 'ইনস্টলার',
+      dlPortable: 'পোর্টেবল সংস্করণ',
+      portableHint: 'একটিমাত্র ফাইল, ইনস্টল লাগে না, USB স্টিক থেকেও চলে',
+      smartscreen: 'Windows যদি বলে “Windows আপনার PC সুরক্ষিত করেছে”, তাহলে “আরও তথ্য” → “তবুও চালান” ক্লিক করুন: ফাইলগুলো Windows সার্টিফিকেট দিয়ে স্বাক্ষরিত নয়।',
+      srcGithub: 'GitHub-এ সোর্স',
+      srcGitlab: 'GitLab-এ সোর্স',
+      allReleases: 'সব রিলিজ',
+      how: 'ভাগ্যের কোনো ব্যাপার নেই: একজন সৈন্য একজন সৈন্যকে বাতিল করে। আপনি শুধু নিজের ভূমি আর তার পাশের জায়গা দেখেন, আর যেকোনো চুক্তি ভাঙা যায়, একটা মূল্যের বিনিময়ে।',
+      more: 'কম্পিউটার-চালিত এক থেকে পাঁচজন প্রতিদ্বন্দ্বীর বিরুদ্ধে আপনি একা খেলেন, ৪১, ৮৫ বা ১৩৪টি অঞ্চলে ভাগ করা বিশ্বে।',
+      appLangs: 'গেমটি গ্যালিসীয় ও ইংরেজিতে।',
+      capPainted: 'আঁকা বিশ্ব',
+      capAtlas: 'পুরোনো মানচিত্রাবলি',
+      capWar: 'যুদ্ধকক্ষ'
+    },
+    ur: {
+      pageTitle: 'Bromar — منصوبوں، معاہدوں اور غداری سے دنیا فتح کریں',
+      tagline: 'منصوبوں، معاہدوں اور غداری سے دنیا فتح کریں۔',
+      intro: 'اصل دنیا کے نقشے پر حکمتِ عملی کا گیم۔ سب خفیہ طور پر احکامات دیتے ہیں، پھر سب ایک ساتھ پورے ہوتے ہیں۔',
+      needs: '64 بٹ Windows 10 (ورژن 1809) یا اس سے نئے کے لیے۔ آنے والے ورژنوں کے لیے لائسنس کلید درکار ہوگی۔',
+      dlSetup: 'Windows کے لیے ڈاؤن لوڈ کریں',
+      setupHint: 'انسٹالر',
+      dlPortable: 'پورٹیبل ورژن',
+      portableHint: 'ایک ہی فائل، انسٹال کی ضرورت نہیں، USB سے بھی چلتی ہے',
+      smartscreen: 'اگر Windows کہے ”Windows نے آپ کے PC کو محفوظ کیا“ تو ”مزید معلومات“ ← ”پھر بھی چلائیں“ پر کلک کریں: فائلیں Windows سرٹیفکیٹ سے دستخط شدہ نہیں ہیں۔',
+      srcGithub: 'GitHub پر سورس',
+      srcGitlab: 'GitLab پر سورس',
+      allReleases: 'تمام ریلیزز',
+      how: 'قسمت کا کوئی دخل نہیں: ایک سپاہی ایک سپاہی کو برابر کر دیتا ہے۔ آپ کو صرف اپنی زمین اور اس سے ملحق جگہیں نظر آتی ہیں، اور ہر معاہدہ توڑا جا سکتا ہے، ایک قیمت پر۔',
+      more: 'آپ اکیلے کمپیوٹر کے چلائے ہوئے ایک سے پانچ حریفوں کے خلاف کھیلتے ہیں، 41، 85 یا 134 علاقوں میں بٹی دنیا پر۔',
+      appLangs: 'گیم گالیشیائی اور انگریزی میں ہے۔',
+      capPainted: 'رنگوں سے بنی دنیا',
+      capAtlas: 'پرانا اٹلس',
+      capWar: 'جنگی کمرہ'
+    },
+    fa: {
+      pageTitle: 'Bromar — با نقشه، پیمان و خیانت دنیا را فتح کنید',
+      tagline: 'با نقشه، پیمان و خیانت دنیا را فتح کنید.',
+      intro: 'یک بازی راهبردی روی نقشهٔ دنیای واقعی. همه پنهانی فرمان می‌دهند و سپس همهٔ فرمان‌ها هم‌زمان اجرا می‌شوند.',
+      needs: 'برای Windows 10 (نسخهٔ 1809) یا جدیدتر، ۶۴ بیتی. نسخه‌های بعدی به کلید مجوز نیاز خواهند داشت.',
+      dlSetup: 'دانلود برای Windows',
+      setupHint: 'نصب‌کننده',
+      dlPortable: 'نسخهٔ قابل‌حمل',
+      portableHint: 'یک فایل، بدون نصب، حتی از روی فلش USB',
+      smartscreen: 'اگر Windows پیام «Windows از رایانهٔ شما محافظت کرد» را نشان داد، روی «اطلاعات بیشتر» ← «در هر صورت اجرا شود» بزنید: فایل‌ها با گواهی Windows امضا نشده‌اند.',
+      srcGithub: 'کد منبع در GitHub',
+      srcGitlab: 'کد منبع در GitLab',
+      allReleases: 'همه نسخه‌ها',
+      how: 'شانسی در کار نیست: هر سرباز یک سرباز را خنثی می‌کند. تنها سرزمین خود و آنچه کنار آن است را می‌بینید، و هر پیمانی را می‌توان شکست، به بهایی.',
+      more: 'به‌تنهایی در برابر یک تا پنج رقیب که رایانه هدایتشان می‌کند بازی می‌کنید، در دنیایی با ۴۱، ۸۵ یا ۱۳۴ منطقه.',
+      appLangs: 'بازی به زبان‌های گالیسیایی و انگلیسی است.',
+      capPainted: 'دنیای نقاشی‌شده',
+      capAtlas: 'اطلس قدیمی',
+      capWar: 'اتاق جنگ'
+    },
+    tr: {
+      pageTitle: 'Bromar — dünyayı planlarla, antlaşmalarla ve ihanetle fethet',
+      tagline: 'Dünyayı planlarla, antlaşmalarla ve ihanetle fethet.',
+      intro: 'Gerçek dünya haritasında geçen bir strateji oyunu. Herkes emirlerini gizlice verir, sonra hepsi aynı anda gerçekleşir.',
+      needs: '64 bit Windows 10 (sürüm 1809) veya daha yenisi için. Gelecek sürümler için lisans anahtarı gerekecek.',
+      dlSetup: 'Windows için indir',
+      setupHint: 'Yükleyici',
+      dlPortable: 'Taşınabilir sürüm',
+      portableHint: 'Tek dosya, kurulum yok, USB bellekten bile çalışır',
+      smartscreen: 'Windows “Windows bilgisayarınızı korudu” derse “Ek bilgi” → “Yine de çalıştır”a tıkla: dosyalar bir Windows sertifikasıyla imzalanmamıştır.',
+      srcGithub: 'GitHub’da kaynak kod',
+      srcGitlab: 'GitLab’da kaynak kod',
+      allReleases: 'Tüm sürümler',
+      how: 'Şans yok: bir asker bir askeri götürür. Yalnızca kendi toprağını ve hemen yanındakileri görürsün; her antlaşma bozulabilir, ama bir bedeli vardır.',
+      more: '41, 85 ya da 134 bölgeye ayrılmış bir dünyada, bilgisayarın yönettiği bir ila beş rakibe karşı tek başına oynarsın.',
+      appLangs: 'Oyun Galiçyaca ve İngilizcedir.',
+      capPainted: 'Boyalı dünya',
+      capAtlas: 'Eski atlas',
+      capWar: 'Savaş odası'
+    },
+    vi: {
+      pageTitle: 'Bromar — chinh phục thế giới bằng kế hoạch, hiệp ước và sự phản bội',
+      tagline: 'Chinh phục thế giới bằng kế hoạch, hiệp ước và sự phản bội.',
+      intro: 'Trò chơi chiến thuật trên bản đồ thế giới thật. Mọi người bí mật ra lệnh, rồi tất cả diễn ra cùng một lúc.',
+      needs: 'Dành cho Windows 10 (phiên bản 1809) trở lên, 64-bit. Các phiên bản sắp tới sẽ cần khóa bản quyền.',
+      dlSetup: 'Tải về cho Windows',
+      setupHint: 'Trình cài đặt',
+      dlPortable: 'Bản di động',
+      portableHint: 'Một tệp duy nhất, không cần cài đặt, chạy được cả từ USB',
+      smartscreen: 'Nếu Windows báo “Windows đã bảo vệ PC của bạn”, hãy nhấn “Thông tin thêm” → “Vẫn chạy”: các tệp không được ký bằng chứng chỉ Windows.',
+      srcGithub: 'Mã nguồn trên GitHub',
+      srcGitlab: 'Mã nguồn trên GitLab',
+      allReleases: 'Tất cả phiên bản',
+      how: 'Không có may rủi: một người lính triệt tiêu một người lính. Bạn chỉ thấy vùng đất của mình và những nơi kề bên, và hiệp ước nào cũng có thể bị phá vỡ, với một cái giá.',
+      more: 'Bạn chơi một mình với một đến năm đối thủ do máy tính điều khiển, trên thế giới chia thành 41, 85 hoặc 134 vùng.',
+      appLangs: 'Trò chơi có tiếng Galicia và tiếng Anh.',
+      capPainted: 'Thế giới trong tranh',
+      capAtlas: 'Tập bản đồ cổ',
+      capWar: 'Phòng tác chiến'
+    },
+    id: {
+      pageTitle: 'Bromar — taklukkan dunia dengan rencana, perjanjian, dan pengkhianatan',
+      tagline: 'Taklukkan dunia dengan rencana, perjanjian, dan pengkhianatan.',
+      intro: 'Gim strategi di peta dunia nyata. Semua orang memberi perintah secara rahasia, lalu semuanya terjadi bersamaan.',
+      needs: 'Untuk Windows 10 (versi 1809) atau lebih baru, 64-bit. Versi-versi berikutnya akan memerlukan kunci lisensi.',
+      dlSetup: 'Unduh untuk Windows',
+      setupHint: 'Penginstal',
+      dlPortable: 'Versi portabel',
+      portableHint: 'Satu berkas, tanpa instalasi, bisa dijalankan dari flashdisk',
+      smartscreen: 'Jika Windows menampilkan “Windows melindungi PC Anda”, klik “Info selengkapnya” → “Tetap jalankan”: berkasnya tidak ditandatangani dengan sertifikat Windows.',
+      srcGithub: 'Kode sumber di GitHub',
+      srcGitlab: 'Kode sumber di GitLab',
+      allReleases: 'Semua rilis',
+      how: 'Tidak ada keberuntungan: satu prajurit meniadakan satu prajurit. Kamu hanya melihat wilayahmu sendiri dan yang bersebelahan dengannya, dan perjanjian apa pun bisa dilanggar, dengan harga tertentu.',
+      more: 'Kamu bermain sendiri melawan satu sampai lima pesaing yang dijalankan komputer, di dunia yang terbagi menjadi 41, 85, atau 134 wilayah.',
+      appLangs: 'Gimnya tersedia dalam bahasa Galisia dan Inggris.',
+      capPainted: 'Dunia lukisan',
+      capAtlas: 'Atlas tua',
+      capWar: 'Ruang perang'
+    },
+    th: {
+      pageTitle: 'Bromar — พิชิตโลกด้วยแผนการ สนธิสัญญา และการหักหลัง',
+      tagline: 'พิชิตโลกด้วยแผนการ สนธิสัญญา และการหักหลัง',
+      intro: 'เกมวางกลยุทธ์บนแผนที่โลกจริง ทุกคนออกคำสั่งอย่างลับ ๆ แล้วทุกอย่างก็เกิดขึ้นพร้อมกัน',
+      needs: 'สำหรับ Windows 10 (เวอร์ชัน 1809) ขึ้นไป แบบ 64 บิต เวอร์ชันต่อ ๆ ไปจะต้องใช้คีย์ใบอนุญาต',
+      dlSetup: 'ดาวน์โหลดสำหรับ Windows',
+      setupHint: 'ตัวติดตั้ง',
+      dlPortable: 'เวอร์ชันพกพา',
+      portableHint: 'ไฟล์เดียว ไม่ต้องติดตั้ง รันจาก USB ได้',
+      smartscreen: 'หาก Windows แสดง “Windows ปกป้องพีซีของคุณ” ให้คลิก “ข้อมูลเพิ่มเติม” → “เรียกใช้ต่อไป” เพราะไฟล์ไม่ได้ลงนามด้วยใบรับรองของ Windows',
+      srcGithub: 'ซอร์สโค้ดบน GitHub',
+      srcGitlab: 'ซอร์สโค้ดบน GitLab',
+      allReleases: 'ทุกเวอร์ชัน',
+      how: 'ไม่มีเรื่องของดวง ทหารหนึ่งนายหักล้างทหารหนึ่งนาย คุณเห็นเพียงดินแดนของตนเองและที่อยู่ติดกัน และสนธิสัญญาใดก็ฉีกได้ แต่ต้องแลกด้วยราคา',
+      more: 'คุณเล่นคนเดียวกับคู่แข่งหนึ่งถึงห้าฝ่ายที่คอมพิวเตอร์ควบคุม บนโลกที่แบ่งเป็น 41, 85 หรือ 134 ภูมิภาค',
+      appLangs: 'เกมมีภาษากาลิเซียและภาษาอังกฤษ',
+      capPainted: 'โลกภาพวาด',
+      capAtlas: 'สมุดแผนที่เก่า',
+      capWar: 'ห้องบัญชาการรบ'
+    },
+    sw: {
+      pageTitle: 'Bromar — ishinde dunia kwa mipango, mikataba na usaliti',
+      tagline: 'Ishinde dunia kwa mipango, mikataba na usaliti.',
+      intro: 'Mchezo wa mkakati kwenye ramani ya dunia halisi. Kila mtu hutoa amri kwa siri, kisha zote hutekelezwa kwa pamoja.',
+      needs: 'Kwa Windows 10 (toleo la 1809) au jipya zaidi, biti 64. Matoleo yajayo yatahitaji ufunguo wa leseni.',
+      dlSetup: 'Pakua kwa Windows',
+      setupHint: 'Kisakinishi',
+      dlPortable: 'Toleo linalobebeka',
+      portableHint: 'Faili moja, bila kusakinisha, hata kutoka kwenye USB',
+      smartscreen: 'Windows ikisema “Windows protected your PC”, bofya “More info” → “Run anyway”: faili hazijatiwa saini kwa cheti cha Windows.',
+      srcGithub: 'Msimbo kwenye GitHub',
+      srcGitlab: 'Msimbo kwenye GitLab',
+      allReleases: 'Matoleo yote',
+      how: 'Hakuna bahati: askari mmoja hufuta askari mmoja. Unaona ardhi yako tu na iliyo jirani nayo, na mkataba wowote unaweza kuvunjwa, kwa gharama.',
+      more: 'Unacheza peke yako dhidi ya wapinzani mmoja hadi watano wanaoendeshwa na kompyuta, kwenye dunia iliyogawanywa katika maeneo 41, 85 au 134.',
+      appLangs: 'Mchezo uko kwa Kigalisia na Kiingereza.',
+      capPainted: 'Dunia iliyochorwa',
+      capAtlas: 'Atlasi ya kale',
+      capWar: 'Chumba cha vita'
+    },
+    te: {
+      pageTitle: 'Bromar — ప్రణాళికలు, ఒప్పందాలు, ద్రోహంతో ప్రపంచాన్ని జయించండి',
+      tagline: 'ప్రణాళికలు, ఒప్పందాలు, ద్రోహంతో ప్రపంచాన్ని జయించండి.',
+      intro: 'నిజ ప్రపంచ పటంపై ఆడే వ్యూహాత్మక గేమ్. అందరూ రహస్యంగా ఆదేశాలు ఇస్తారు, తర్వాత అవన్నీ ఒకేసారి జరుగుతాయి.',
+      needs: '64-బిట్ Windows 10 (వెర్షన్ 1809) లేదా కొత్తదాని కోసం. రాబోయే వెర్షన్‌లకు లైసెన్స్ కీ అవసరం అవుతుంది.',
+      dlSetup: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
+      setupHint: 'ఇన్‌స్టాలర్',
+      dlPortable: 'పోర్టబుల్ వెర్షన్',
+      portableHint: 'ఒకే ఫైల్, ఇన్‌స్టాల్ అవసరం లేదు, USB నుండి కూడా నడుస్తుంది',
+      smartscreen: 'Windows “Windows మీ PCని రక్షించింది” అని చూపిస్తే, “మరింత సమాచారం” → “అయినా రన్ చేయి” క్లిక్ చేయండి: ఫైళ్లు Windows సర్టిఫికేట్‌తో సంతకం చేయబడలేదు.',
+      srcGithub: 'GitHub లో సోర్స్',
+      srcGitlab: 'GitLab లో సోర్స్',
+      allReleases: 'అన్ని విడుదలలు',
+      how: 'అదృష్టం అనేది లేదు: ఒక సైనికుడు ఒక సైనికుడిని రద్దు చేస్తాడు. మీ భూమి, దాని పక్కన ఉన్నది మాత్రమే మీకు కనిపిస్తుంది, ఏ ఒప్పందాన్నైనా ఉల్లంఘించవచ్చు, కానీ దానికి మూల్యం ఉంటుంది.',
+      more: '41, 85 లేదా 134 ప్రాంతాలుగా విభజించిన ప్రపంచంలో, కంప్యూటర్ నడిపే ఒకరి నుండి ఐదుగురు ప్రత్యర్థులతో మీరు ఒంటరిగా ఆడతారు.',
+      appLangs: 'గేమ్ గలీషియన్, ఇంగ్లీష్ భాషల్లో ఉంది.',
+      capPainted: 'చిత్రించిన ప్రపంచం',
+      capAtlas: 'పాత అట్లాస్',
+      capWar: 'యుద్ధ గది'
+    },
+    ta: {
+      pageTitle: 'Bromar — திட்டங்கள், ஒப்பந்தங்கள், துரோகம் கொண்டு உலகை வெல்லுங்கள்',
+      tagline: 'திட்டங்கள், ஒப்பந்தங்கள், துரோகம் கொண்டு உலகை வெல்லுங்கள்.',
+      intro: 'உண்மையான உலக வரைபடத்தில் ஒரு வியூக விளையாட்டு. எல்லோரும் இரகசியமாக ஆணையிடுகிறார்கள், பிறகு அனைத்தும் ஒரே நேரத்தில் நடக்கின்றன.',
+      needs: '64-பிட் Windows 10 (பதிப்பு 1809) அல்லது புதியதற்கு. வரவிருக்கும் பதிப்புகளுக்கு உரிம விசை தேவைப்படும்.',
+      dlSetup: 'Windows-க்கு பதிவிறக்கு',
+      setupHint: 'நிறுவி',
+      dlPortable: 'கையடக்கப் பதிப்பு',
+      portableHint: 'ஒரே கோப்பு, நிறுவத் தேவையில்லை, USB-இலிருந்தும் இயங்கும்',
+      smartscreen: 'Windows “Windows உங்கள் கணினியைப் பாதுகாத்தது” என்று காட்டினால், “மேலும் தகவல்” → “எப்படியும் இயக்கு” என்பதைக் கிளிக் செய்யவும்: கோப்புகள் Windows சான்றிதழால் கையொப்பமிடப்படவில்லை.',
+      srcGithub: 'GitHub-இல் மூலக் குறியீடு',
+      srcGitlab: 'GitLab-இல் மூலக் குறியீடு',
+      allReleases: 'அனைத்து வெளியீடுகள்',
+      how: 'அதிர்ஷ்டம் இல்லை: ஒரு வீரர் ஒரு வீரரை ஈடுசெய்கிறார். உங்கள் நிலமும் அதன் அருகில் உள்ளதும் மட்டுமே தெரியும், எந்த ஒப்பந்தத்தையும் மீறலாம், ஆனால் அதற்கு ஒரு விலை உண்டு.',
+      more: '41, 85 அல்லது 134 பகுதிகளாகப் பிரிக்கப்பட்ட உலகில், கணினி இயக்கும் ஒன்று முதல் ஐந்து எதிரிகளுக்கு எதிராக நீங்கள் தனியாக விளையாடுகிறீர்கள்.',
+      appLangs: 'விளையாட்டு காலிசியன் மற்றும் ஆங்கிலத்தில் உள்ளது.',
+      capPainted: 'வரையப்பட்ட உலகம்',
+      capAtlas: 'பழைய நிலப்படத் தொகுப்பு',
+      capWar: 'போர் அறை'
+    },
+    pa: {
+      pageTitle: 'Bromar — ਯੋਜਨਾਵਾਂ, ਸੰਧੀਆਂ ਅਤੇ ਧੋਖੇ ਨਾਲ ਦੁਨੀਆ ਜਿੱਤੋ',
+      tagline: 'ਯੋਜਨਾਵਾਂ, ਸੰਧੀਆਂ ਅਤੇ ਧੋਖੇ ਨਾਲ ਦੁਨੀਆ ਜਿੱਤੋ।',
+      intro: 'ਅਸਲ ਦੁਨੀਆ ਦੇ ਨਕਸ਼ੇ ’ਤੇ ਇੱਕ ਰਣਨੀਤੀ ਗੇਮ। ਸਾਰੇ ਗੁਪਤ ਰੂਪ ਵਿੱਚ ਹੁਕਮ ਦਿੰਦੇ ਹਨ, ਫਿਰ ਸਭ ਇੱਕੋ ਸਮੇਂ ਪੂਰੇ ਹੁੰਦੇ ਹਨ।',
+      needs: '64-ਬਿਟ Windows 10 (ਵਰਜਨ 1809) ਜਾਂ ਨਵੇਂ ਲਈ। ਆਉਣ ਵਾਲੇ ਵਰਜਨਾਂ ਲਈ ਲਾਇਸੈਂਸ ਕੁੰਜੀ ਲੋੜੀਂਦੀ ਹੋਵੇਗੀ।',
+      dlSetup: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
+      setupHint: 'ਇੰਸਟਾਲਰ',
+      dlPortable: 'ਪੋਰਟੇਬਲ ਵਰਜਨ',
+      portableHint: 'ਇੱਕੋ ਫ਼ਾਈਲ, ਇੰਸਟਾਲ ਦੀ ਲੋੜ ਨਹੀਂ, USB ਤੋਂ ਵੀ ਚੱਲਦੀ ਹੈ',
+      smartscreen: 'ਜੇ Windows ਕਹੇ “Windows ਨੇ ਤੁਹਾਡੇ PC ਦੀ ਰੱਖਿਆ ਕੀਤੀ”, ਤਾਂ “ਹੋਰ ਜਾਣਕਾਰੀ” → “ਫਿਰ ਵੀ ਚਲਾਓ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ: ਫ਼ਾਈਲਾਂ Windows ਸਰਟੀਫ਼ਿਕੇਟ ਨਾਲ ਦਸਤਖ਼ਤ ਨਹੀਂ ਹਨ।',
+      srcGithub: 'GitHub ਉੱਤੇ ਸੋਰਸ',
+      srcGitlab: 'GitLab ਉੱਤੇ ਸੋਰਸ',
+      allReleases: 'ਸਾਰੀਆਂ ਰਿਲੀਜ਼ਾਂ',
+      how: 'ਕਿਸਮਤ ਦੀ ਕੋਈ ਗੱਲ ਨਹੀਂ: ਇੱਕ ਸਿਪਾਹੀ ਇੱਕ ਸਿਪਾਹੀ ਨੂੰ ਬਰਾਬਰ ਕਰ ਦਿੰਦਾ ਹੈ। ਤੁਹਾਨੂੰ ਸਿਰਫ਼ ਆਪਣੀ ਜ਼ਮੀਨ ਅਤੇ ਉਸ ਨਾਲ ਲੱਗਦੀਆਂ ਥਾਵਾਂ ਦਿਸਦੀਆਂ ਹਨ, ਅਤੇ ਕੋਈ ਵੀ ਸੰਧੀ ਤੋੜੀ ਜਾ ਸਕਦੀ ਹੈ, ਇੱਕ ਕੀਮਤ ’ਤੇ।',
+      more: 'ਤੁਸੀਂ ਇਕੱਲੇ ਕੰਪਿਊਟਰ ਦੇ ਚਲਾਏ ਇੱਕ ਤੋਂ ਪੰਜ ਵਿਰੋਧੀਆਂ ਖ਼ਿਲਾਫ਼ ਖੇਡਦੇ ਹੋ, 41, 85 ਜਾਂ 134 ਖੇਤਰਾਂ ਵਿੱਚ ਵੰਡੀ ਦੁਨੀਆ ’ਤੇ।',
+      appLangs: 'ਗੇਮ ਗੈਲੀਸ਼ੀਅਨ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ।',
+      capPainted: 'ਚਿੱਤਰੀ ਹੋਈ ਦੁਨੀਆ',
+      capAtlas: 'ਪੁਰਾਣਾ ਐਟਲਸ',
+      capWar: 'ਜੰਗੀ ਕਮਰਾ'
+    }
+  };
+
+  function applyTexts() {
+    document.title = t('pageTitle');
+    document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
+    var ids = {
+      'page-tagline': 'tagline', 'page-intro': 'intro', 'how-text': 'how',
+      'more-text': 'more', 'app-langs': 'appLangs', 'cap-painted': 'capPainted', 'cap-atlas': 'capAtlas', 'cap-war': 'capWar',
+      'dl-setup-label': 'dlSetup', 'dl-setup-hint': 'setupHint', 'dl-portable-label': 'dlPortable',
+      'dl-portable-hint': 'portableHint', 'needs-text': 'needs', 'smartscreen': 'smartscreen',
+      'src-github': 'srcGithub', 'src-gitlab': 'srcGitlab', 'all-releases': 'allReleases'
+    };
+    Object.keys(ids).forEach(function (id) {
+      document.getElementById(id).textContent = t(ids[id]);
+    });
+  }
+
+  var page = BrerenCommon.createPage(STRINGS, {
+    applyTexts: applyTexts
+  });
+  var t = page.t;
+  page.start();
+  BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
+})();
+</script>
+</body>
+</html>

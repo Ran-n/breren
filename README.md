@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/24 16:34:16.177504
++ Revised: 	2026/12/28 12:04:00.229774
 -->
 
 # Breren
@@ -21,7 +21,7 @@ other file needs to change.
 ## Repo layout
 
 Everything actually served at breren.com lives under
-[public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`, `reixa/`, `renar/`,
+[public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`, `reixa/`, `renar/`, `bromar/`, `siltir/`,
 `common.css`/`common.js`, `icons/`. Repo-only files (this README,
 `CHANGELOG.md`, `docs/`, the license text, ...) stay at the top level.
 Pushes to `main` publish `public/` on GitHub:
@@ -58,7 +58,7 @@ the site's own pages are relative; tiles in
   languages. In other scripts Tyche and Vitralis are transliterated
   (`name_ru`, `name_zh`, ...) and Life Path is translated by meaning
   (transliterated in ja and ko); timtapper, avalio lite, Burnwarden, Deizar,
-  Reixa and Renar keep their Latin names everywhere, as the apps do.
+  Reixa, Renar, Bromar and Siltir keep their Latin names everywhere, as the apps do.
 
 ## Keeping an app's tile and page current
 
@@ -76,11 +76,15 @@ them with the app's repo:
 | `icons/deizar.svg` | deizar `assets/logo.svg` |
 | `icons/reixa.svg`, `icons/reixa-animated.svg` | reixa `assets/logo.svg`, `assets/logo-animated.svg` (the page shows the animated one) |
 | `icons/renar.svg` | renar-frontend `assets/renar-mark.svg`, with the app icon's ground behind it (`#17191a` dark, `#ffffff` light, as in its `branding-tools/gen_logo.py`): the bare mark takes the tile's tint |
+| `icons/bromar.png` | bromar `assets/brand/bromar-256.png` (its SVG is 280 KB, too heavy for the portal) |
+| `icons/siltir.svg` | siltir `assets/brand/siltir.svg` |
 | `timtapper/screenshots/` | timtapper `tests/rendered_rust/baselines/android/`: same names, except that the `picker-*` pair comes from `picker-*-narrow.png` |
 | `burnwarden/screenshots/` | burnwarden `crates/tools/ui-tests/baselines/`: `<name>-light-normal.png` and `<name>-dark-normal.png` as `<name>-light.png` and `<name>-dark.png` |
 | `deizar/screenshots/` | not copied: taken from a debug build of deizar in its test mode, see below |
 | `reixa/screenshots/` | reixa `target/pictures/light.png` and `dark.png`, which its tests draw, as `grids-light.png` and `grids-dark.png` |
 | `renar/screenshots/` | the dark picture inside each of renar-frontend's `assets/screenshots/<name>.svg` (`<g class="dark">`, a base64 WebP), as `<name>-dark.webp` |
+| `bromar/screenshots/` | not copied: drawn by bromar's `bromar-look`, see below |
+| `siltir/screenshots/` | not copied: drawn by siltir's `siltir-look`, see below |
 
 Screenshots come in `-light`/`-dark` pairs, except Renar's: signed in it is
 dark, and its light look is part of Renar Premium, so its page shows the dark
@@ -104,6 +108,21 @@ fixes the clock. The window is captured with `PrintWindow`: `board` at
 960×348 with 18 places, `convert` (converter at 09:30, 12 places) and `search`
 ("new" typed) at 860×400. They show 0.1.0; in later versions the converter
 takes three rows below 940 px.
+
+Bromar's and Siltir's pictures come from the tools that draw each game without
+a window (`cargo run --release -p bromar-look -- <folder>` and
+`cargo run --release -p siltir-look -- <plan.json>`, in their own repos), made
+smaller to 1440×810 WebP. They show 0.1.0 and 0.1.1.
+
+- Bromar's tool has no scene in both themes, so a pair shows two moments:
+  `painted` is `Later-Many--Painted-Light` and `Marching-Painted-Dark`, `atlas`
+  is `Later-More--OldAtlas-Light` and `Marching-OldAtlas-Dark`, `war-room` is
+  `Treaties-WarRoom-Light` and `Later-Many--WarRoom-Dark` (this one in Galician).
+- Siltir's use seed 2026, `"from_behind": true`, `"language": "en"`, and
+  `"light": true` for the light one: `view` (`hour` 16, `at` [60, 40], `turn`
+  300, `tilt` -4), `house` (`hour` 10, `house`, `tilt` -10), `cartoon` (the same
+  with `"look": "cartoon"`) and `field` (`hour` 9, `at` [-30, 0], `field`,
+  `tilt` -18).
 
 ## Page conventions
 

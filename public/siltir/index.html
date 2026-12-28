@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = localStorage.getItem('breren-theme');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  html[data-theme="dark"] { background: #282828; }
+  html[data-theme="light"] { background: #fbf1c7; }
+</style>
+<title>Siltir</title>
+<meta name="description" content="Siltir: an endless land to explore, reshape and put to work. A Windows sandbox game with smooth land that goes on for ever.">
+<link rel="icon" type="image/svg+xml" href="../icons/siltir.svg">
+<link rel="stylesheet" href="../common.css">
+<style>
+  .app-icon {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 0.75rem;
+  }
+  .intro {
+    max-width: 36rem;
+    margin: 0.9rem auto 0;
+    line-height: 1.55;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .cta-row-primary { margin-bottom: 0.75rem; }
+  .cta-row-secondary { margin-bottom: 1.25rem; }
+  .cta-row-sources { margin-bottom: 0.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .btn svg { flex: none; width: 1.25em; height: 1.25em; }
+  .btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
+  .btn-hint { font-size: 0.74rem; font-weight: 500; margin-top: 0.1rem; }
+  .btn-lg {
+    padding: 0.85rem 1.5rem;
+    font-size: 1.05rem;
+    min-width: 17rem;
+    justify-content: center;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .btn-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow); }
+  .btn-download {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-md {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    color: var(--fg);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-md:hover { border-color: var(--accent); }
+  .btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+  }
+  .btn-sm:hover { border-color: var(--accent); color: var(--fg); }
+  .notes {
+    max-width: 36rem;
+    margin: 0 auto 1.4rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .notes p { margin: 0; }
+  .notes p + p { margin-top: 0.5rem; }
+  .version-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin: 0 0 1.4rem;
+  }
+  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
+  .version-note a:hover { color: var(--accent); }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 1.75rem 1.25rem;
+    margin-top: 3rem;
+  }
+  .shots figure { margin: 0; text-align: center; }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  /* Each screenshot comes in the app's light and dark theme; show the one
+     matching the page. Hidden lazy images are never fetched. */
+  html[data-theme="dark"] .shot-light,
+  html[data-theme="light"] .shot-dark { display: none; }
+  .shots figcaption {
+    margin-top: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+  @media (max-width: 560px) {
+    main { padding: 5rem 1rem 4rem; }
+    .btn-lg { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand-home" id="brand-home" href="../"></a>
+  <div class="toolbar">
+    <div class="lang-picker">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+        <span class="flag" id="lang-trigger-flag"></span>
+        <span id="lang-trigger-name"></span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button"></button>
+  </div>
+  <header>
+    <img class="app-icon" src="../icons/siltir.svg" alt="">
+    <h1>Siltir</h1>
+    <p class="tagline" id="page-tagline"></p>
+    <p class="intro" id="page-intro"></p>
+  </header>
+
+  <div class="cta-row cta-row-primary">
+    <a class="btn btn-lg btn-download" id="dl-setup" href="https://github.com/Ran-n/siltir/releases/latest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45Zm10.95-1.5L24 0v11.4H10.95V1.95ZM0 12.6h9.75v9.45L0 20.7v-8.1Zm10.95 0H24V24l-13.05-1.8V12.6Z"/></svg>
+      <span class="btn-text"><span id="dl-setup-label"></span><span class="btn-hint" id="dl-setup-hint"></span></span>
+    </a>
+  </div>
+  <div class="cta-row cta-row-secondary">
+    <a class="btn btn-md" id="dl-portable" href="https://github.com/Ran-n/siltir/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="13" rx="1.5"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><path d="M10 6h1M13 6h1"/></svg>
+      <span class="btn-text"><span id="dl-portable-label"></span><span class="btn-hint" id="dl-portable-hint"></span></span>
+    </a>
+  </div>
+
+  <div class="notes">
+    <p id="how-text"></p>
+    <p id="more-text"></p>
+    <p id="app-langs"></p>
+    <p id="needs-text"></p>
+    <p id="smartscreen"></p>
+  </div>
+
+  <div class="cta-row cta-row-sources">
+    <a class="btn btn-sm" href="https://github.com/Ran-n/siltir" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      <span id="src-github"></span>
+    </a>
+    <a class="btn btn-sm" href="https://gitlab.com/Ran-n/siltir" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+      <span id="src-gitlab"></span>
+    </a>
+  </div>
+  <p class="version-note">
+    <a href="https://github.com/Ran-n/siltir/releases" target="_blank" rel="noopener" id="all-releases"></a><span id="version-tag"></span>
+  </p>
+
+  <section class="shots">
+    <figure>
+      <img class="shot-light" src="screenshots/view-light.webp" width="1440" height="810" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/view-dark.webp" width="1440" height="810" alt="" loading="lazy">
+      <figcaption id="cap-view"></figcaption>
+    </figure>
+    <figure>
+      <img class="shot-light" src="screenshots/house-light.webp" width="1440" height="810" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/house-dark.webp" width="1440" height="810" alt="" loading="lazy">
+      <figcaption id="cap-house"></figcaption>
+    </figure>
+    <figure>
+      <img class="shot-light" src="screenshots/cartoon-light.webp" width="1440" height="810" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/cartoon-dark.webp" width="1440" height="810" alt="" loading="lazy">
+      <figcaption id="cap-cartoon"></figcaption>
+    </figure>
+    <figure>
+      <img class="shot-light" src="screenshots/field-light.webp" width="1440" height="810" alt="" loading="lazy">
+      <img class="shot-dark" src="screenshots/field-dark.webp" width="1440" height="810" alt="" loading="lazy">
+      <figcaption id="cap-field"></figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.1</a>
+  </footer>
+</main>
+<script src="../common.js"></script>
+<script>
+(function () {
+  var REPO = 'Ran-n/siltir';
+  // Release asset suffixes behind each download button. The names are
+  // versioned (siltir-0.1.0-windows-x86_64-setup.exe), so they're resolved from the
+  // latest release at runtime; until then, and on failure, the buttons
+  // point at the releases/latest page. The suffixes can't match the
+  // .exe.minisig/.exe.b3 files published next to each exe.
+  var ASSET_SUFFIX = {
+    'dl-setup': '-windows-x86_64-setup.exe',
+    'dl-portable': '-windows-x86_64-portable.exe'
+  };
+
+  var STRINGS = {
+    gl: {
+      pageTitle: 'Siltir — unha terra sen fin para explorar, moldear e poñer a traballar',
+      tagline: 'Unha terra sen fin para explorar, moldear e poñer a traballar.',
+      intro: 'Un xogo de mundo aberto cun terreo suave que non remata nunca. Descóbreo, cávao, constrúe nel e atopa o xeito de que traballe para ti.',
+      needs: 'Para Windows 10 (versión 1809) ou posterior, de 64 bits. As vindeiras versións precisarán unha chave de licenza.',
+      dlSetup: 'Descargar para Windows',
+      setupHint: 'Instalador',
+      dlPortable: 'Versión portátil',
+      portableHint: 'Un só ficheiro, sen instalar, mesmo desde un USB',
+      smartscreen: 'Se Windows di «Windows protexeu o teu PC», preme «Máis información» → «Executar de todos os xeitos»: os ficheiros non están asinados cun certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      allReleases: 'Todas as versións',
+      how: 'Todo o que ves se pode coller, cortar, cavar ou romper. O que soltas roda costa abaixo, vai río abaixo e cae en moegas que enchen as túas arcas.',
+      more: 'É unha versión moi temperá: as máquinas, a fabricación de obxectos, os animais e o xogo en compañía están previstos, pero aínda non están feitos.',
+      appLangs: 'O xogo está en galego e inglés.',
+      capView: 'Cada mundo nace dun número: a mesma semente dá sempre a mesma terra',
+      capHouse: 'Constrúe con muros, tellados, portas e valados',
+      capCartoon: 'O mesmo sitio co aspecto de debuxos animados',
+      capField: 'Colleitas que se cruzan coas do lado'
+    },
+    en: {
+      pageTitle: 'Siltir — an endless land to explore, reshape and put to work',
+      tagline: 'An endless land to explore, reshape and put to work.',
+      intro: 'A sandbox with smooth land that goes on for ever. Discover it, dig it, build on it, and find out how to make it work for you.',
+      needs: 'For Windows 10 (version 1809) or newer, 64-bit. Coming versions will need a licence key.',
+      dlSetup: 'Download for Windows',
+      setupHint: 'Installer',
+      dlPortable: 'Portable version',
+      portableHint: 'One file, nothing to install, runs from a USB stick',
+      smartscreen: 'If Windows says “Windows protected your PC”, click More info → Run anyway: the files aren’t signed with a Windows certificate.',
+      srcGithub: 'Source on GitHub',
+      srcGitlab: 'Source on GitLab',
+      allReleases: 'All releases',
+      how: 'Everything you see can be picked, cut, dug or broken. What you let go of rolls downhill, floats down rivers and falls into hoppers that fill your chests.',
+      more: 'This is a very early version: machines, crafting, animals and playing together are planned, not built yet.',
+      appLangs: 'The game is in English and Galician.',
+      capView: 'Every world grows from a number: the same seed always gives the same land',
+      capHouse: 'Build with walls, roofs, doors and fences',
+      capCartoon: 'The same place in the cartoon look',
+      capField: 'Crops that cross with their neighbours'
+    },
+    eo: {
+      pageTitle: 'Siltir — senfina lando por esplori, reformi kaj laborigi',
+      tagline: 'Senfina lando por esplori, reformi kaj laborigi.',
+      intro: 'Libera monda ludo kun glata tereno, kiu neniam finiĝas. Malkovru ĝin, fosu ĝin, konstruu sur ĝi kaj trovu, kiel ĝi laboru por vi.',
+      needs: 'Por Windows 10 (versio 1809) aŭ pli nova, 64-bita. La venontaj versioj bezonos licencoŝlosilon.',
+      dlSetup: 'Elŝuti por Windows',
+      setupHint: 'Instalilo',
+      dlPortable: 'Portebla versio',
+      portableHint: 'Unu dosiero, nenio por instali, funkcias eĉ de USB-memorilo',
+      smartscreen: 'Se Windows diras “Windows protected your PC”, alklaku “More info” → “Run anyway”: la dosieroj ne estas subskribitaj per Windows-atestilo.',
+      srcGithub: 'Fontkodo ĉe GitHub',
+      srcGitlab: 'Fontkodo ĉe GitLab',
+      allReleases: 'Ĉiuj eldonoj',
+      how: 'Ĉio, kion vi vidas, estas plukebla, tranĉebla, fosebla aŭ rompebla. Kion vi lasas fali, tio ruliĝas malsupren, flosas laŭ riveroj kaj falas en funelojn, kiuj plenigas viajn kestojn.',
+      more: 'Ĉi tio estas tre frua versio: maŝinoj, kreado de objektoj, bestoj kaj kuna ludado estas planitaj, sed ankoraŭ ne faritaj.',
+      appLangs: 'La ludo estas en la galega kaj la angla.',
+      capView: 'Ĉiu mondo kreskas el nombro: la sama semo ĉiam donas la saman landon',
+      capHouse: 'Konstruu per muroj, tegmentoj, pordoj kaj bariloj',
+      capCartoon: 'La sama loko en la bildstria aspekto',
+      capField: 'Kultivaĵoj, kiuj kruciĝas kun siaj najbaroj'
+    },
+    es: {
+      pageTitle: 'Siltir — una tierra sin fin para explorar, moldear y poner a trabajar',
+      tagline: 'Una tierra sin fin para explorar, moldear y poner a trabajar.',
+      intro: 'Un juego de mundo abierto con un terreno suave que no se acaba nunca. Descúbrelo, cávalo, construye en él y averigua cómo hacer que trabaje para ti.',
+      needs: 'Para Windows 10 (versión 1809) o posterior, de 64 bits. Las próximas versiones necesitarán una clave de licencia.',
+      dlSetup: 'Descargar para Windows',
+      setupHint: 'Instalador',
+      dlPortable: 'Versión portátil',
+      portableHint: 'Un solo archivo, sin instalar, incluso desde un USB',
+      smartscreen: 'Si Windows dice «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas»: los archivos no están firmados con un certificado de Windows.',
+      srcGithub: 'Código en GitHub',
+      srcGitlab: 'Código en GitLab',
+      allReleases: 'Todas las versiones',
+      how: 'Todo lo que ves se puede coger, cortar, cavar o romper. Lo que sueltas rueda cuesta abajo, baja flotando por los ríos y cae en tolvas que llenan tus cofres.',
+      more: 'Es una versión muy temprana: las máquinas, la fabricación de objetos, los animales y el juego en compañía están previstos, pero aún no están hechos.',
+      appLangs: 'El juego está en gallego e inglés.',
+      capView: 'Cada mundo nace de un número: la misma semilla da siempre la misma tierra',
+      capHouse: 'Construye con muros, tejados, puertas y vallas',
+      capCartoon: 'El mismo sitio con aspecto de dibujos animados',
+      capField: 'Cultivos que se cruzan con sus vecinos'
+    },
+    fr: {
+      pageTitle: 'Siltir — une terre sans fin à explorer, à remodeler et à faire travailler',
+      tagline: 'Une terre sans fin à explorer, à remodeler et à faire travailler.',
+      intro: 'Un bac à sable au relief lisse qui ne s’arrête jamais. Découvrez-le, creusez-le, bâtissez dessus et trouvez comment le faire travailler pour vous.',
+      needs: 'Pour Windows 10 (version 1809) ou plus récent, 64 bits. Les prochaines versions nécessiteront une clé de licence.',
+      dlSetup: 'Télécharger pour Windows',
+      setupHint: 'Installateur',
+      dlPortable: 'Version portable',
+      portableHint: 'Un seul fichier, rien à installer, fonctionne depuis une clé USB',
+      smartscreen: 'Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » → « Exécuter quand même » : les fichiers ne sont pas signés avec un certificat Windows.',
+      srcGithub: 'Code source sur GitHub',
+      srcGitlab: 'Code source sur GitLab',
+      allReleases: 'Toutes les versions',
+      how: 'Tout ce que vous voyez peut être cueilli, coupé, creusé ou brisé. Ce que vous lâchez dévale les pentes, descend les rivières et tombe dans des trémies qui remplissent vos coffres.',
+      more: 'C’est une toute première version : les machines, la fabrication d’objets, les animaux et le jeu à plusieurs sont prévus, mais pas encore réalisés.',
+      appLangs: 'Le jeu est en galicien et en anglais.',
+      capView: 'Chaque monde naît d’un nombre : la même graine donne toujours la même terre',
+      capHouse: 'Construisez avec des murs, des toits, des portes et des clôtures',
+      capCartoon: 'Le même endroit en style dessin animé',
+      capField: 'Des cultures qui se croisent avec leurs voisines'
+    },
+    pt: {
+      pageTitle: 'Siltir — uma terra sem fim para explorar, moldar e pôr a trabalhar',
+      tagline: 'Uma terra sem fim para explorar, moldar e pôr a trabalhar.',
+      intro: 'Um jogo de mundo aberto com um terreno suave que nunca acaba. Descobre-o, escava-o, constrói nele e descobre como o pôr a trabalhar para ti.',
+      needs: 'Para Windows 10 (versão 1809) ou posterior, de 64 bits. As próximas versões vão precisar de uma chave de licença.',
+      dlSetup: 'Transferir para Windows',
+      setupHint: 'Instalador',
+      dlPortable: 'Versão portátil',
+      portableHint: 'Um só ficheiro, sem instalar, funciona até a partir de uma pen USB',
+      smartscreen: 'Se o Windows disser «O Windows protegeu o seu PC», clica em «Mais informações» → «Executar mesmo assim»: os ficheiros não estão assinados com um certificado Windows.',
+      srcGithub: 'Código no GitHub',
+      srcGitlab: 'Código no GitLab',
+      allReleases: 'Todas as versões',
+      how: 'Tudo o que vês pode ser apanhado, cortado, escavado ou partido. O que largas rola encosta abaixo, desce os rios a flutuar e cai em funis que enchem os teus baús.',
+      more: 'É uma versão muito inicial: as máquinas, o fabrico de objetos, os animais e o jogo em conjunto estão previstos, mas ainda não estão feitos.',
+      appLangs: 'O jogo está em galego e inglês.',
+      capView: 'Cada mundo nasce de um número: a mesma semente dá sempre a mesma terra',
+      capHouse: 'Constrói com paredes, telhados, portas e cercas',
+      capCartoon: 'O mesmo sítio com aspeto de desenho animado',
+      capField: 'Culturas que se cruzam com as vizinhas'
+    },
+    de: {
+      pageTitle: 'Siltir — ein endloses Land zum Erkunden, Umformen und Nutzbarmachen',
+      tagline: 'Ein endloses Land zum Erkunden, Umformen und Nutzbarmachen.',
+      intro: 'Eine Sandbox mit sanftem Gelände, das nie endet. Entdecke es, grabe es um, baue darauf und finde heraus, wie es für dich arbeitet.',
+      needs: 'Für Windows 10 (Version 1809) oder neuer, 64 Bit. Kommende Versionen benötigen einen Lizenzschlüssel.',
+      dlSetup: 'Für Windows herunterladen',
+      setupHint: 'Installationsprogramm',
+      dlPortable: 'Portable Version',
+      portableHint: 'Eine Datei, keine Installation, läuft auch vom USB-Stick',
+      smartscreen: 'Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“: Die Dateien sind nicht mit einem Windows-Zertifikat signiert.',
+      srcGithub: 'Quellcode auf GitHub',
+      srcGitlab: 'Quellcode auf GitLab',
+      allReleases: 'Alle Versionen',
+      how: 'Alles, was du siehst, lässt sich pflücken, schneiden, abgraben oder zerbrechen. Was du loslässt, rollt bergab, treibt Flüsse hinunter und fällt in Trichter, die deine Truhen füllen.',
+      more: 'Dies ist eine sehr frühe Version: Maschinen, Handwerk, Tiere und gemeinsames Spielen sind geplant, aber noch nicht gebaut.',
+      appLangs: 'Das Spiel gibt es auf Galicisch und Englisch.',
+      capView: 'Jede Welt wächst aus einer Zahl: Derselbe Startwert ergibt immer dasselbe Land',
+      capHouse: 'Baue mit Wänden, Dächern, Türen und Zäunen',
+      capCartoon: 'Derselbe Ort im Cartoon-Stil',
+      capField: 'Pflanzen, die sich mit ihren Nachbarn kreuzen'
+    },
+    it: {
+      pageTitle: 'Siltir — una terra senza fine da esplorare, rimodellare e far lavorare',
+      tagline: 'Una terra senza fine da esplorare, rimodellare e far lavorare.',
+      intro: 'Un gioco sandbox con un terreno morbido che non finisce mai. Scoprilo, scavalo, costruiscici sopra e trova il modo di farlo lavorare per te.',
+      needs: 'Per Windows 10 (versione 1809) o successivo, a 64 bit. Le prossime versioni richiederanno una chiave di licenza.',
+      dlSetup: 'Scarica per Windows',
+      setupHint: 'Programma di installazione',
+      dlPortable: 'Versione portatile',
+      portableHint: 'Un solo file, niente da installare, funziona anche da chiavetta USB',
+      smartscreen: 'Se Windows mostra «PC protetto da Windows», fai clic su «Ulteriori informazioni» → «Esegui comunque»: i file non sono firmati con un certificato Windows.',
+      srcGithub: 'Codice su GitHub',
+      srcGitlab: 'Codice su GitLab',
+      allReleases: 'Tutte le versioni',
+      how: 'Tutto ciò che vedi si può raccogliere, tagliare, scavare o rompere. Quello che lasci andare rotola a valle, scende lungo i fiumi e cade in tramogge che riempiono i tuoi bauli.',
+      more: 'È una versione molto iniziale: le macchine, la creazione di oggetti, gli animali e il gioco in compagnia sono previsti, ma non ancora realizzati.',
+      appLangs: 'Il gioco è in galiziano e in inglese.',
+      capView: 'Ogni mondo nasce da un numero: lo stesso seme dà sempre la stessa terra',
+      capHouse: 'Costruisci con muri, tetti, porte e recinti',
+      capCartoon: 'Lo stesso posto in stile cartone animato',
+      capField: 'Colture che si incrociano con quelle vicine'
+    },
+    ru: {
+      pageTitle: 'Siltir — бескрайняя земля, которую можно исследовать, менять и заставить работать',
+      tagline: 'Бескрайняя земля, которую можно исследовать, менять и заставить работать.',
+      intro: 'Песочница с плавным рельефом, которому нет конца. Исследуйте его, копайте, стройте и найдите способ заставить его работать на вас.',
+      needs: 'Для Windows 10 (версия 1809) или новее, 64-разрядной. Для следующих версий понадобится лицензионный ключ.',
+      dlSetup: 'Скачать для Windows',
+      setupHint: 'Установщик',
+      dlPortable: 'Портативная версия',
+      portableHint: 'Один файл, без установки, запускается даже с флешки',
+      smartscreen: 'Если Windows пишет «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае»: файлы не подписаны сертификатом Windows.',
+      srcGithub: 'Исходный код на GitHub',
+      srcGitlab: 'Исходный код на GitLab',
+      allReleases: 'Все версии',
+      how: 'Всё, что вы видите, можно сорвать, срезать, выкопать или разбить. То, что вы отпустите, катится под гору, плывёт по рекам и падает в воронки, которые наполняют ваши сундуки.',
+      more: 'Это очень ранняя версия: механизмы, создание предметов, животные и совместная игра запланированы, но ещё не сделаны.',
+      appLangs: 'Игра на галисийском и английском.',
+      capView: 'Каждый мир вырастает из числа: одно и то же зерно всегда даёт одну и ту же землю',
+      capHouse: 'Стройте стены, крыши, двери и заборы',
+      capCartoon: 'То же место в мультяшном стиле',
+      capField: 'Растения, которые скрещиваются с соседними'
+    },
+    zh: {
+      pageTitle: 'Siltir — 一片无尽的土地,任你探索、改造,让它为你运转',
+      tagline: '一片无尽的土地,任你探索、改造,让它为你运转。',
+      intro: '一款地形平滑、永无尽头的沙盒游戏。去发现它、挖掘它、在上面建造,并找出让它为你运转的办法。',
+      needs: '适用于 64 位 Windows 10(版本 1809)或更高版本。今后的版本将需要许可证密钥。',
+      dlSetup: '下载 Windows 版',
+      setupHint: '安装程序',
+      dlPortable: '便携版',
+      portableHint: '单个文件,无需安装,可从 U 盘运行',
+      smartscreen: '如果 Windows 显示“Windows 已保护你的电脑”,请点击“更多信息”→“仍要运行”:这些文件没有使用 Windows 证书签名。',
+      srcGithub: '在 GitHub 上查看源代码',
+      srcGitlab: '在 GitLab 上查看源代码',
+      allReleases: '所有版本',
+      how: '你看到的一切都可以采摘、砍割、挖掘或打碎。你放开的东西会滚下山坡、顺河漂流,落入漏斗,装满你的箱子。',
+      more: '这是非常早期的版本:机械、制作、动物和多人同玩都在计划中,尚未实现。',
+      appLangs: '游戏提供加利西亚语和英语。',
+      capView: '每个世界都由一个数字生成:相同的种子总是生成相同的土地',
+      capHouse: '用墙壁、屋顶、门和栅栏建造',
+      capCartoon: '同一地点的卡通风格',
+      capField: '会与邻近作物杂交的庄稼'
+    },
+    ja: {
+      pageTitle: 'Siltir — 果てしない大地を探検し、造り変え、働かせよう',
+      tagline: '果てしない大地を探検し、造り変え、働かせよう。',
+      intro: 'なめらかな地形がどこまでも続くサンドボックスゲーム。見つけて、掘って、建てて、自分のために働かせる方法を探しましょう。',
+      needs: '64 ビット版の Windows 10(バージョン 1809)以降に対応。今後のバージョンではライセンスキーが必要になります。',
+      dlSetup: 'Windows 版をダウンロード',
+      setupHint: 'インストーラー',
+      dlPortable: 'ポータブル版',
+      portableHint: 'ファイル 1 つ、インストール不要、USB メモリからも起動',
+      smartscreen: '「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」をクリックしてください。ファイルは Windows 証明書で署名されていません。',
+      srcGithub: 'GitHub でソースを見る',
+      srcGitlab: 'GitLab でソースを見る',
+      allReleases: 'すべてのリリース',
+      how: '見えるものはすべて、摘む、刈る、掘る、壊すことができます。手放したものは坂を転がり、川を流れ、ホッパーに落ちてチェストを満たします。',
+      more: 'ごく初期のバージョンです。機械、クラフト、動物、みんなで遊ぶ機能は計画中で、まだ実装されていません。',
+      appLangs: 'ゲームはガリシア語と英語に対応しています。',
+      capView: '世界は 1 つの数から生まれ、同じシードからはいつも同じ大地が生まれます',
+      capHouse: '壁、屋根、ドア、柵で建てる',
+      capCartoon: '同じ場所をカートゥーン調で',
+      capField: '隣どうしで交配する作物'
+    },
+    ko: {
+      pageTitle: 'Siltir — 탐험하고, 바꾸고, 일하게 만드는 끝없는 땅',
+      tagline: '탐험하고, 바꾸고, 일하게 만드는 끝없는 땅.',
+      intro: '매끄러운 지형이 끝없이 이어지는 샌드박스 게임입니다. 발견하고, 파고, 그 위에 짓고, 땅이 나를 위해 일하게 할 방법을 찾아보세요.',
+      needs: '64비트 Windows 10(버전 1809) 이상에서 실행됩니다. 앞으로 나올 버전에는 라이선스 키가 필요합니다.',
+      dlSetup: 'Windows용 다운로드',
+      setupHint: '설치 프로그램',
+      dlPortable: '포터블 버전',
+      portableHint: '파일 하나, 설치 없이 USB에서도 실행',
+      smartscreen: '“Windows의 PC 보호” 창이 뜨면 “추가 정보” → “실행”을 누르세요. 파일이 Windows 인증서로 서명되어 있지 않기 때문입니다.',
+      srcGithub: 'GitHub에서 소스 보기',
+      srcGitlab: 'GitLab에서 소스 보기',
+      allReleases: '모든 릴리스',
+      how: '보이는 것은 모두 꺾고, 베고, 파고, 부술 수 있습니다. 놓은 물건은 비탈을 굴러 내려가고 강을 따라 떠내려가 호퍼로 떨어져 상자를 채웁니다.',
+      more: '아주 초기 버전입니다. 기계, 제작, 동물, 함께 하기는 계획되어 있지만 아직 만들어지지 않았습니다.',
+      appLangs: '게임은 갈리시아어와 영어를 지원합니다.',
+      capView: '모든 세계는 숫자 하나에서 자랍니다. 같은 시드는 언제나 같은 땅을 만듭니다',
+      capHouse: '벽, 지붕, 문, 울타리로 짓기',
+      capCartoon: '같은 장소의 만화풍 모습',
+      capField: '이웃과 교배되는 작물'
+    },
+    ar: {
+      pageTitle: 'Siltir — أرض بلا نهاية تستكشفها وتعيد تشكيلها وتجعلها تعمل',
+      tagline: 'أرض بلا نهاية تستكشفها وتعيد تشكيلها وتجعلها تعمل.',
+      intro: 'لعبة عالم مفتوح بتضاريس ملساء لا تنتهي. اكتشفها واحفرها وابنِ عليها، واعرف كيف تجعلها تعمل من أجلك.',
+      needs: 'لنظام Windows 10 (الإصدار 1809) أو أحدث، 64 بت. ستحتاج الإصدارات القادمة إلى مفتاح ترخيص.',
+      dlSetup: 'تنزيل لنظام Windows',
+      setupHint: 'مثبّت',
+      dlPortable: 'النسخة المحمولة',
+      portableHint: 'ملف واحد، دون تثبيت، يعمل حتى من ذاكرة USB',
+      smartscreen: 'إذا ظهرت رسالة «قام Windows بحماية الكمبيوتر»، فانقر «مزيد من المعلومات» ← «تشغيل على أي حال»: الملفات غير موقّعة بشهادة Windows.',
+      srcGithub: 'الشيفرة على GitHub',
+      srcGitlab: 'الشيفرة على GitLab',
+      allReleases: 'كل الإصدارات',
+      how: 'كل ما تراه يمكن قطفه أو قصّه أو حفره أو كسره. وما تتركه يتدحرج نحو الأسفل ويطفو مع الأنهار ويسقط في أقماع تملأ صناديقك.',
+      more: 'هذا إصدار مبكر جدًا: الآلات والتصنيع والحيوانات واللعب الجماعي مخطط لها، لكنها لم تُنجز بعد.',
+      appLangs: 'اللعبة متوفرة بالجاليكية والإنجليزية.',
+      capView: 'كل عالم ينمو من رقم: البذرة نفسها تعطي دائمًا الأرض نفسها',
+      capHouse: 'ابنِ بالجدران والأسقف والأبواب والأسوار',
+      capCartoon: 'المكان نفسه بمظهر كرتوني',
+      capField: 'محاصيل تتهجّن مع جاراتها'
+    },
+    hi: {
+      pageTitle: 'Siltir — एक अंतहीन धरती, जिसे खोजें, बदलें और काम पर लगाएँ',
+      tagline: 'एक अंतहीन धरती, जिसे खोजें, बदलें और काम पर लगाएँ।',
+      intro: 'चिकनी ज़मीन वाला एक सैंडबॉक्स गेम, जो कभी ख़त्म नहीं होता। इसे खोजें, खोदें, इस पर बनाएँ, और पता लगाएँ कि यह आपके लिए कैसे काम करे।',
+      needs: '64-बिट Windows 10 (संस्करण 1809) या नए के लिए। आने वाले संस्करणों के लिए लाइसेंस कुंजी ज़रूरी होगी।',
+      dlSetup: 'Windows के लिए डाउनलोड करें',
+      setupHint: 'इंस्टॉलर',
+      dlPortable: 'पोर्टेबल संस्करण',
+      portableHint: 'एक ही फ़ाइल, इंस्टॉल की ज़रूरत नहीं, USB स्टिक से भी चलती है',
+      smartscreen: 'अगर Windows कहे “Windows ने आपके PC को सुरक्षित किया”, तो “अधिक जानकारी” → “फिर भी चलाएँ” पर क्लिक करें: फ़ाइलें Windows प्रमाणपत्र से हस्ताक्षरित नहीं हैं।',
+      srcGithub: 'GitHub पर सोर्स',
+      srcGitlab: 'GitLab पर सोर्स',
+      allReleases: 'सभी रिलीज़',
+      how: 'जो कुछ दिखता है उसे तोड़ा, काटा, खोदा या फोड़ा जा सकता है। जो आप छोड़ते हैं वह ढलान पर लुढ़कता है, नदियों में बहता है और हॉपर में गिरकर आपके संदूक भरता है।',
+      more: 'यह बहुत शुरुआती संस्करण है: मशीनें, चीज़ें बनाना, जानवर और साथ खेलना योजना में हैं, अभी बने नहीं हैं।',
+      appLangs: 'गेम गैलिशियन और अंग्रेज़ी में है।',
+      capView: 'हर दुनिया एक संख्या से उगती है: एक ही सीड हमेशा वही धरती देता है',
+      capHouse: 'दीवारों, छतों, दरवाज़ों और बाड़ों से बनाएँ',
+      capCartoon: 'वही जगह कार्टून रूप में',
+      capField: 'फ़सलें जो अपने पड़ोसियों से संकरित होती हैं'
+    },
+    bn: {
+      pageTitle: 'Siltir — অন্তহীন এক ভূমি, যা ঘুরে দেখবেন, বদলাবেন আর কাজে লাগাবেন',
+      tagline: 'অন্তহীন এক ভূমি, যা ঘুরে দেখবেন, বদলাবেন আর কাজে লাগাবেন।',
+      intro: 'মসৃণ ভূমির একটি স্যান্ডবক্স গেম, যার কোনো শেষ নেই। আবিষ্কার করুন, খুঁড়ুন, তার ওপর গড়ুন, আর বের করুন কীভাবে তাকে নিজের জন্য কাজ করাবেন।',
+      needs: '৬৪-বিট Windows 10 (সংস্করণ 1809) বা নতুনতরের জন্য। আগামী সংস্করণগুলোর জন্য লাইসেন্স কী লাগবে।',
+      dlSetup: 'Windows-এর জন্য ডাউনলোড করুন',
+      setupHint: 'ইনস্টলার',
+      dlPortable: 'পোর্টেবল সংস্করণ',
+      portableHint: 'একটিমাত্র ফাইল, ইনস্টল লাগে না, USB স্টিক থেকেও চলে',
+      smartscreen: 'Windows যদি বলে “Windows আপনার PC সুরক্ষিত করেছে”, তাহলে “আরও তথ্য” → “তবুও চালান” ক্লিক করুন: ফাইলগুলো Windows সার্টিফিকেট দিয়ে স্বাক্ষরিত নয়।',
+      srcGithub: 'GitHub-এ সোর্স',
+      srcGitlab: 'GitLab-এ সোর্স',
+      allReleases: 'সব রিলিজ',
+      how: 'যা কিছু দেখেন সবই তোলা, কাটা, খোঁড়া বা ভাঙা যায়। যা ছেড়ে দেন তা ঢাল বেয়ে গড়ায়, নদীতে ভাসে আর হপারে পড়ে আপনার সিন্দুক ভরে।',
+      more: 'এটি একেবারে শুরুর সংস্করণ: যন্ত্র, জিনিস তৈরি, প্রাণী আর একসঙ্গে খেলা পরিকল্পনায় আছে, এখনও তৈরি হয়নি।',
+      appLangs: 'গেমটি গ্যালিসীয় ও ইংরেজিতে।',
+      capView: 'প্রতিটি বিশ্ব একটি সংখ্যা থেকে জন্মায়: একই সিড সব সময় একই ভূমি দেয়',
+      capHouse: 'দেয়াল, ছাদ, দরজা আর বেড়া দিয়ে গড়ুন',
+      capCartoon: 'একই জায়গা কার্টুন রূপে',
+      capField: 'ফসল, যা পাশের ফসলের সঙ্গে সংকরিত হয়'
+    },
+    ur: {
+      pageTitle: 'Siltir — ایک نہ ختم ہونے والی زمین، جسے دریافت کریں، بدلیں اور کام پر لگائیں',
+      tagline: 'ایک نہ ختم ہونے والی زمین، جسے دریافت کریں، بدلیں اور کام پر لگائیں۔',
+      intro: 'ہموار زمین والا سینڈ باکس گیم جو کبھی ختم نہیں ہوتا۔ اسے دریافت کریں، کھودیں، اس پر تعمیر کریں اور جانیں کہ یہ آپ کے لیے کیسے کام کرے۔',
+      needs: '64 بٹ Windows 10 (ورژن 1809) یا اس سے نئے کے لیے۔ آنے والے ورژنوں کے لیے لائسنس کلید درکار ہوگی۔',
+      dlSetup: 'Windows کے لیے ڈاؤن لوڈ کریں',
+      setupHint: 'انسٹالر',
+      dlPortable: 'پورٹیبل ورژن',
+      portableHint: 'ایک ہی فائل، انسٹال کی ضرورت نہیں، USB سے بھی چلتی ہے',
+      smartscreen: 'اگر Windows کہے ”Windows نے آپ کے PC کو محفوظ کیا“ تو ”مزید معلومات“ ← ”پھر بھی چلائیں“ پر کلک کریں: فائلیں Windows سرٹیفکیٹ سے دستخط شدہ نہیں ہیں۔',
+      srcGithub: 'GitHub پر سورس',
+      srcGitlab: 'GitLab پر سورس',
+      allReleases: 'تمام ریلیزز',
+      how: 'جو کچھ نظر آتا ہے اسے توڑا، کاٹا، کھودا یا پھوڑا جا سکتا ہے۔ جو آپ چھوڑتے ہیں وہ ڈھلوان پر لڑھکتا ہے، دریاؤں میں بہتا ہے اور ہاپر میں گر کر آپ کے صندوق بھرتا ہے۔',
+      more: 'یہ بہت ابتدائی ورژن ہے: مشینیں، چیزیں بنانا، جانور اور مل کر کھیلنا منصوبے میں ہیں، ابھی بنے نہیں۔',
+      appLangs: 'گیم گالیشیائی اور انگریزی میں ہے۔',
+      capView: 'ہر دنیا ایک عدد سے اگتی ہے: ایک ہی سیڈ ہمیشہ وہی زمین دیتا ہے',
+      capHouse: 'دیواروں، چھتوں، دروازوں اور باڑوں سے تعمیر کریں',
+      capCartoon: 'وہی جگہ کارٹون انداز میں',
+      capField: 'فصلیں جو اپنے پڑوسیوں سے مخلوط ہوتی ہیں'
+    },
+    fa: {
+      pageTitle: 'Siltir — سرزمینی بی‌پایان برای کاوش، دگرگون کردن و به کار گرفتن',
+      tagline: 'سرزمینی بی‌پایان برای کاوش، دگرگون کردن و به کار گرفتن.',
+      intro: 'یک بازی جهان‌باز با زمینی نرم که هرگز تمام نمی‌شود. آن را کشف کنید، بکَنید، رویش بسازید و راهی بیابید که برایتان کار کند.',
+      needs: 'برای Windows 10 (نسخهٔ 1809) یا جدیدتر، ۶۴ بیتی. نسخه‌های بعدی به کلید مجوز نیاز خواهند داشت.',
+      dlSetup: 'دانلود برای Windows',
+      setupHint: 'نصب‌کننده',
+      dlPortable: 'نسخهٔ قابل‌حمل',
+      portableHint: 'یک فایل، بدون نصب، حتی از روی فلش USB',
+      smartscreen: 'اگر Windows پیام «Windows از رایانهٔ شما محافظت کرد» را نشان داد، روی «اطلاعات بیشتر» ← «در هر صورت اجرا شود» بزنید: فایل‌ها با گواهی Windows امضا نشده‌اند.',
+      srcGithub: 'کد منبع در GitHub',
+      srcGitlab: 'کد منبع در GitLab',
+      allReleases: 'همه نسخه‌ها',
+      how: 'هرچه می‌بینید را می‌توان چید، برید، کَند یا شکست. آنچه رها کنید از سراشیبی می‌غلتد، با رود می‌رود و در قیف‌هایی می‌افتد که صندوق‌هایتان را پر می‌کنند.',
+      more: 'این نسخه‌ای بسیار ابتدایی است: ماشین‌ها، ساخت اشیا، حیوانات و بازی گروهی در برنامه‌اند، اما هنوز ساخته نشده‌اند.',
+      appLangs: 'بازی به زبان‌های گالیسیایی و انگلیسی است.',
+      capView: 'هر دنیا از یک عدد می‌روید: دانهٔ یکسان همیشه همان سرزمین را می‌دهد',
+      capHouse: 'با دیوار، سقف، در و حصار بسازید',
+      capCartoon: 'همان جا با ظاهر کارتونی',
+      capField: 'محصولاتی که با همسایه‌هایشان پیوند می‌خورند'
+    },
+    tr: {
+      pageTitle: 'Siltir — keşfedilecek, biçimlendirilecek ve çalıştırılacak uçsuz bucaksız bir toprak',
+      tagline: 'Keşfedilecek, biçimlendirilecek ve çalıştırılacak uçsuz bucaksız bir toprak.',
+      intro: 'Hiç bitmeyen, yumuşak hatlı arazisiyle bir sandbox oyunu. Keşfet, kaz, üzerine inşa et ve onu kendin için nasıl çalıştıracağını bul.',
+      needs: '64 bit Windows 10 (sürüm 1809) veya daha yenisi için. Gelecek sürümler için lisans anahtarı gerekecek.',
+      dlSetup: 'Windows için indir',
+      setupHint: 'Yükleyici',
+      dlPortable: 'Taşınabilir sürüm',
+      portableHint: 'Tek dosya, kurulum yok, USB bellekten bile çalışır',
+      smartscreen: 'Windows “Windows bilgisayarınızı korudu” derse “Ek bilgi” → “Yine de çalıştır”a tıkla: dosyalar bir Windows sertifikasıyla imzalanmamıştır.',
+      srcGithub: 'GitHub’da kaynak kod',
+      srcGitlab: 'GitLab’da kaynak kod',
+      allReleases: 'Tüm sürümler',
+      how: 'Gördüğün her şey toplanabilir, kesilebilir, kazılabilir ya da kırılabilir. Bıraktıkların yokuş aşağı yuvarlanır, nehirlerde sürüklenir ve sandıklarını dolduran hunilere düşer.',
+      more: 'Bu çok erken bir sürüm: makineler, eşya yapımı, hayvanlar ve birlikte oynama planlanıyor, henüz yapılmadı.',
+      appLangs: 'Oyun Galiçyaca ve İngilizcedir.',
+      capView: 'Her dünya bir sayıdan doğar: aynı tohum her zaman aynı toprağı verir',
+      capHouse: 'Duvar, çatı, kapı ve çitlerle inşa et',
+      capCartoon: 'Aynı yer, çizgi film görünümünde',
+      capField: 'Komşularıyla melezlenen ekinler'
+    },
+    vi: {
+      pageTitle: 'Siltir — vùng đất vô tận để khám phá, định hình và bắt nó làm việc',
+      tagline: 'Vùng đất vô tận để khám phá, định hình và bắt nó làm việc.',
+      intro: 'Trò chơi sandbox với địa hình mượt mà kéo dài mãi mãi. Hãy khám phá, đào bới, xây dựng trên đó và tìm cách để nó làm việc cho bạn.',
+      needs: 'Dành cho Windows 10 (phiên bản 1809) trở lên, 64-bit. Các phiên bản sắp tới sẽ cần khóa bản quyền.',
+      dlSetup: 'Tải về cho Windows',
+      setupHint: 'Trình cài đặt',
+      dlPortable: 'Bản di động',
+      portableHint: 'Một tệp duy nhất, không cần cài đặt, chạy được cả từ USB',
+      smartscreen: 'Nếu Windows báo “Windows đã bảo vệ PC của bạn”, hãy nhấn “Thông tin thêm” → “Vẫn chạy”: các tệp không được ký bằng chứng chỉ Windows.',
+      srcGithub: 'Mã nguồn trên GitHub',
+      srcGitlab: 'Mã nguồn trên GitLab',
+      allReleases: 'Tất cả phiên bản',
+      how: 'Mọi thứ bạn thấy đều có thể hái, cắt, đào hoặc đập vỡ. Những gì bạn thả ra sẽ lăn xuống dốc, trôi theo sông và rơi vào phễu để làm đầy rương của bạn.',
+      more: 'Đây là phiên bản rất sớm: máy móc, chế tạo, động vật và chơi cùng nhau đã có trong kế hoạch nhưng chưa làm xong.',
+      appLangs: 'Trò chơi có tiếng Galicia và tiếng Anh.',
+      capView: 'Mỗi thế giới sinh ra từ một con số: cùng một hạt giống luôn cho cùng một vùng đất',
+      capHouse: 'Xây bằng tường, mái, cửa và hàng rào',
+      capCartoon: 'Cùng một nơi theo phong cách hoạt hình',
+      capField: 'Cây trồng lai với những cây bên cạnh'
+    },
+    id: {
+      pageTitle: 'Siltir — tanah tanpa batas untuk dijelajahi, dibentuk ulang, dan dibuat bekerja',
+      tagline: 'Tanah tanpa batas untuk dijelajahi, dibentuk ulang, dan dibuat bekerja.',
+      intro: 'Gim sandbox dengan medan halus yang tak pernah habis. Temukan, gali, bangun di atasnya, dan cari cara agar ia bekerja untukmu.',
+      needs: 'Untuk Windows 10 (versi 1809) atau lebih baru, 64-bit. Versi-versi berikutnya akan memerlukan kunci lisensi.',
+      dlSetup: 'Unduh untuk Windows',
+      setupHint: 'Penginstal',
+      dlPortable: 'Versi portabel',
+      portableHint: 'Satu berkas, tanpa instalasi, bisa dijalankan dari flashdisk',
+      smartscreen: 'Jika Windows menampilkan “Windows melindungi PC Anda”, klik “Info selengkapnya” → “Tetap jalankan”: berkasnya tidak ditandatangani dengan sertifikat Windows.',
+      srcGithub: 'Kode sumber di GitHub',
+      srcGitlab: 'Kode sumber di GitLab',
+      allReleases: 'Semua rilis',
+      how: 'Semua yang kamu lihat bisa dipetik, dipotong, digali, atau dipecahkan. Yang kamu lepaskan menggelinding menuruni bukit, hanyut di sungai, dan jatuh ke corong yang mengisi petimu.',
+      more: 'Ini versi yang masih sangat awal: mesin, pembuatan barang, hewan, dan bermain bersama sudah direncanakan, tetapi belum dibuat.',
+      appLangs: 'Gimnya tersedia dalam bahasa Galisia dan Inggris.',
+      capView: 'Setiap dunia tumbuh dari sebuah angka: benih yang sama selalu memberi tanah yang sama',
+      capHouse: 'Bangun dengan dinding, atap, pintu, dan pagar',
+      capCartoon: 'Tempat yang sama dengan tampilan kartun',
+      capField: 'Tanaman yang kawin silang dengan tetangganya'
+    },
+    th: {
+      pageTitle: 'Siltir — ผืนดินไร้ที่สิ้นสุดให้สำรวจ ปรับแต่ง และใช้งาน',
+      tagline: 'ผืนดินไร้ที่สิ้นสุดให้สำรวจ ปรับแต่ง และใช้งาน',
+      intro: 'เกมแซนด์บ็อกซ์ที่มีภูมิประเทศเรียบลื่นไม่มีวันจบ ออกสำรวจ ขุด สร้าง แล้วค้นหาวิธีให้มันทำงานเพื่อคุณ',
+      needs: 'สำหรับ Windows 10 (เวอร์ชัน 1809) ขึ้นไป แบบ 64 บิต เวอร์ชันต่อ ๆ ไปจะต้องใช้คีย์ใบอนุญาต',
+      dlSetup: 'ดาวน์โหลดสำหรับ Windows',
+      setupHint: 'ตัวติดตั้ง',
+      dlPortable: 'เวอร์ชันพกพา',
+      portableHint: 'ไฟล์เดียว ไม่ต้องติดตั้ง รันจาก USB ได้',
+      smartscreen: 'หาก Windows แสดง “Windows ปกป้องพีซีของคุณ” ให้คลิก “ข้อมูลเพิ่มเติม” → “เรียกใช้ต่อไป” เพราะไฟล์ไม่ได้ลงนามด้วยใบรับรองของ Windows',
+      srcGithub: 'ซอร์สโค้ดบน GitHub',
+      srcGitlab: 'ซอร์สโค้ดบน GitLab',
+      allReleases: 'ทุกเวอร์ชัน',
+      how: 'ทุกสิ่งที่เห็นเก็บ ตัด ขุด หรือทุบได้ สิ่งที่คุณปล่อยจะกลิ้งลงเนิน ลอยไปตามแม่น้ำ และตกลงในกรวยที่เติมหีบของคุณ',
+      more: 'นี่เป็นเวอร์ชันแรกเริ่มมาก เครื่องจักร การประดิษฐ์ สัตว์ และการเล่นด้วยกันอยู่ในแผน แต่ยังไม่ได้สร้าง',
+      appLangs: 'เกมมีภาษากาลิเซียและภาษาอังกฤษ',
+      capView: 'ทุกโลกเติบโตจากตัวเลข ซีดเดียวกันให้ผืนดินเดียวกันเสมอ',
+      capHouse: 'สร้างด้วยกำแพง หลังคา ประตู และรั้ว',
+      capCartoon: 'สถานที่เดียวกันในสไตล์การ์ตูน',
+      capField: 'พืชที่ผสมข้ามกับต้นข้างเคียง'
+    },
+    sw: {
+      pageTitle: 'Siltir — ardhi isiyo na mwisho ya kuchunguza, kuunda upya na kuifanya ifanye kazi',
+      tagline: 'Ardhi isiyo na mwisho ya kuchunguza, kuunda upya na kuifanya ifanye kazi.',
+      intro: 'Mchezo wa sandbox wenye ardhi laini isiyoisha kamwe. Igundue, ichimbe, jenga juu yake na utafute jinsi ya kuifanya ikufanyie kazi.',
+      needs: 'Kwa Windows 10 (toleo la 1809) au jipya zaidi, biti 64. Matoleo yajayo yatahitaji ufunguo wa leseni.',
+      dlSetup: 'Pakua kwa Windows',
+      setupHint: 'Kisakinishi',
+      dlPortable: 'Toleo linalobebeka',
+      portableHint: 'Faili moja, bila kusakinisha, hata kutoka kwenye USB',
+      smartscreen: 'Windows ikisema “Windows protected your PC”, bofya “More info” → “Run anyway”: faili hazijatiwa saini kwa cheti cha Windows.',
+      srcGithub: 'Msimbo kwenye GitHub',
+      srcGitlab: 'Msimbo kwenye GitLab',
+      allReleases: 'Matoleo yote',
+      how: 'Kila unachokiona kinaweza kuchumwa, kukatwa, kuchimbwa au kuvunjwa. Unachoachilia hubingirika mteremkoni, huelea mitoni na kuangukia kwenye faneli zinazojaza masanduku yako.',
+      more: 'Hili ni toleo la mapema sana: mashine, utengenezaji wa vitu, wanyama na kucheza pamoja vimepangwa, lakini bado havijajengwa.',
+      appLangs: 'Mchezo uko kwa Kigalisia na Kiingereza.',
+      capView: 'Kila dunia huota kutoka kwa namba: mbegu ileile hutoa ardhi ileile daima',
+      capHouse: 'Jenga kwa kuta, mapaa, milango na nyua',
+      capCartoon: 'Mahali palepale kwa mwonekano wa katuni',
+      capField: 'Mazao yanayochanganyika na majirani zao'
+    },
+    te: {
+      pageTitle: 'Siltir — అన్వేషించడానికి, మలచడానికి, పనిచేయించడానికి అంతులేని భూమి',
+      tagline: 'అన్వేషించడానికి, మలచడానికి, పనిచేయించడానికి అంతులేని భూమి.',
+      intro: 'ఎప్పటికీ ముగియని నునుపైన భూమితో కూడిన శాండ్‌బాక్స్ గేమ్. దాన్ని కనుగొనండి, తవ్వండి, దానిపై నిర్మించండి, అది మీ కోసం ఎలా పనిచేయాలో తెలుసుకోండి.',
+      needs: '64-బిట్ Windows 10 (వెర్షన్ 1809) లేదా కొత్తదాని కోసం. రాబోయే వెర్షన్‌లకు లైసెన్స్ కీ అవసరం అవుతుంది.',
+      dlSetup: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
+      setupHint: 'ఇన్‌స్టాలర్',
+      dlPortable: 'పోర్టబుల్ వెర్షన్',
+      portableHint: 'ఒకే ఫైల్, ఇన్‌స్టాల్ అవసరం లేదు, USB నుండి కూడా నడుస్తుంది',
+      smartscreen: 'Windows “Windows మీ PCని రక్షించింది” అని చూపిస్తే, “మరింత సమాచారం” → “అయినా రన్ చేయి” క్లిక్ చేయండి: ఫైళ్లు Windows సర్టిఫికేట్‌తో సంతకం చేయబడలేదు.',
+      srcGithub: 'GitHub లో సోర్స్',
+      srcGitlab: 'GitLab లో సోర్స్',
+      allReleases: 'అన్ని విడుదలలు',
+      how: 'మీకు కనిపించే ప్రతిదాన్నీ కోయవచ్చు, నరకవచ్చు, తవ్వవచ్చు లేదా పగలగొట్టవచ్చు. మీరు వదిలినవి వాలులో దొర్లి, నదుల్లో తేలి, మీ పెట్టెలను నింపే గరాటుల్లో పడతాయి.',
+      more: 'ఇది చాలా తొలి వెర్షన్: యంత్రాలు, వస్తువుల తయారీ, జంతువులు, కలిసి ఆడటం ప్రణాళికలో ఉన్నాయి, ఇంకా నిర్మించలేదు.',
+      appLangs: 'గేమ్ గలీషియన్, ఇంగ్లీష్ భాషల్లో ఉంది.',
+      capView: 'ప్రతి ప్రపంచం ఒక సంఖ్య నుండి పెరుగుతుంది: ఒకే సీడ్ ఎప్పుడూ ఒకే భూమిని ఇస్తుంది',
+      capHouse: 'గోడలు, పైకప్పులు, తలుపులు, కంచెలతో నిర్మించండి',
+      capCartoon: 'అదే చోటు కార్టూన్ రూపంలో',
+      capField: 'పక్క మొక్కలతో సంకరమయ్యే పంటలు'
+    },
+    ta: {
+      pageTitle: 'Siltir — ஆராயவும், மாற்றியமைக்கவும், வேலை செய்ய வைக்கவும் முடிவில்லா நிலம்',
+      tagline: 'ஆராயவும், மாற்றியமைக்கவும், வேலை செய்ய வைக்கவும் முடிவில்லா நிலம்.',
+      intro: 'என்றும் முடியாத, மென்மையான நிலப்பரப்புடன் கூடிய சாண்ட்பாக்ஸ் விளையாட்டு. கண்டறியுங்கள், தோண்டுங்கள், அதன் மேல் கட்டுங்கள், அது உங்களுக்காக வேலை செய்யும் வழியைக் கண்டுபிடியுங்கள்.',
+      needs: '64-பிட் Windows 10 (பதிப்பு 1809) அல்லது புதியதற்கு. வரவிருக்கும் பதிப்புகளுக்கு உரிம விசை தேவைப்படும்.',
+      dlSetup: 'Windows-க்கு பதிவிறக்கு',
+      setupHint: 'நிறுவி',
+      dlPortable: 'கையடக்கப் பதிப்பு',
+      portableHint: 'ஒரே கோப்பு, நிறுவத் தேவையில்லை, USB-இலிருந்தும் இயங்கும்',
+      smartscreen: 'Windows “Windows உங்கள் கணினியைப் பாதுகாத்தது” என்று காட்டினால், “மேலும் தகவல்” → “எப்படியும் இயக்கு” என்பதைக் கிளிக் செய்யவும்: கோப்புகள் Windows சான்றிதழால் கையொப்பமிடப்படவில்லை.',
+      srcGithub: 'GitHub-இல் மூலக் குறியீடு',
+      srcGitlab: 'GitLab-இல் மூலக் குறியீடு',
+      allReleases: 'அனைத்து வெளியீடுகள்',
+      how: 'நீங்கள் காணும் அனைத்தையும் பறிக்கலாம், வெட்டலாம், தோண்டலாம் அல்லது உடைக்கலாம். நீங்கள் விடுபவை சரிவில் உருண்டு, ஆறுகளில் மிதந்து, உங்கள் பெட்டிகளை நிரப்பும் புனல்களில் விழுகின்றன.',
+      more: 'இது மிக ஆரம்பப் பதிப்பு: இயந்திரங்கள், பொருள் தயாரிப்பு, விலங்குகள், சேர்ந்து விளையாடுதல் ஆகியவை திட்டத்தில் உள்ளன, இன்னும் உருவாக்கப்படவில்லை.',
+      appLangs: 'விளையாட்டு காலிசியன் மற்றும் ஆங்கிலத்தில் உள்ளது.',
+      capView: 'ஒவ்வொரு உலகமும் ஓர் எண்ணிலிருந்து வளர்கிறது: ஒரே விதை எப்போதும் ஒரே நிலத்தைத் தரும்',
+      capHouse: 'சுவர்கள், கூரைகள், கதவுகள், வேலிகளால் கட்டுங்கள்',
+      capCartoon: 'அதே இடம் கார்ட்டூன் தோற்றத்தில்',
+      capField: 'அருகிலுள்ளவற்றுடன் கலப்பினமாகும் பயிர்கள்'
+    },
+    pa: {
+      pageTitle: 'Siltir — ਇੱਕ ਬੇਅੰਤ ਧਰਤੀ, ਜਿਸ ਨੂੰ ਖੋਜੋ, ਬਦਲੋ ਅਤੇ ਕੰਮ ’ਤੇ ਲਾਓ',
+      tagline: 'ਇੱਕ ਬੇਅੰਤ ਧਰਤੀ, ਜਿਸ ਨੂੰ ਖੋਜੋ, ਬਦਲੋ ਅਤੇ ਕੰਮ ’ਤੇ ਲਾਓ।',
+      intro: 'ਪੱਧਰੀ-ਮੁਲਾਇਮ ਧਰਤੀ ਵਾਲੀ ਇੱਕ ਸੈਂਡਬਾਕਸ ਗੇਮ ਜੋ ਕਦੇ ਖ਼ਤਮ ਨਹੀਂ ਹੁੰਦੀ। ਇਸ ਨੂੰ ਲੱਭੋ, ਪੁੱਟੋ, ਇਸ ’ਤੇ ਉਸਾਰੋ, ਅਤੇ ਪਤਾ ਲਾਓ ਕਿ ਇਹ ਤੁਹਾਡੇ ਲਈ ਕਿਵੇਂ ਕੰਮ ਕਰੇ।',
+      needs: '64-ਬਿਟ Windows 10 (ਵਰਜਨ 1809) ਜਾਂ ਨਵੇਂ ਲਈ। ਆਉਣ ਵਾਲੇ ਵਰਜਨਾਂ ਲਈ ਲਾਇਸੈਂਸ ਕੁੰਜੀ ਲੋੜੀਂਦੀ ਹੋਵੇਗੀ।',
+      dlSetup: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
+      setupHint: 'ਇੰਸਟਾਲਰ',
+      dlPortable: 'ਪੋਰਟੇਬਲ ਵਰਜਨ',
+      portableHint: 'ਇੱਕੋ ਫ਼ਾਈਲ, ਇੰਸਟਾਲ ਦੀ ਲੋੜ ਨਹੀਂ, USB ਤੋਂ ਵੀ ਚੱਲਦੀ ਹੈ',
+      smartscreen: 'ਜੇ Windows ਕਹੇ “Windows ਨੇ ਤੁਹਾਡੇ PC ਦੀ ਰੱਖਿਆ ਕੀਤੀ”, ਤਾਂ “ਹੋਰ ਜਾਣਕਾਰੀ” → “ਫਿਰ ਵੀ ਚਲਾਓ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ: ਫ਼ਾਈਲਾਂ Windows ਸਰਟੀਫ਼ਿਕੇਟ ਨਾਲ ਦਸਤਖ਼ਤ ਨਹੀਂ ਹਨ।',
+      srcGithub: 'GitHub ਉੱਤੇ ਸੋਰਸ',
+      srcGitlab: 'GitLab ਉੱਤੇ ਸੋਰਸ',
+      allReleases: 'ਸਾਰੀਆਂ ਰਿਲੀਜ਼ਾਂ',
+      how: 'ਜੋ ਕੁਝ ਦਿਸਦਾ ਹੈ ਉਸ ਨੂੰ ਤੋੜਿਆ, ਕੱਟਿਆ, ਪੁੱਟਿਆ ਜਾਂ ਭੰਨਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਜੋ ਤੁਸੀਂ ਛੱਡਦੇ ਹੋ ਉਹ ਢਲਾਣ ਤੋਂ ਰੁੜ੍ਹਦਾ ਹੈ, ਦਰਿਆਵਾਂ ਵਿੱਚ ਤਰਦਾ ਹੈ ਅਤੇ ਹੌਪਰਾਂ ਵਿੱਚ ਡਿੱਗ ਕੇ ਤੁਹਾਡੇ ਸੰਦੂਕ ਭਰਦਾ ਹੈ।',
+      more: 'ਇਹ ਬਹੁਤ ਸ਼ੁਰੂਆਤੀ ਵਰਜਨ ਹੈ: ਮਸ਼ੀਨਾਂ, ਚੀਜ਼ਾਂ ਬਣਾਉਣਾ, ਜਾਨਵਰ ਅਤੇ ਰਲ ਕੇ ਖੇਡਣਾ ਯੋਜਨਾ ਵਿੱਚ ਹਨ, ਅਜੇ ਬਣੇ ਨਹੀਂ।',
+      appLangs: 'ਗੇਮ ਗੈਲੀਸ਼ੀਅਨ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ।',
+      capView: 'ਹਰ ਦੁਨੀਆ ਇੱਕ ਅੰਕ ਤੋਂ ਉੱਗਦੀ ਹੈ: ਇੱਕੋ ਸੀਡ ਹਮੇਸ਼ਾ ਉਹੀ ਧਰਤੀ ਦਿੰਦਾ ਹੈ',
+      capHouse: 'ਕੰਧਾਂ, ਛੱਤਾਂ, ਦਰਵਾਜ਼ਿਆਂ ਅਤੇ ਵਾੜਾਂ ਨਾਲ ਉਸਾਰੋ',
+      capCartoon: 'ਉਹੀ ਥਾਂ ਕਾਰਟੂਨ ਰੂਪ ਵਿੱਚ',
+      capField: 'ਫ਼ਸਲਾਂ ਜੋ ਆਪਣੇ ਗੁਆਂਢੀਆਂ ਨਾਲ ਮਿਲ ਕੇ ਨਵੀਂ ਕਿਸਮ ਬਣਾਉਂਦੀਆਂ ਹਨ'
+    }
+  };
+
+  function applyTexts() {
+    document.title = t('pageTitle');
+    document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
+    var ids = {
+      'page-tagline': 'tagline', 'page-intro': 'intro', 'how-text': 'how',
+      'more-text': 'more', 'app-langs': 'appLangs', 'cap-view': 'capView', 'cap-house': 'capHouse', 'cap-cartoon': 'capCartoon', 'cap-field': 'capField',
+      'dl-setup-label': 'dlSetup', 'dl-setup-hint': 'setupHint', 'dl-portable-label': 'dlPortable',
+      'dl-portable-hint': 'portableHint', 'needs-text': 'needs', 'smartscreen': 'smartscreen',
+      'src-github': 'srcGithub', 'src-gitlab': 'srcGitlab', 'all-releases': 'allReleases'
+    };
+    Object.keys(ids).forEach(function (id) {
+      document.getElementById(id).textContent = t(ids[id]);
+    });
+  }
+
+  var page = BrerenCommon.createPage(STRINGS, {
+    applyTexts: applyTexts
+  });
+  var t = page.t;
+  page.start();
+  BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
+})();
+</script>
+</body>
+</html>

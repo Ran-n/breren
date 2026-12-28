@@ -75,3 +75,19 @@ name = "Get started"
   description = "Keeps track of your films, series and books — what you’re on, what comes next and what you thought of it. Android and Windows, pre-release."
   icon = "icons/renar.svg"
   color = "#3f6c5f"
+
+  [[categories.items]]
+  id = "bromar"
+  name = "Bromar"
+  url = "https://breren.com/bromar/"
+  description = "A strategy game on the map of the real world. Everyone gives orders in secret, and then all of them happen at once."
+  icon = "icons/bromar.png"
+  color = "#5a2fb0"
+
+  [[categories.items]]
+  id = "siltir"
+  name = "Siltir"
+  url = "https://breren.com/siltir/"
+  description = "A sandbox with smooth land that goes on for ever. Discover it, dig it, build on it, and find out how to make it work for you."
+  icon = "icons/siltir.svg"
+  color = "#24473f"

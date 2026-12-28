@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/11 11:25:52.068407
-+ Revised: 	2026/12/24 16:34:16.275236
++ Revised: 	2026/12/28 12:04:00.290056
 -->
 
 # TODO
@@ -12,14 +12,15 @@ says otherwise. Ideas not planned yet live in `BACKLOG.md` (created with the fir
 
 | To do | Backlog |
 |:-----:|:-------:|
-| **2** | **0** |
+| **3** | **0** |
 
-Next item number: 5
+Next item number: 6
 
 ## Index
 
 - [2. Audit the whole history for leaked secrets and personal data](#2-audit-the-whole-history-for-leaked-secrets-and-personal-data)
 - [3. Check the project against the global standards and file the gaps](#3-check-the-project-against-the-global-standards-and-file-the-gaps)
+- [5. Give Bromar and Siltir their licence key buttons](#5-give-bromar-and-siltir-their-licence-key-buttons)
 
 ## Adding an item
 
@@ -286,3 +287,38 @@ audits and files; the filed items do the work.
 - [ ] The test suite's coverage figure is noted.
 - [ ] The user has the list of gaps and item numbers.
 
+---
+
+## 5. Give Bromar and Siltir their licence key buttons
+
+**Why:** the published Bromar 0.1.0 and Siltir 0.1.1 open without a key, so their pages say "Coming versions will need
+a licence key" and have no key button; on 2026-12-28 `clavren.breren.com/apply?product=bromar` and `?product=siltir`
+answered "This product isn't available". The download buttons follow the newest release by themselves, so the text is
+wrong as soon as a licensed version is out.
+**Goal:** each page says that the game needs a licence key and has the "Get a licence key" button, as Reixa's does.
+
+### Behaviour
+- Do each game when its licensed version is the latest GitHub release and its key page on Clavren opens a form. They
+  may be ready at different times.
+- The pages never call the games free. Mention the trial only if the released version has it.
+
+### Out of scope
+- The game repositories and Clavren.
+
+### Implementation
+1. `public/<game>/index.html`: copy the `<a id="get-key">` block of `public/reixa/index.html` after `dl-portable`, with
+   `data-product` and `href` set to the game's code (`bromar`, `siltir`).
+2. Same file, `needs` in all 25 languages: replace the sentence about coming versions with Reixa's one about the key.
+3. Retake the screenshots if the game looks different (README, "Keeping an app's tile and page current").
+
+### Tests
+- None automated: follow "Checking a Change" in `CONTRIBUTING.md`.
+
+### Docs
+- `README.md`: the versions the screenshots show, if retaken. Changelog: "Added a "Get a licence key" button to the
+  <game> page, which now says that the game needs a key."
+
+### Done when
+- [ ] The button opens the game's form on Clavren in Galician, English and Spanish.
+- [ ] No language still says that coming versions will need a key.
+- [ ] Both download buttons lead to the licensed version's files.

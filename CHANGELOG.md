@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/24 16:34:16.225775
++ Revised: 	2026/12/28 12:04:00.260159
 -->
 
 # Changelog
@@ -33,6 +33,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   buttons resolved to the latest release, a pre-release note, what the app
   needs, the Play Protect and SmartScreen warnings, source links and four
   screenshots, translated for every supported locale.
+
+- Added Bromar and Siltir portal tiles and download pages at
+  `breren.com/bromar/` ([public/bromar/index.html](public/bromar/index.html))
+  and `breren.com/siltir/` ([public/siltir/index.html](public/siltir/index.html)):
+  Windows installer and portable buttons resolved to the latest release, how
+  each game plays, a note that coming versions will need a licence key, the
+  SmartScreen warning, source links and light/dark screenshots, translated for
+  every supported locale.
 
 - Added a "Get a licence key" button to the avalio lite and Reixa pages, in
   every supported locale: it opens the app's own page on Clavren, where a key

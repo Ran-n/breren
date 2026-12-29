@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 18:58:44.802628
++ Revised: 	2026/12/29 19:00:51.382944
 -->
 
 # Breren
@@ -151,8 +151,14 @@ shows within about five minutes, which is how long GitHub keeps the file
 cached. `[Unreleased]` is left out, and the notes stay in the language of
 the changelog (English).
 
-"All releases" on an app's own page (`breren.com/<app>/`) leads here. The link
-to GitHub under the list is for downloading older versions.
+"All releases" on an app's own page (`breren.com/<app>/`) leads here.
+
+Each version also has its own downloads, read from the list of releases on GitHub's
+API, or GitLab's. `describeFile` and `chooseDownloads` in `releases.js` tell what each file is
+by words in its name (`setup`, `portable`, `windows`, `.apk`, ...), leaving out
+checksums, signatures, web builds and developer packages: check the page when
+an app renames its files. A version that published no files shows none. If
+neither list answers, a link to GitHub appears under the notes.
 
 `<app>` is the app's public name. It differs from the repository's for
 Renar (renar-frontend), Renar server (`renar-server`, renar-backend), Kartres

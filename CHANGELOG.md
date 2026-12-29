@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 18:58:44.845203
++ Revised: 	2026/12/29 19:00:51.426529
 -->
 
 # Changelog
@@ -59,8 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Changed "All releases" on the timtapper, avalio lite, Burnwarden, Deizar,
   Reixa, Renar, Bromar and Siltir pages to lead to the app's own release-notes
-  page instead of GitHub. A link under the notes still leads there, for older
-  downloads.
+  page instead of GitHub. There, every version has its own downloads: Windows
+  installer and portable, Android, macOS and Linux, whichever it published.
 
 - Changed the "Get a licence key" button of the avalio lite and Reixa pages to
   a link on the words "licence key", in the sentence that says one is needed.

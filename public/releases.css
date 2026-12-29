@@ -1,0 +1,86 @@
+/*
+ * The release-notes pages (breren.com/<app>/releases/), on top of common.css.
+ */
+.app-link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.app-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+a.app-link:hover h1 { color: var(--accent); }
+.app-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.6rem;
+}
+.notes-english,
+.notes-status {
+  max-width: 44rem;
+  margin: 0.6rem auto 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+.notes-status { margin-bottom: 1.25rem; font-size: 0.95rem; }
+.notes-status a { color: var(--accent); }
+
+.versions { max-width: 44rem; margin: 0 auto; }
+.version {
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  scroll-margin-top: 1rem;
+}
+.version summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 10px;
+}
+.version summary::-webkit-details-marker { display: none; }
+.version summary::after {
+  content: "▾";
+  color: var(--fg-muted);
+  transition: transform 0.15s ease;
+}
+.version[open] summary::after { transform: rotate(180deg); }
+.version summary:hover h2 { color: var(--accent); }
+.version summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.version h2 { margin: 0; font-size: 1.15rem; }
+.version time {
+  margin-inline-start: auto;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+.version-notes {
+  padding: 0 1.1rem 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.version-notes h3 { margin: 1.1rem 0 0.4rem; font-size: 0.95rem; color: var(--accent); }
+.version-notes h3:first-child { margin-top: 0; }
+.version-notes p { margin: 0 0 0.6rem; }
+.version-notes ul { margin: 0; padding-inline-start: 1.2rem; }
+.version-notes li { margin-bottom: 0.4rem; }
+.version-notes li ul { margin-top: 0.4rem; }
+.version-notes a { color: var(--accent); }
+.version-notes code {
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  background: var(--bg);
+  font-family: ui-monospace, Consolas, "Cascadia Mono", Menlo, monospace;
+  font-size: 0.88em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .version summary::after { transition: none; }
+}
+@media (max-width: 560px) {
+  main { padding: 5rem 1rem 4rem; }
+}

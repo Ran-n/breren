@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/28 12:04:00.229774
++ Revised: 	2026/12/29 17:28:12.707452
 -->
 
 # Breren
@@ -22,6 +22,7 @@ other file needs to change.
 
 Everything actually served at breren.com lives under
 [public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`, `reixa/`, `renar/`, `bromar/`, `siltir/`,
+`clavren/` and `clavren-admin/` (release notes only), `releases.js`/`releases.css`,
 `common.css`/`common.js`, `icons/`. Repo-only files (this README,
 `CHANGELOG.md`, `docs/`, the license text, ...) stay at the top level.
 Pushes to `main` publish `public/` on GitHub:
@@ -77,6 +78,7 @@ them with the app's repo:
 | `icons/reixa.svg`, `icons/reixa-animated.svg` | reixa `assets/logo.svg`, `assets/logo-animated.svg` (the page shows the animated one) |
 | `icons/renar.svg` | renar-frontend `assets/renar-mark.svg`, with the app icon's ground behind it (`#17191a` dark, `#ffffff` light, as in its `branding-tools/gen_logo.py`): the bare mark takes the tile's tint |
 | `icons/bromar.png` | bromar `assets/brand/bromar-256.png` (its SVG is 280 KB, too heavy for the portal) |
+| `icons/clavren.svg` | clavren `docs/img/clavren-logo.svg` (Clavren Admin has the same one) |
 | `icons/siltir.svg` | siltir `assets/brand/siltir.svg` |
 | `timtapper/screenshots/` | timtapper `tests/rendered_rust/baselines/android/`: same names, except that the `picker-*` pair comes from `picker-*-narrow.png` |
 | `burnwarden/screenshots/` | burnwarden `crates/tools/ui-tests/baselines/`: `<name>-light-normal.png` and `<name>-dark-normal.png` as `<name>-light.png` and `<name>-dark.png` |
@@ -123,6 +125,27 @@ smaller to 1440×810 WebP. They show 0.1.0 and 0.1.1.
   300, `tilt` -4), `house` (`hour` 10, `house`, `tilt` -10), `cartoon` (the same
   with `"look": "cartoon"`) and `field` (`hour` 9, `at` [-30, 0], `field`,
   `tilt` -18).
+
+## Release notes
+
+`breren.com/<app>/releases/` shows every released version of an app, and
+`breren.com/<app>/releases/#vX.Y.Z` opens one of them. The apps link there from
+their About and updater screens, so these addresses must keep working. Before
+the `#`, `?lang=gl` and `?theme=dark` open the page in the app's own language
+and theme.
+
+The pages hold no notes: [public/releases.js](public/releases.js) reads the
+`CHANGELOG.md` on the default branch of the app's public repository when the page
+opens, from GitHub, or from GitLab if GitHub doesn't answer. A new release
+shows within about five minutes, which is how long GitHub keeps the file
+cached. `[Unreleased]` is left out, and the notes stay in the language of
+the changelog (English).
+
+To add an app, copy `public/reixa/releases/index.html` to
+`public/<app>/releases/index.html` and change the title, the icon, the name,
+the link to the app's own page, and `data-repo` and `data-app` in `<body>`.
+Its repository must be public on both forges and its changelog must follow
+Keep a Changelog. A private repository gets no page.
 
 ## Page conventions
 

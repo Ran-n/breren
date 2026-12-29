@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/28 12:04:00.260159
++ Revised: 	2026/12/29 17:28:12.758203
 -->
 
 # Changelog
@@ -45,6 +45,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a "Get a licence key" button to the avalio lite and Reixa pages, in
   every supported locale: it opens the app's own page on Clavren, where a key
   is requested. The label and the address live once, in `common.js`.
+
+- Added release-notes pages at `breren.com/<app>/releases/`, with
+  `#vX.Y.Z` for one version, for timtapper, avalio lite, Burnwarden, Deizar,
+  Reixa, Renar, Bromar, Siltir, Clavren and Clavren Admin. They read each app's public
+  changelog when they open ([public/releases.js](public/releases.js)), so a
+  new release shows by itself; translated for every supported locale, except
+  the notes themselves.
 
 ### Fixed
 

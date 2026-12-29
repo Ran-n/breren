@@ -19,7 +19,6 @@
 <meta name="description" content="Bromar: conquer the world with plans, treaties and betrayal. A Windows strategy game on the map of the real world, where everyone gives orders in secret.">
 <link rel="icon" type="image/png" href="../icons/bromar.png">
 <link rel="stylesheet" href="../common.css">
-<link rel="stylesheet" href="../releases.css?v=2">
 <style>
   .app-icon {
     display: block;
@@ -95,6 +94,14 @@
   }
   .notes p { margin: 0; }
   .notes p + p { margin-top: 0.5rem; }
+  .version-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin: 0 0 1.4rem;
+  }
+  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
+  .version-note a:hover { color: var(--accent); }
   .shots {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
@@ -126,7 +133,7 @@
   }
 </style>
 </head>
-<body data-repo="Ran-n/bromar">
+<body>
 <main>
   <a class="brand-home" id="brand-home" href="../"></a>
   <div class="toolbar">
@@ -178,14 +185,9 @@
       <span id="src-gitlab"></span>
     </a>
   </div>
-  <details class="release-list" id="release-list">
-    <summary><span id="all-releases"></span><span id="version-tag"></span></summary>
-    <p class="notes-english" id="notes-english" hidden></p>
-    <p class="notes-status" id="notes-status" role="status"></p>
-    <div class="versions" id="versions"></div>
-    <a class="notes-forge" id="notes-forge" href="https://github.com/Ran-n/bromar/releases" target="_blank" rel="noopener" hidden></a>
-    <noscript><a class="notes-forge" href="https://github.com/Ran-n/bromar/releases">GitHub</a></noscript>
-  </details>
+  <p class="version-note">
+    <a href="releases/" id="all-releases"></a><span id="version-tag"></span>
+  </p>
 
   <section class="shots">
     <figure>
@@ -749,6 +751,5 @@
   BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
 })();
 </script>
-<script src="../releases.js?v=2"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 18:46:14.379635
++ Revised: 	2026/12/29 18:51:47.045058
 -->
 
 # Breren
@@ -148,10 +148,8 @@ shows within about five minutes, which is how long GitHub keeps the file
 cached. `[Unreleased]` is left out, and the notes stay in the language of
 the changelog (English).
 
-An app's own page (`breren.com/<app>/`) shows the same list in place, in its
-"All releases" fold (`<details id="release-list">`). The changelog is read when
-the fold is first opened. The link to GitHub under the list is for
-downloading older versions.
+"All releases" on an app's own page (`breren.com/<app>/`) leads here. The link
+to GitHub under the list is for downloading older versions.
 
 Cloudflare and browsers keep `.js` and `.css` files for four hours, while the
 pages themselves change at once. After changing `releases.js` or

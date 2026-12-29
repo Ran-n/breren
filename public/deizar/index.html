@@ -19,7 +19,6 @@
 <meta name="description" content="Deizar: every country’s hour at a glance. A world clock for Windows with the countries and cities you choose on one board, day and night, and a time converter.">
 <link rel="icon" type="image/svg+xml" href="../icons/deizar.svg">
 <link rel="stylesheet" href="../common.css">
-<link rel="stylesheet" href="../releases.css?v=2">
 <style>
   .app-icon {
     display: block;
@@ -97,6 +96,14 @@
   .notes p + p { margin-top: 0.5rem; }
   .notes a { color: var(--fg); text-underline-offset: 2px; overflow-wrap: anywhere; }
   .notes a:hover { color: var(--accent); }
+  .version-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin: 0 0 1.4rem;
+  }
+  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
+  .version-note a:hover { color: var(--accent); }
   .shots { margin-top: 3rem; }
   .shots figure { margin: 0; text-align: center; }
   .shots figure + figure { max-width: 860px; margin: 2rem auto 0; }
@@ -123,7 +130,7 @@
   }
 </style>
 </head>
-<body data-repo="Ran-n/deizar">
+<body>
 <main>
   <a class="brand-home" id="brand-home" href="../"></a>
   <div class="toolbar">
@@ -173,14 +180,9 @@
       <span id="src-gitlab"></span>
     </a>
   </div>
-  <details class="release-list" id="release-list">
-    <summary><span id="all-releases"></span><span id="version-tag"></span></summary>
-    <p class="notes-english" id="notes-english" hidden></p>
-    <p class="notes-status" id="notes-status" role="status"></p>
-    <div class="versions" id="versions"></div>
-    <a class="notes-forge" id="notes-forge" href="https://github.com/Ran-n/deizar/releases" target="_blank" rel="noopener" hidden></a>
-    <noscript><a class="notes-forge" href="https://github.com/Ran-n/deizar/releases">GitHub</a></noscript>
-  </details>
+  <p class="version-note">
+    <a href="releases/" id="all-releases"></a><span id="version-tag"></span>
+  </p>
 
   <section class="shots">
     <figure>
@@ -695,6 +697,5 @@
   BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
 })();
 </script>
-<script src="../releases.js?v=2"></script>
 </body>
 </html>

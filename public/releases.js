@@ -12,12 +12,6 @@
  * Each page gives its repository and the app's name in <body data-repo
  * data-app> and has the elements #notes-tagline, #notes-english,
  * #notes-status and #versions. Needs common.js.
- *
- * An app's own page (breren.com/<app>/) shows the same list inside its
- * "All releases" fold, <details id="release-list">, which holds
- * #notes-english, #notes-status, #versions and #notes-forge. There the page's
- * own script runs the toolbar, and the changelog is read when the fold is
- * first opened.
  */
 (function () {
   var REPO = document.body.dataset.repo;
@@ -27,7 +21,6 @@
     'https://gitlab.com/api/v4/projects/' + encodeURIComponent(REPO) +
       '/repository/files/CHANGELOG.md/raw?ref=HEAD'
   ];
-  var FOLD = document.getElementById('release-list'); // only on an app's own page
   var FORGE_PAGE = 'https://github.com/' + REPO + '/releases';
 
   // The Keep a Changelog headings, as keys of STRINGS. Any other heading is
@@ -191,7 +184,7 @@
     if (entry.date) append(summary, 'time').dateTime = entry.date;
     // Keeps the address bar on the version just opened, ready to copy.
     summary.addEventListener('click', function () {
-      if (!FOLD && !details.open) history.replaceState(null, '', '#' + details.id);
+      if (!details.open) history.replaceState(null, '', '#' + details.id);
     });
     var body = append(details, 'div', 'version-notes');
     body.lang = 'en';
@@ -220,32 +213,33 @@
     el.hidden = !el.textContent;
   }
 
-  function t(key, vars) {
-    var str = (STRINGS[document.documentElement.lang] || STRINGS.gl)[key];
-    return vars ? str.replace('{v}', vars.v) : str;
+  // Under the list, for downloading an older version.
+  function drawForgeLink() {
+    var link = append(document.querySelector('main'), 'a', 'notes-forge');
+    link.id = 'notes-forge';
+    link.href = FORGE_PAGE;
+    document.getElementById('versions').after(link);
   }
 
-  function applyListTexts() {
-    var lang = document.documentElement.lang;
-    var english = document.getElementById('notes-english');
-    english.textContent = t('english');
-    english.hidden = lang === 'en';
-    document.querySelectorAll('#versions [data-group]').forEach(function (el) {
-      el.textContent = t(el.dataset.group);
-      el.lang = lang;
-      el.dir = document.documentElement.dir;
-    });
-    document.querySelectorAll('#versions time').forEach(function (el) {
-      el.textContent = formatDate(el.dateTime, lang);
-    });
-    showStatus();
-  }
-
-  function applyPageTexts() {
+  function applyTexts() {
     document.title = APP + ' — ' + t('notes');
     document.querySelector('meta[name="description"]').content = document.title;
     document.getElementById('notes-tagline').textContent = t('notes');
-    applyListTexts();
+    var english = document.getElementById('notes-english');
+    english.textContent = page.lang === 'en' ? '' : t('english');
+    english.hidden = page.lang === 'en';
+    var rtl = document.documentElement.dir === 'rtl';
+    document.querySelectorAll('#versions [data-group]').forEach(function (el) {
+      el.textContent = t(el.dataset.group);
+      el.lang = page.lang;
+      el.dir = rtl ? 'rtl' : 'ltr';
+    });
+    document.querySelectorAll('#versions time').forEach(function (el) {
+      el.textContent = formatDate(el.dateTime, page.lang);
+    });
+    var forge = document.getElementById('notes-forge');
+    if (forge) forge.textContent = t('forge');
+    showStatus();
   }
 
   // Opens the version named in the address (#v1.2.3 or #1.2.3), or the
@@ -275,48 +269,19 @@
       });
   }
 
-  function show(whenReady) {
-    load(SOURCES).then(function (versions) {
-      versions.forEach(drawVersion);
-      state = 'ready';
-      applyListTexts();
-      whenReady();
-    }).catch(function (err) {
-      console.error(REPO + ': the release notes could not be shown:', err);
-      state = 'failed';
-      showStatus();
-    });
-  }
-
-  function startPage() {
-    BrerenCommon.createPage(STRINGS, { applyTexts: applyPageTexts }).start();
-    show(function () {
-      openFromAddress();
-      window.addEventListener('hashchange', openFromAddress);
-    });
-  }
-
-  function startFold() {
-    var forge = document.getElementById('notes-forge');
-    var applyFoldTexts = function () {
-      forge.textContent = t('forge');
-      applyListTexts();
-    };
-    applyFoldTexts();
-    // The language is changed by the page's own script.
-    new MutationObserver(applyFoldTexts)
-      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    var begin = function () {
-      show(function () {
-        document.querySelector('#versions details').open = true;
-        forge.hidden = false;
-      });
-    };
-    // A browser may bring the page back with the fold already open.
-    if (FOLD.open) begin();
-    else FOLD.addEventListener('toggle', begin, { once: true });
-  }
-
-  if (FOLD) startFold();
-  else startPage();
+  var page = BrerenCommon.createPage(STRINGS, { applyTexts: applyTexts });
+  var t = page.t;
+  page.start();
+  load(SOURCES).then(function (versions) {
+    versions.forEach(drawVersion);
+    drawForgeLink();
+    state = 'ready';
+    applyTexts();
+    openFromAddress();
+    window.addEventListener('hashchange', openFromAddress);
+  }).catch(function (err) {
+    console.error(REPO + ': the release notes could not be shown:', err);
+    state = 'failed';
+    showStatus();
+  });
 })();

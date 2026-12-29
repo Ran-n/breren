@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 17:28:12.758203
++ Revised: 	2026/12/29 17:34:45.945494
 -->
 
 # Changelog
@@ -48,8 +48,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added release-notes pages at `breren.com/<app>/releases/`, with
   `#vX.Y.Z` for one version, for timtapper, avalio lite, Burnwarden, Deizar,
-  Reixa, Renar, Bromar, Siltir, Clavren and Clavren Admin. They read each app's public
-  changelog when they open ([public/releases.js](public/releases.js)), so a
+  Reixa, Renar, Renar admin, Renar server, Bromar, Siltir, Clavren, Clavren
+  Admin, Trebris, Bounty Board, Vitralis, metadata, mkm pocket, Kartres, Orin
+  and Selkar. They read each app's public changelog when they open
+  ([public/releases.js](public/releases.js)), so a
   new release shows by itself; translated for every supported locale, except
   the notes themselves.
 

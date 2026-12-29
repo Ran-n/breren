@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Trebris"><rect width="256" height="256" rx="52" fill="#14263D"/>
+<rect x="35" y="35" width="186" height="186" rx="24" fill="#1F3654" stroke="#E2E7E9" stroke-width="9"/>
+<path d="M35 84v26M35 146v26" stroke="#B7A06A" stroke-width="17" stroke-linecap="round"/>
+<circle cx="136" cy="128" r="47" fill="#14263D" stroke="#B7A06A" stroke-width="10"/>
+<path d="M72 128h128M136 128v64" stroke="#B7A06A" stroke-width="15" stroke-linecap="round"/>
+<circle cx="136" cy="128" r="18" fill="#B7A06A"/><circle cx="136" cy="128" r="6.5" fill="#14263D"/></svg>

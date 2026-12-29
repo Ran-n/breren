@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = localStorage.getItem('breren-theme');
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  html[data-theme="dark"] { background: #282828; }
+  html[data-theme="light"] { background: #fbf1c7; }
+</style>
+<title>mkm pocket — Release notes</title>
+<meta name="description" content="mkm pocket — Release notes">
+<link rel="icon" type="image/svg+xml" href="../../icons/mkm-pocket.svg">
+<link rel="stylesheet" href="../../common.css">
+<link rel="stylesheet" href="../../releases.css">
+</head>
+<body data-repo="Ran-n/mkm-pocket" data-app="mkm pocket">
+<main>
+  <a class="brand-home" id="brand-home" href="../../"></a>
+  <div class="toolbar">
+    <div class="lang-picker">
+      <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+        <span class="flag" id="lang-trigger-flag"></span>
+        <span id="lang-trigger-name"></span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button"></button>
+  </div>
+  <header>
+    <div class="app-link">
+      <img class="app-icon" src="../../icons/mkm-pocket.svg" alt="">
+      <h1>mkm pocket</h1>
+    </div>
+    <p class="tagline" id="notes-tagline"></p>
+    <p class="notes-english" id="notes-english" hidden></p>
+  </header>
+  <p class="notes-status" id="notes-status" role="status" hidden></p>
+  <noscript><p class="notes-status"><a href="https://github.com/Ran-n/mkm-pocket/releases">mkm pocket — Release notes</a></p></noscript>
+  <div class="versions" id="versions"></div>
+  <footer>
+    <a id="license-link" href="../../licenses/pbl/">PayBack License (PBL)</a>
+  </footer>
+</main>
+<script src="../../common.js"></script>
+<script src="../../releases.js"></script>
+</body>
+</html>

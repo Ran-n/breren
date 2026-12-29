@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 17:28:12.707452
++ Revised: 	2026/12/29 17:34:45.893186
 -->
 
 # Breren
@@ -22,7 +22,7 @@ other file needs to change.
 
 Everything actually served at breren.com lives under
 [public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`, `reixa/`, `renar/`, `bromar/`, `siltir/`,
-`clavren/` and `clavren-admin/` (release notes only), `releases.js`/`releases.css`,
+`releases.js`/`releases.css` and a folder with only `releases/` for each app without a page of its own,
 `common.css`/`common.js`, `icons/`. Repo-only files (this README,
 `CHANGELOG.md`, `docs/`, the license text, ...) stay at the top level.
 Pushes to `main` publish `public/` on GitHub:
@@ -79,6 +79,13 @@ them with the app's repo:
 | `icons/renar.svg` | renar-frontend `assets/renar-mark.svg`, with the app icon's ground behind it (`#17191a` dark, `#ffffff` light, as in its `branding-tools/gen_logo.py`): the bare mark takes the tile's tint |
 | `icons/bromar.png` | bromar `assets/brand/bromar-256.png` (its SVG is 280 KB, too heavy for the portal) |
 | `icons/clavren.svg` | clavren `docs/img/clavren-logo.svg` (Clavren Admin has the same one) |
+| `icons/trebris.svg` | trebris `media/logo/trebris_logo.svg` |
+| `icons/bounty-board.png` | bounty_board `docs/logo.png` |
+| `icons/mkm-pocket.svg` | mkm-pocket `assets/mkm-pocket-icon.svg` |
+| `icons/renar-admin.svg` | renar-admin `assets/renar-admin-icon.svg` |
+| `icons/kartres.svg` | kartres-app `packaging/icons/logo.svg` |
+| `icons/selkar.svg` | selkar-frontend `packaging/icons/icon.svg` |
+| `icons/orin.png` | orin `assets/branding/orin-mascot.png`, made smaller to 192 px |
 | `icons/siltir.svg` | siltir `assets/brand/siltir.svg` |
 | `timtapper/screenshots/` | timtapper `tests/rendered_rust/baselines/android/`: same names, except that the `picker-*` pair comes from `picker-*-narrow.png` |
 | `burnwarden/screenshots/` | burnwarden `crates/tools/ui-tests/baselines/`: `<name>-light-normal.png` and `<name>-dark-normal.png` as `<name>-light.png` and `<name>-dark.png` |
@@ -140,6 +147,11 @@ opens, from GitHub, or from GitLab if GitHub doesn't answer. A new release
 shows within about five minutes, which is how long GitHub keeps the file
 cached. `[Unreleased]` is left out, and the notes stay in the language of
 the changelog (English).
+
+`<app>` is the app's public name. It differs from the repository's for
+Renar (renar-frontend), Renar server (`renar-server`, renar-backend), Kartres
+(kartres-app), Selkar (selkar-frontend), Bounty Board (`bounty-board`,
+bounty_board) and Clavren Admin (`clavren-admin`, clavren-admin-app).
 
 To add an app, copy `public/reixa/releases/index.html` to
 `public/<app>/releases/index.html` and change the title, the icon, the name,

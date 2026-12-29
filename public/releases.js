@@ -303,7 +303,7 @@
       return {
         version: release.tag_name.replace(/^v/, ''),
         files: assets.map(function (a) {
-          return { name: a.name, url: a.browser_download_url || a.direct_asset_url || a.url };
+          return { name: a.name, url: BrerenCommon.releaseFileUrl(REPO, release.tag_name, a.name) };
         })
       };
     });

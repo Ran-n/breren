@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 19:10:05.121000
++ Revised: 	2026/12/29 19:13:09.628757
 -->
 
 # Changelog
@@ -84,7 +84,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the file, because Renar's portable zip has a new name.
 
 - Fixed download buttons that led to GitHub's list of releases when GitHub
-  refused a visitor's request: the files are then found on GitLab.
+  refused a visitor's request: the list of files then comes from GitLab.
 
 - Fixed the Renar icon, which showed the bare spiral on the tile's green tint:
   it now has the app icon's own ground, near-black in dark and white in light.

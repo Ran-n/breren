@@ -698,6 +698,14 @@
     });
   }
 
+  // Where GitHub keeps a release's file. Both forges publish the same files, so
+  // this also serves names read from GitLab: GitLab stops sending files to an
+  // address that asks for many, and GitHub limits only its API.
+  function releaseFileUrl(repo, tag, name) {
+    return 'https://github.com/' + repo + '/releases/download/' +
+      encodeURIComponent(tag) + '/' + encodeURIComponent(name);
+  }
+
   // The latest release of `repo` as {tag_name, assets: [{name, url}]}, from
   // GitHub, or from GitLab when GitHub refuses: its API allows only 60
   // requests an hour from one address.
@@ -716,7 +724,9 @@
         if (!releases.length) throw new Error('GitLab has no release either');
         return {
           tag_name: releases[0].tag_name,
-          assets: releases[0].assets.links.map(function (a) { return { name: a.name, url: a.direct_asset_url }; })
+          assets: releases[0].assets.links.map(function (a) {
+            return { name: a.name, url: releaseFileUrl(repo, releases[0].tag_name, a.name) };
+          })
         };
       });
     });
@@ -767,6 +777,7 @@
     createPage: createPage,
     fetchWithTimeout: fetchWithTimeout,
     setRichText: setRichText,
+    releaseFileUrl: releaseFileUrl,
     resolveLatestRelease: resolveLatestRelease
   };
 })(window);

@@ -18,68 +18,10 @@
 <title>Bromar</title>
 <meta name="description" content="Bromar: conquer the world with plans, treaties and betrayal. A Windows strategy game on the map of the real world, where everyone gives orders in secret.">
 <link rel="icon" type="image/png" href="../icons/bromar.png">
-<link rel="stylesheet" href="../common.css?v=6">
+<link rel="stylesheet" href="../common.css?v=7">
+<link rel="stylesheet" href="../app.css?v=1">
 <style>
-  .app-icon {
-    display: block;
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 0.75rem;
-  }
-  .intro {
-    max-width: 36rem;
-    margin: 0.9rem auto 0;
-    line-height: 1.55;
-  }
-  .notes {
-    max-width: 36rem;
-    margin: 3rem auto 0;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    background: var(--card-bg);
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: var(--fg-muted);
-  }
-  .notes p { margin: 0; }
-  .notes p + p { margin-top: 0.5rem; }
-  .version-note {
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--fg-muted);
-    margin: 0 0 1.4rem;
-  }
-  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
-  .version-note a:hover { color: var(--accent); }
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-    gap: 1.75rem 1.25rem;
-    margin-top: 3rem;
-  }
   .shots figure:first-child { grid-column: 1 / -1; }
-  .shots figure { margin: 0; text-align: center; }
-  .shots img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    border: 1px solid var(--card-border);
-    box-shadow: 0 2px 8px var(--shadow);
-  }
-  /* Each screenshot comes in the app's light and dark theme; show the one
-     matching the page. Hidden lazy images are never fetched. */
-  html[data-theme="dark"] .shot-light,
-  html[data-theme="light"] .shot-dark { display: none; }
-  .shots figcaption {
-    margin-top: 0.55rem;
-    font-size: 0.85rem;
-    color: var(--fg-muted);
-  }
-  @media (max-width: 560px) {
-    main { padding: 5rem 1rem 4rem; }
-  }
 </style>
 </head>
 <body>
@@ -114,25 +56,25 @@
     </a>
   </div>
 
-  <div class="cta-row cta-row-sources">
+  <div class="cta-row">
     <a class="btn btn-sm btn-key" id="get-key" data-product="bromar" href="https://clavren.breren.com/apply?product=bromar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m11.4 11.6 9.6-9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>
       <span id="get-key-label"></span>
     </a>
-    <a class="btn btn-sm" href="https://github.com/Ran-n/bromar" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
-      <span id="src-github"></span>
-    </a>
-    <a class="btn btn-sm" href="https://gitlab.com/Ran-n/bromar" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
-      <span id="src-gitlab"></span>
-    </a>
   </div>
   <p class="version-note">
     <a href="releases/" id="all-releases"></a><span id="version-tag"></span>
+    <a class="source-link" href="https://github.com/Ran-n/bromar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      <span class="sr-only" id="src-github"></span>
+    </a>
+    <a class="source-link" href="https://gitlab.com/Ran-n/bromar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+      <span class="sr-only" id="src-gitlab"></span>
+    </a>
   </p>
 
-  <section class="shots">
+  <section class="shots shots-pairs">
     <figure>
       <img class="shot-light" src="screenshots/painted-light.webp" width="1440" height="810" alt="" loading="lazy">
       <img class="shot-dark" src="screenshots/painted-dark.webp" width="1440" height="810" alt="" loading="lazy">
@@ -149,20 +91,20 @@
       <figcaption id="cap-war"></figcaption>
     </figure>
   </section>
-
-  <div class="notes">
+  <div class="features">
     <p id="how-text"></p>
     <p id="more-text"></p>
-    <p id="app-langs"></p>
-    <p><span id="needs-text"></span> <span id="needs-key"></span></p>
-    <p id="smartscreen"></p>
   </div>
 
   <footer>
+    <div class="fine-print">
+      <p><span id="app-langs"></span> <span id="needs-text"></span> <span id="needs-key"></span></p>
+      <p id="smartscreen"></p>
+    </div>
     <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.1</a>
   </footer>
 </main>
-<script src="../common.js?v=6"></script>
+<script src="../common.js?v=7"></script>
 <script>
 (function () {
   var REPO = 'Ran-n/bromar';

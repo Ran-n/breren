@@ -18,61 +18,16 @@
 <title>timtapper</title>
 <meta name="description" content="timtapper: match tracker for the One Piece Trading Card Game. Android, Windows and the browser, fully offline.">
 <link rel="icon" type="image/svg+xml" href="../icons/timtapper.svg">
-<link rel="stylesheet" href="../common.css?v=6">
+<link rel="stylesheet" href="../common.css?v=7">
+<link rel="stylesheet" href="../app.css?v=1">
 <style>
-  .app-icon {
-    display: block;
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 0.75rem;
-    border-radius: 22%;
-  }
+  .app-icon { border-radius: 22%; }
   h1 { text-transform: none; letter-spacing: 0.02em; }
-  .intro {
-    max-width: 34rem;
-    margin: 0.9rem auto 0;
-    line-height: 1.55;
-  }
+  /* The leader picker's picture is a little taller than the others. */
+  .shots img { aspect-ratio: 1082 / 2210; object-fit: cover; object-position: top; }
   .btn-browser {
     background: #1a70bf; /* timtapper's blue, darkened to 5.1:1 under white text */
     color: #ffffff;
-  }
-  .browser-note, .version-note {
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--fg-muted);
-    margin: 0 0 1.4rem;
-  }
-  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
-  .version-note a:hover { color: var(--accent); }
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-    gap: 1.25rem 1rem;
-    margin-top: 3rem;
-  }
-  .shots figure { margin: 0; text-align: center; }
-  .shots img {
-    display: block;
-    width: 100%;
-    max-width: 220px;
-    height: auto;
-    margin: 0 auto;
-    border-radius: 14px;
-    border: 1px solid var(--card-border);
-    box-shadow: 0 2px 8px var(--shadow);
-  }
-  /* Each screenshot comes in the app's light and dark theme; show the one
-     matching the page. Hidden lazy images are never fetched. */
-  html[data-theme="dark"] .shot-light,
-  html[data-theme="light"] .shot-dark { display: none; }
-  .shots figcaption {
-    margin-top: 0.55rem;
-    font-size: 0.82rem;
-    color: var(--fg-muted);
-  }
-  @media (max-width: 560px) {
-    main { padding: 5rem 1rem 4rem; }
   }
 </style>
 </head>
@@ -97,6 +52,12 @@
     <p class="intro" id="page-intro"></p>
   </header>
 
+  <div class="cta-row">
+    <a class="btn btn-lg btn-browser" id="open-browser" href="https://timtapper.breren.com/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+      <span class="btn-text"><span id="open-browser-label"></span><span class="btn-hint" id="browser-note"></span></span>
+    </a>
+  </div>
   <div class="cta-row cta-row-downloads">
     <a class="btn btn-lg btn-download" id="dl-android" href="https://github.com/Ran-n/timtapper/releases/latest">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>
@@ -111,29 +72,20 @@
       <span id="dl-portable-label"></span>
     </a>
   </div>
-  <div class="cta-row">
-    <a class="btn btn-lg btn-browser" id="open-browser" href="https://timtapper.breren.com/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
-      <span id="open-browser-label"></span>
-    </a>
-  </div>
-  <p class="browser-note" id="browser-note"></p>
 
-  <div class="cta-row cta-row-sources">
-    <a class="btn btn-sm" href="https://github.com/Ran-n/timtapper" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
-      <span id="src-github"></span>
-    </a>
-    <a class="btn btn-sm" href="https://gitlab.com/Ran-n/timtapper" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
-      <span id="src-gitlab"></span>
-    </a>
-  </div>
   <p class="version-note">
     <a href="releases/" id="all-releases"></a><span id="version-tag"></span>
+    <a class="source-link" href="https://github.com/Ran-n/timtapper" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      <span class="sr-only" id="src-github"></span>
+    </a>
+    <a class="source-link" href="https://gitlab.com/Ran-n/timtapper" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+      <span class="sr-only" id="src-gitlab"></span>
+    </a>
   </p>
 
-  <section class="shots">
+  <section class="shots shots-phones">
     <figure><img class="shot-light" src="screenshots/events-light.png" width="1082" height="2210" alt="" loading="lazy"><img class="shot-dark" src="screenshots/events-dark.png" width="1082" height="2210" alt="" loading="lazy"><figcaption id="cap-events"></figcaption></figure>
     <figure><img class="shot-light" src="screenshots/event-light.png" width="1082" height="2210" alt="" loading="lazy"><img class="shot-dark" src="screenshots/event-dark.png" width="1082" height="2210" alt="" loading="lazy"><figcaption id="cap-event"></figcaption></figure>
     <figure><img class="shot-light" src="screenshots/stats-light.png" width="1082" height="2210" alt="" loading="lazy"><img class="shot-dark" src="screenshots/stats-dark.png" width="1082" height="2210" alt="" loading="lazy"><figcaption id="cap-stats"></figcaption></figure>
@@ -144,7 +96,7 @@
     <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.0</a>
   </footer>
 </main>
-<script src="../common.js?v=6"></script>
+<script src="../common.js?v=7"></script>
 <script>
 (function () {
   var REPO = 'Ran-n/timtapper';
@@ -170,7 +122,7 @@
       dlWindows: 'Descargar para Windows',
       dlPortable: 'Versión portátil',
       openBrowser: 'Abrir no navegador',
-      browserNote: 'Funciona en calquera navegador, iPhone incluído.',
+      browserNote: 'Funciona en calquera navegador, iPhone incluído',
       srcGithub: 'Código en GitHub',
       srcGitlab: 'Código en GitLab',
       allReleases: 'Todas as versións',
@@ -187,7 +139,7 @@
       dlWindows: 'Download for Windows',
       dlPortable: 'Portable version',
       openBrowser: 'Open in browser',
-      browserNote: 'Runs in any browser, iPhones included.',
+      browserNote: 'Runs in any browser, iPhones included',
       srcGithub: 'Source on GitHub',
       srcGitlab: 'Source on GitLab',
       allReleases: 'All releases',
@@ -204,7 +156,7 @@
       dlWindows: 'Elŝuti por Windows',
       dlPortable: 'Portebla versio',
       openBrowser: 'Malfermi en retumilo',
-      browserNote: 'Funkcias en iu ajn retumilo, ankaŭ en iPhone.',
+      browserNote: 'Funkcias en iu ajn retumilo, ankaŭ en iPhone',
       srcGithub: 'Fontkodo ĉe GitHub',
       srcGitlab: 'Fontkodo ĉe GitLab',
       allReleases: 'Ĉiuj eldonoj',
@@ -221,7 +173,7 @@
       dlWindows: 'Descargar para Windows',
       dlPortable: 'Versión portátil',
       openBrowser: 'Abrir en el navegador',
-      browserNote: 'Funciona en cualquier navegador, iPhone incluido.',
+      browserNote: 'Funciona en cualquier navegador, iPhone incluido',
       srcGithub: 'Código en GitHub',
       srcGitlab: 'Código en GitLab',
       allReleases: 'Todas las versiones',
@@ -238,7 +190,7 @@
       dlWindows: 'Télécharger pour Windows',
       dlPortable: 'Version portable',
       openBrowser: 'Ouvrir dans le navigateur',
-      browserNote: 'Fonctionne dans tout navigateur, iPhone compris.',
+      browserNote: 'Fonctionne dans tout navigateur, iPhone compris',
       srcGithub: 'Code source sur GitHub',
       srcGitlab: 'Code source sur GitLab',
       allReleases: 'Toutes les versions',
@@ -255,7 +207,7 @@
       dlWindows: 'Transferir para Windows',
       dlPortable: 'Versão portátil',
       openBrowser: 'Abrir no navegador',
-      browserNote: 'Funciona em qualquer navegador, incluindo iPhone.',
+      browserNote: 'Funciona em qualquer navegador, incluindo iPhone',
       srcGithub: 'Código no GitHub',
       srcGitlab: 'Código no GitLab',
       allReleases: 'Todas as versões',
@@ -272,7 +224,7 @@
       dlWindows: 'Für Windows herunterladen',
       dlPortable: 'Portable Version',
       openBrowser: 'Im Browser öffnen',
-      browserNote: 'Läuft in jedem Browser, auch auf dem iPhone.',
+      browserNote: 'Läuft in jedem Browser, auch auf dem iPhone',
       srcGithub: 'Quellcode auf GitHub',
       srcGitlab: 'Quellcode auf GitLab',
       allReleases: 'Alle Versionen',
@@ -289,7 +241,7 @@
       dlWindows: 'Scarica per Windows',
       dlPortable: 'Versione portatile',
       openBrowser: 'Apri nel browser',
-      browserNote: 'Funziona in qualsiasi browser, iPhone compreso.',
+      browserNote: 'Funziona in qualsiasi browser, iPhone compreso',
       srcGithub: 'Codice su GitHub',
       srcGitlab: 'Codice su GitLab',
       allReleases: 'Tutte le versioni',
@@ -306,7 +258,7 @@
       dlWindows: 'Скачать для Windows',
       dlPortable: 'Портативная версия',
       openBrowser: 'Открыть в браузере',
-      browserNote: 'Работает в любом браузере, включая iPhone.',
+      browserNote: 'Работает в любом браузере, включая iPhone',
       srcGithub: 'Исходный код на GitHub',
       srcGitlab: 'Исходный код на GitLab',
       allReleases: 'Все версии',
@@ -323,7 +275,7 @@
       dlWindows: '下载 Windows 版',
       dlPortable: '便携版',
       openBrowser: '在浏览器中打开',
-      browserNote: '可在任何浏览器中运行,包括 iPhone。',
+      browserNote: '可在任何浏览器中运行,包括 iPhone',
       srcGithub: '在 GitHub 上查看源代码',
       srcGitlab: '在 GitLab 上查看源代码',
       allReleases: '所有版本',
@@ -340,7 +292,7 @@
       dlWindows: 'Windows 版をダウンロード',
       dlPortable: 'ポータブル版',
       openBrowser: 'ブラウザで開く',
-      browserNote: 'iPhone を含むあらゆるブラウザで動作します。',
+      browserNote: 'iPhone を含むあらゆるブラウザで動作します',
       srcGithub: 'GitHub でソースを見る',
       srcGitlab: 'GitLab でソースを見る',
       allReleases: 'すべてのリリース',
@@ -357,7 +309,7 @@
       dlWindows: 'Windows용 다운로드',
       dlPortable: '포터블 버전',
       openBrowser: '브라우저에서 열기',
-      browserNote: 'iPhone을 포함한 모든 브라우저에서 실행됩니다.',
+      browserNote: 'iPhone을 포함한 모든 브라우저에서 실행됩니다',
       srcGithub: 'GitHub에서 소스 보기',
       srcGitlab: 'GitLab에서 소스 보기',
       allReleases: '모든 릴리스',
@@ -374,7 +326,7 @@
       dlWindows: 'تنزيل لنظام Windows',
       dlPortable: 'النسخة المحمولة',
       openBrowser: 'فتح في المتصفح',
-      browserNote: 'يعمل في أي متصفح، بما في ذلك iPhone.',
+      browserNote: 'يعمل في أي متصفح، بما في ذلك iPhone',
       srcGithub: 'الشيفرة على GitHub',
       srcGitlab: 'الشيفرة على GitLab',
       allReleases: 'كل الإصدارات',
@@ -391,7 +343,7 @@
       dlWindows: 'Windows के लिए डाउनलोड करें',
       dlPortable: 'पोर्टेबल संस्करण',
       openBrowser: 'ब्राउज़र में खोलें',
-      browserNote: 'किसी भी ब्राउज़र में चलता है, iPhone सहित।',
+      browserNote: 'किसी भी ब्राउज़र में चलता है, iPhone सहित',
       srcGithub: 'GitHub पर सोर्स',
       srcGitlab: 'GitLab पर सोर्स',
       allReleases: 'सभी रिलीज़',
@@ -408,7 +360,7 @@
       dlWindows: 'Windows-এর জন্য ডাউনলোড করুন',
       dlPortable: 'পোর্টেবল সংস্করণ',
       openBrowser: 'ব্রাউজারে খুলুন',
-      browserNote: 'iPhone সহ যেকোনো ব্রাউজারে চলে।',
+      browserNote: 'iPhone সহ যেকোনো ব্রাউজারে চলে',
       srcGithub: 'GitHub-এ সোর্স',
       srcGitlab: 'GitLab-এ সোর্স',
       allReleases: 'সব রিলিজ',
@@ -425,7 +377,7 @@
       dlWindows: 'Windows کے لیے ڈاؤن لوڈ کریں',
       dlPortable: 'پورٹیبل ورژن',
       openBrowser: 'براؤزر میں کھولیں',
-      browserNote: 'کسی بھی براؤزر میں چلتا ہے، iPhone سمیت۔',
+      browserNote: 'کسی بھی براؤزر میں چلتا ہے، iPhone سمیت',
       srcGithub: 'GitHub پر سورس',
       srcGitlab: 'GitLab پر سورس',
       allReleases: 'تمام ریلیزز',
@@ -442,7 +394,7 @@
       dlWindows: 'دانلود برای Windows',
       dlPortable: 'نسخهٔ قابل‌حمل',
       openBrowser: 'باز کردن در مرورگر',
-      browserNote: 'در هر مرورگری اجرا می‌شود، از جمله iPhone.',
+      browserNote: 'در هر مرورگری اجرا می‌شود، از جمله iPhone',
       srcGithub: 'کد منبع در GitHub',
       srcGitlab: 'کد منبع در GitLab',
       allReleases: 'همه نسخه‌ها',
@@ -459,7 +411,7 @@
       dlWindows: 'Windows için indir',
       dlPortable: 'Taşınabilir sürüm',
       openBrowser: 'Tarayıcıda aç',
-      browserNote: 'iPhone dahil her tarayıcıda çalışır.',
+      browserNote: 'iPhone dahil her tarayıcıda çalışır',
       srcGithub: 'GitHub’da kaynak kod',
       srcGitlab: 'GitLab’da kaynak kod',
       allReleases: 'Tüm sürümler',
@@ -476,7 +428,7 @@
       dlWindows: 'Tải về cho Windows',
       dlPortable: 'Bản di động',
       openBrowser: 'Mở trong trình duyệt',
-      browserNote: 'Chạy trên mọi trình duyệt, kể cả iPhone.',
+      browserNote: 'Chạy trên mọi trình duyệt, kể cả iPhone',
       srcGithub: 'Mã nguồn trên GitHub',
       srcGitlab: 'Mã nguồn trên GitLab',
       allReleases: 'Tất cả phiên bản',
@@ -493,7 +445,7 @@
       dlWindows: 'Unduh untuk Windows',
       dlPortable: 'Versi portabel',
       openBrowser: 'Buka di browser',
-      browserNote: 'Berjalan di browser apa pun, termasuk iPhone.',
+      browserNote: 'Berjalan di browser apa pun, termasuk iPhone',
       srcGithub: 'Kode sumber di GitHub',
       srcGitlab: 'Kode sumber di GitLab',
       allReleases: 'Semua rilis',
@@ -527,7 +479,7 @@
       dlWindows: 'Pakua kwa Windows',
       dlPortable: 'Toleo linalobebeka',
       openBrowser: 'Fungua kwenye kivinjari',
-      browserNote: 'Hufanya kazi kwenye kivinjari chochote, pamoja na iPhone.',
+      browserNote: 'Hufanya kazi kwenye kivinjari chochote, pamoja na iPhone',
       srcGithub: 'Msimbo kwenye GitHub',
       srcGitlab: 'Msimbo kwenye GitLab',
       allReleases: 'Matoleo yote',
@@ -544,7 +496,7 @@
       dlWindows: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
       dlPortable: 'పోర్టబుల్ వెర్షన్',
       openBrowser: 'బ్రౌజర్‌లో తెరవండి',
-      browserNote: 'iPhone తో సహా ఏ బ్రౌజర్‌లోనైనా పనిచేస్తుంది.',
+      browserNote: 'iPhone తో సహా ఏ బ్రౌజర్‌లోనైనా పనిచేస్తుంది',
       srcGithub: 'GitHub లో సోర్స్',
       srcGitlab: 'GitLab లో సోర్స్',
       allReleases: 'అన్ని విడుదలలు',
@@ -561,7 +513,7 @@
       dlWindows: 'Windows-க்கு பதிவிறக்கு',
       dlPortable: 'கையடக்கப் பதிப்பு',
       openBrowser: 'உலாவியில் திற',
-      browserNote: 'iPhone உட்பட எந்த உலாவியிலும் இயங்கும்.',
+      browserNote: 'iPhone உட்பட எந்த உலாவியிலும் இயங்கும்',
       srcGithub: 'GitHub-இல் மூலக் குறியீடு',
       srcGitlab: 'GitLab-இல் மூலக் குறியீடு',
       allReleases: 'அனைத்து வெளியீடுகள்',
@@ -578,7 +530,7 @@
       dlWindows: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
       dlPortable: 'ਪੋਰਟੇਬਲ ਵਰਜਨ',
       openBrowser: 'ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ',
-      browserNote: 'iPhone ਸਮੇਤ ਕਿਸੇ ਵੀ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ।',
+      browserNote: 'iPhone ਸਮੇਤ ਕਿਸੇ ਵੀ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ',
       srcGithub: 'GitHub ਉੱਤੇ ਸੋਰਸ',
       srcGitlab: 'GitLab ਉੱਤੇ ਸੋਰਸ',
       allReleases: 'ਸਾਰੀਆਂ ਰਿਲੀਜ਼ਾਂ',

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 19:13:09.628757
++ Revised: 	2026/12/29 19:19:14.039853
 -->
 
 # Changelog
@@ -62,12 +62,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page instead of GitHub. There, every version has its own downloads: Windows
   installer and portable, Android, macOS and Linux, whichever it published.
 
-- Changed the order of the app pages: every download on one line, then the
-  licence key and the sources as small buttons, then the pictures. The long
-  notes, which pushed the sources away from the downloads, come last.
+- Changed the app pages to one shared look ([public/app.css](public/app.css)):
+  every download on one line, the sources as logos beside the version, what
+  the app does under the pictures, and the practical details small in the
+  footer instead of in a box. "Open in browser" comes first on timtapper's.
 
-- Changed the "Get a licence key" button to a small one with a key icon, beside
-  the sources.
+- Changed the "Get a licence key" button to a small one with a key icon, on its
+  own line under the downloads.
 
 - Changed Renar's Windows button to download the installer, with the portable
   version on a button of its own.

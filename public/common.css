@@ -266,7 +266,6 @@ html[data-theme="dark"] :is(.mark, .brand-home) .hut     { fill: #c9944f; }
   gap: 0.75rem;
   margin-bottom: 1rem;
 }
-.cta-row-sources { gap: 0.6rem; margin-bottom: 0.75rem; }
 .btn {
   display: inline-flex;
   align-items: center;

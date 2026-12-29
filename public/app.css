@@ -1,0 +1,111 @@
+/*
+ * The look every app page shares (breren.com/<app>/), on top of common.css:
+ * header, pictures, what the app does, and the small print in the footer. A
+ * page's own <style> holds only what no other page has.
+ */
+header { margin-bottom: 2rem; }
+.app-icon {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 0.9rem;
+  filter: drop-shadow(0 6px 12px var(--shadow));
+}
+h1 { font-size: 2.3rem; }
+.tagline { font-size: 1.1rem; text-wrap: balance; }
+.intro {
+  max-width: 38rem;
+  margin: 1rem auto 0;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+/* All releases, the version, and the sources as their logos. */
+.version-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+.version-note a { color: inherit; text-underline-offset: 2px; }
+.version-note a:hover { color: var(--accent); }
+.version-note a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.source-link { display: inline-flex; padding: 0.35rem; }
+.source-link svg { width: 1.2rem; height: 1.2rem; }
+.version-note #version-tag { margin-inline-end: 0.35rem; }
+/* Read aloud, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shots { margin-top: 2.5rem; }
+.shots figure { margin: 0; text-align: center; }
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px var(--shadow);
+}
+/* Each screenshot comes in the app's light and dark theme; show the one
+   matching the page. Hidden lazy images are never fetched. */
+html[data-theme="dark"] .shot-light,
+html[data-theme="light"] .shot-dark { display: none; }
+.shots figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-wrap: balance;
+  color: var(--fg-muted);
+}
+/* Tall pictures of a phone, side by side. */
+.shots-phones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 1.5rem 1rem;
+}
+.shots-phones img { max-width: 220px; margin: 0 auto; border-radius: 14px; }
+/* Wide ones, two to a line. */
+.shots-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+}
+.shots > .shots-pairs { margin-top: 2rem; }
+
+/* What the app does, as part of the page. */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 1.25rem 2.5rem;
+  margin-top: 2.5rem;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+.features p { margin: 0; }
+
+/* What it needs, its languages and the warnings: small, over the licence. */
+.fine-print {
+  max-width: 46rem;
+  margin: 0 auto 1.25rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.fine-print p { margin: 0 0 0.5rem; }
+
+@media (max-width: 560px) {
+  main { padding: 5rem 1rem 4rem; }
+  h1 { font-size: 2rem; }
+  .shots-pairs { grid-template-columns: minmax(0, 1fr); }
+}

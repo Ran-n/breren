@@ -18,85 +18,15 @@
 <title>Renar</title>
 <meta name="description" content="Everything you watch and read, in one place. Renar keeps track of your films, series and books: what you’re on, what comes next and what you thought of it. Mark an episode with one tap, note the page you reached, and follow your friends.">
 <link rel="icon" type="image/svg+xml" href="../icons/renar.svg">
-<link rel="stylesheet" href="../common.css?v=6">
+<link rel="stylesheet" href="../common.css?v=7">
+<link rel="stylesheet" href="../app.css?v=1">
 <style>
-  .app-icon {
-    display: block;
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 0.75rem;
-  }
-  .intro {
-    max-width: 36rem;
-    margin: 0.9rem auto 0;
-    line-height: 1.55;
-  }
   .status {
-    max-width: 36rem;
-    margin: 0 auto 1.25rem;
+    margin: 0 auto 1rem;
     text-align: center;
-    font-size: 0.85rem;
-    line-height: 1.45;
+    font-size: 0.88rem;
     text-wrap: balance;
     color: var(--fg-muted);
-  }
-  .notes {
-    max-width: 36rem;
-    margin: 3rem auto 0;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    background: var(--card-bg);
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: var(--fg-muted);
-  }
-  .notes p { margin: 0; }
-  .notes p + p { margin-top: 0.5rem; }
-  .notes a { color: var(--fg); text-underline-offset: 2px; overflow-wrap: anywhere; }
-  .notes a:hover { color: var(--accent); }
-  .version-note {
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--fg-muted);
-    margin: 0 0 1.4rem;
-  }
-  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
-  .version-note a:hover { color: var(--accent); }
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-    gap: 1.25rem 1rem;
-    margin-top: 3rem;
-  }
-  .shots figure { margin: 0; text-align: center; }
-  .shots img {
-    display: block;
-    width: 100%;
-    max-width: 220px;
-    height: auto;
-    margin: 0 auto;
-    border-radius: 14px;
-    border: 1px solid var(--card-border);
-    box-shadow: 0 2px 8px var(--shadow);
-  }
-  .shots figcaption {
-    margin-top: 0.55rem;
-    font-size: 0.82rem;
-    color: var(--fg-muted);
-  }
-  .credit {
-    max-width: 36rem;
-    margin: 1.75rem auto 0;
-    text-align: center;
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--fg-muted);
-  }
-  .credit a { color: var(--fg-muted); text-underline-offset: 2px; }
-  .credit a:hover { color: var(--accent); }
-  @media (max-width: 560px) {
-    main { padding: 5rem 1rem 4rem; }
   }
 </style>
 </head>
@@ -137,21 +67,19 @@
   </div>
   <p class="status" id="status"></p>
 
-  <div class="cta-row cta-row-sources">
-    <a class="btn btn-sm" href="https://github.com/Ran-n/renar-frontend" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
-      <span id="src-github"></span>
-    </a>
-    <a class="btn btn-sm" href="https://gitlab.com/Ran-n/renar-frontend" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
-      <span id="src-gitlab"></span>
-    </a>
-  </div>
   <p class="version-note">
     <a href="releases/" id="all-releases"></a><span id="version-tag"></span>
+    <a class="source-link" href="https://github.com/Ran-n/renar-frontend" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+      <span class="sr-only" id="src-github"></span>
+    </a>
+    <a class="source-link" href="https://gitlab.com/Ran-n/renar-frontend" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+      <span class="sr-only" id="src-gitlab"></span>
+    </a>
   </p>
 
-  <section class="shots">
+  <section class="shots shots-phones">
     <figure>
       <img src="screenshots/home-dark.webp" width="824" height="1720" alt="" loading="lazy">
       <figcaption id="cap-home"></figcaption>
@@ -170,19 +98,17 @@
     </figure>
   </section>
 
-  <div class="notes">
-    <p id="app-langs"></p>
-    <p id="needs-text"></p>
-    <p id="play-protect"></p>
-    <p id="smartscreen"></p>
-  </div>
-  <p class="credit" lang="en" dir="ltr">Film and TV data and pictures from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>; books and covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-
   <footer>
+    <div class="fine-print">
+      <p><span id="app-langs"></span> <span id="needs-text"></span></p>
+      <p id="play-protect"></p>
+      <p id="smartscreen"></p>
+      <p lang="en" dir="ltr">Film and TV data and pictures from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>; books and covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
     <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.1</a>
   </footer>
 </main>
-<script src="../common.js?v=6"></script>
+<script src="../common.js?v=7"></script>
 <script>
 (function () {
   var REPO = 'Ran-n/renar-frontend';

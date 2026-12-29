@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 19:08:41.333404
++ Revised: 	2026/12/29 19:19:13.995413
 -->
 
 # Breren
@@ -23,7 +23,7 @@ other file needs to change.
 Everything actually served at breren.com lives under
 [public/](public/) — `index.html`, `about/`, `licenses/`, `vitralis/`, `timtapper/`, `avalio-lite/`, `burnwarden/`, `deizar/`, `reixa/`, `renar/`, `bromar/`, `siltir/`,
 `releases.js`/`releases.css` and a folder with only `releases/` for each app without a page of its own,
-`common.css`/`common.js`, `icons/`. Repo-only files (this README,
+`app.css`, `common.css`/`common.js`, `icons/`. Repo-only files (this README,
 `CHANGELOG.md`, `docs/`, the license text, ...) stay at the top level.
 Pushes to `main` publish `public/` on GitHub:
 [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)
@@ -103,14 +103,17 @@ their file by its ending in the app's latest GitHub release
 script must match the names the app publishes (e.g.
 `-windows-x86_64-setup.exe`); check them when an app renames its files.
 
-Every app page has the same order: all the downloads on one line, then a row of
-small buttons (the licence key, if the app needs one, and the sources), "All
-releases", the pictures, and the long notes last. The buttons' styles are in
-`common.css`, and the release notes use them too.
+Every app page has the same order: "Open in browser" where there is one, the
+downloads on one line, the licence key if the app needs one, "All releases"
+with the version and the sources as their logos, the pictures, what the app
+does (`.features`), and the practical details small in the footer
+(`.fine-print`). That look is in [public/app.css](public/app.css); a page's own
+`<style>` holds only what no other page has. The buttons are in `common.css`,
+because the release notes use them too.
 
 Apps that need a licence key have a small "Get a licence key" button (`.btn-key`,
 `id="get-key"`, with Clavren's product code in `data-product`), and a sentence in
-the notes that says so (`id="needs-key"`). `common.js` fills in both and the
+the footer that says so (`id="needs-key"`). `common.js` fills in both and the
 address, the product's page on `clavren.breren.com`. The presentation
 of an app (logo, pictures, text) lives here only; Clavren's page stays small.
 
@@ -178,7 +181,7 @@ Keep a Changelog. A private repository gets no page.
 
 Cloudflare and browsers keep `.js` and `.css` files for four hours, while the
 pages themselves change at once. After changing `common.js`, `common.css`,
-`releases.js` or `releases.css`, raise the number in its `?v=N` on every page that
+`app.css`, `releases.js` or `releases.css`, raise the number in its `?v=N` on every page that
 loads it, or new pages run with the old file.
 
 ## Page conventions

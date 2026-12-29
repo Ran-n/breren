@@ -160,7 +160,10 @@
     var list = null;
     var lastItem = null;
     var sublist = null;
-    blocks.forEach(function (block) {
+    // A heading with nothing under it is left out.
+    blocks.filter(function (block, i) {
+      return block.type !== 'heading' || (blocks[i + 1] && blocks[i + 1].type !== 'heading');
+    }).forEach(function (block) {
       if (block.type === 'item') {
         if (!list) list = append(body, 'ul');
         if (block.level && lastItem) {

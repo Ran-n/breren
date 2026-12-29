@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 19:00:51.426529
++ Revised: 	2026/12/29 19:02:11.120746
 -->
 
 # Changelog
@@ -52,7 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Admin, Trebris, Bounty Board, Vitralis, metadata, mkm pocket, Kartres, Orin
   and Selkar. They read each app's public changelog when they open
   ([public/releases.js](public/releases.js)), so a
-  new release shows by itself; translated for every supported locale, except
+  new release shows by itself, and leave out empty headings; translated for every supported locale, except
   the notes themselves.
 
 ### Changed

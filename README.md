@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 18:44:02.855061
++ Revised: 	2026/12/29 18:46:14.379635
 -->
 
 # Breren
@@ -152,6 +152,11 @@ An app's own page (`breren.com/<app>/`) shows the same list in place, in its
 "All releases" fold (`<details id="release-list">`). The changelog is read when
 the fold is first opened. The link to GitHub under the list is for
 downloading older versions.
+
+Cloudflare and browsers keep `.js` and `.css` files for four hours, while the
+pages themselves change at once. After changing `releases.js` or
+`releases.css`, raise the number in `releases.js?v=N` and `releases.css?v=N` on
+every page that loads them, or new pages run with the old script.
 
 `<app>` is the app's public name. It differs from the repository's for
 Renar (renar-frontend), Renar server (`renar-server`, renar-backend), Kartres

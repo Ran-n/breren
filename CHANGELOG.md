@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 18:44:02.948363
++ Revised: 	2026/12/29 18:46:14.445508
 -->
 
 # Changelog
@@ -66,6 +66,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed Renar's Windows button, which led to the list of releases instead of
   the file, because Renar's portable zip has a new name.
+
+- Fixed pages running with an old release-notes script for up to four hours
+  after an update: its address now carries a version number.
 
 - Fixed the Renar icon, which showed the bare spiral on the tile's green tint:
   it now has the app icon's own ground, near-black in dark and white in light.

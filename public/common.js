@@ -698,15 +698,37 @@
     });
   }
 
-  // Points each download button at its asset in the latest GitHub release
+  // The latest release of `repo` as {tag_name, assets: [{name, url}]}, from
+  // GitHub, or from GitLab when GitHub refuses: its API allows only 60
+  // requests an hour from one address.
+  function fetchLatestRelease(repo) {
+    return fetchWithTimeout('https://api.github.com/repos/' + repo + '/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' }
+    }, 'json').then(function (release) {
+      return {
+        tag_name: release.tag_name,
+        assets: release.assets.map(function (a) { return { name: a.name, url: a.browser_download_url }; })
+      };
+    }).catch(function (err) {
+      console.warn(repo + ': GitHub gave no latest release, asking GitLab:', err);
+      return fetchWithTimeout('https://gitlab.com/api/v4/projects/' + encodeURIComponent(repo) +
+        '/releases?per_page=1', {}, 'json').then(function (releases) {
+        if (!releases.length) throw new Error('GitLab has no release either');
+        return {
+          tag_name: releases[0].tag_name,
+          assets: releases[0].assets.links.map(function (a) { return { name: a.name, url: a.direct_asset_url }; })
+        };
+      });
+    });
+  }
+
+  // Points each download button at its asset in the latest release
   // of `repo` and shows the tag in #version-tag. Asset names carry the
   // version (e.g. app-1.3.0-universal.apk), so they're matched by suffix:
   // `suffixes` maps a button id to the suffix it wants. On any failure the
   // buttons keep their href, the releases/latest page.
   function resolveLatestRelease(repo, suffixes) {
-    fetchWithTimeout('https://api.github.com/repos/' + repo + '/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json' }
-    }, 'json')
+    fetchLatestRelease(repo)
       .then(function (release) {
         // A release can also carry files under an app's former name (e.g.
         // burnwarden's claudemeter-… copies): prefer the ones named after
@@ -714,13 +736,13 @@
         var prefix = repo.split('/')[1] + '-';
         Object.keys(suffixes).forEach(function (id) {
           var suffix = suffixes[id];
-          var matches = (release.assets || []).filter(function (a) {
+          var matches = release.assets.filter(function (a) {
             return a.name.slice(-suffix.length) === suffix;
           });
           var asset = matches.filter(function (a) {
             return a.name.indexOf(prefix) === 0;
           })[0] || matches[0];
-          if (asset) document.getElementById(id).href = asset.browser_download_url;
+          if (asset) document.getElementById(id).href = asset.url;
           else console.warn(repo + ': no release asset ending in ' + suffix + ' in ' + release.tag_name);
         });
         if (release.tag_name) document.getElementById('version-tag').textContent = ' · ' + release.tag_name;

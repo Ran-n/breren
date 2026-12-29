@@ -1,5 +1,6 @@
 /*
- * The release-notes pages (breren.com/<app>/releases/), on top of common.css.
+ * The release-notes pages (breren.com/<app>/releases/) and the "All releases"
+ * fold of each app's own page, on top of common.css.
  */
 .app-link {
   display: inline-block;
@@ -78,7 +79,37 @@ a.app-link:hover h1 { color: var(--accent); }
   font-family: ui-monospace, Consolas, "Cascadia Mono", Menlo, monospace;
   font-size: 0.88em;
 }
+
+/* The fold on an app's own page: closed, a small line under the buttons. */
+.release-list { margin: 0 0 1.4rem; font-size: 0.8rem; }
+.release-list > summary {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  color: var(--fg-muted);
+  cursor: pointer;
+  list-style: none;
+}
+.release-list > summary::-webkit-details-marker { display: none; }
+.release-list > summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  transition: transform 0.15s ease;
+}
+.release-list[open] > summary::after { transform: rotate(180deg); }
+.release-list > summary #all-releases { text-decoration: underline; text-underline-offset: 2px; }
+.release-list > summary:hover { color: var(--accent); }
+.release-list > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.release-list .notes-english { margin-bottom: 1rem; }
+.release-list .versions { margin-top: 1rem; }
+.notes-forge { display: block; width: fit-content; margin: 1rem auto 0; font-size: 0.85rem; color: var(--fg-muted); }
+.notes-forge[hidden] { display: none; }
+.notes-forge:hover { color: var(--accent); }
+
 @media (prefers-reduced-motion: reduce) {
+  .release-list > summary::after { transition: none; }
   .version summary::after { transition: none; }
 }
 @media (max-width: 560px) {

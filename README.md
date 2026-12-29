@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 17:34:45.893186
++ Revised: 	2026/12/29 18:44:02.855061
 -->
 
 # Breren
@@ -147,6 +147,11 @@ opens, from GitHub, or from GitLab if GitHub doesn't answer. A new release
 shows within about five minutes, which is how long GitHub keeps the file
 cached. `[Unreleased]` is left out, and the notes stay in the language of
 the changelog (English).
+
+An app's own page (`breren.com/<app>/`) shows the same list in place, in its
+"All releases" fold (`<details id="release-list">`). The changelog is read when
+the fold is first opened. The link to GitHub under the list is for
+downloading older versions.
 
 `<app>` is the app's public name. It differs from the repository's for
 Renar (renar-frontend), Renar server (`renar-server`, renar-backend), Kartres

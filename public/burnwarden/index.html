@@ -19,6 +19,7 @@
 <meta name="description" content="Burnwarden: your Claude plan usage, always one glance away. A small Windows tray app showing your session, week and per-model limits and when each resets.">
 <link rel="icon" type="image/svg+xml" href="../icons/burnwarden.svg">
 <link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../releases.css">
 <style>
   .app-icon {
     display: block;
@@ -96,14 +97,6 @@
   .notes p + p { margin-top: 0.5rem; }
   .notes a { color: var(--fg); text-underline-offset: 2px; overflow-wrap: anywhere; }
   .notes a:hover { color: var(--accent); }
-  .version-note {
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--fg-muted);
-    margin: 0 0 1.4rem;
-  }
-  .version-note a { color: var(--fg-muted); text-underline-offset: 2px; }
-  .version-note a:hover { color: var(--accent); }
   .shots { margin-top: 3rem; }
   .shots-grid {
     display: grid;
@@ -137,7 +130,7 @@
   }
 </style>
 </head>
-<body>
+<body data-repo="Ran-n/burnwarden">
 <main>
   <a class="brand-home" id="brand-home" href="../"></a>
   <div class="toolbar">
@@ -188,9 +181,14 @@
       <span id="src-gitlab"></span>
     </a>
   </div>
-  <p class="version-note">
-    <a href="https://github.com/Ran-n/burnwarden/releases" target="_blank" rel="noopener" id="all-releases"></a><span id="version-tag"></span>
-  </p>
+  <details class="release-list" id="release-list">
+    <summary><span id="all-releases"></span><span id="version-tag"></span></summary>
+    <p class="notes-english" id="notes-english" hidden></p>
+    <p class="notes-status" id="notes-status" role="status"></p>
+    <div class="versions" id="versions"></div>
+    <a class="notes-forge" id="notes-forge" href="https://github.com/Ran-n/burnwarden/releases" target="_blank" rel="noopener" hidden></a>
+    <noscript><a class="notes-forge" href="https://github.com/Ran-n/burnwarden/releases">GitHub</a></noscript>
+  </details>
 
   <section class="shots">
     <figure class="shot-main">
@@ -795,5 +793,6 @@
   BrerenCommon.resolveLatestRelease(REPO, ASSET_SUFFIX);
 })();
 </script>
+<script src="../releases.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 19:02:11.120746
++ Revised: 	2026/12/29 19:08:41.378140
 -->
 
 # Changelog
@@ -62,11 +62,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page instead of GitHub. There, every version has its own downloads: Windows
   installer and portable, Android, macOS and Linux, whichever it published.
 
-- Changed the "Get a licence key" button of the avalio lite and Reixa pages to
-  a link on the words "licence key", in the sentence that says one is needed.
+- Changed the order of the app pages: every download on one line, then the
+  licence key and the sources as small buttons, then the pictures. The long
+  notes, which pushed the sources away from the downloads, come last.
+
+- Changed the "Get a licence key" button to a small one with a key icon, beside
+  the sources.
+
+- Changed Renar's Windows button to download the installer, with the portable
+  version on a button of its own.
 
 - Changed the Bromar and Siltir pages to say that the game needs a licence
-  key, with the same link, now that their released versions ask for it.
+  key, with the button to get one, now that their released versions ask for it.
 
 - Changed the addresses of the shared scripts and styles to carry a version
   number, so an update isn't held back for hours by caches.

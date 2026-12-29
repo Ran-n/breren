@@ -18,7 +18,7 @@
 <title>timtapper</title>
 <meta name="description" content="timtapper: match tracker for the One Piece Trading Card Game. Android, Windows and the browser, fully offline.">
 <link rel="icon" type="image/svg+xml" href="../icons/timtapper.svg">
-<link rel="stylesheet" href="../common.css?v=3">
+<link rel="stylesheet" href="../common.css?v=4">
 <style>
   .app-icon {
     display: block;
@@ -33,58 +33,10 @@
     margin: 0.9rem auto 0;
     line-height: 1.55;
   }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-  .cta-row-primary { margin-bottom: 1rem; }
-  .cta-row-sources { margin-bottom: 0.75rem; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 700;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-  }
-  .btn svg { flex: none; width: 1.25em; height: 1.25em; }
-  .btn-lg {
-    padding: 0.9rem 1.4rem;
-    font-size: 1.02rem;
-    min-width: 15rem;
-    justify-content: center;
-    box-shadow: 0 2px 8px var(--shadow);
-  }
-  .btn-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow); }
-  .btn-download {
-    background: var(--accent);
-    color: var(--bg);
-  }
   .btn-browser {
     background: #1a70bf; /* timtapper's blue, darkened to 5.1:1 under white text */
     color: #ffffff;
   }
-  .btn-md {
-    padding: 0.55rem 1rem;
-    font-size: 0.9rem;
-    color: var(--fg);
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-  }
-  .btn-md:hover { border-color: var(--accent); }
-  .cta-row-secondary { margin-bottom: 1rem; }
-  .btn-sm {
-    padding: 0.35rem 0.7rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--fg-muted);
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-  }
-  .btn-sm:hover { border-color: var(--accent); color: var(--fg); }
   .browser-note, .version-note {
     text-align: center;
     font-size: 0.8rem;
@@ -121,7 +73,6 @@
   }
   @media (max-width: 560px) {
     main { padding: 5rem 1rem 4rem; }
-    .btn-lg { min-width: 0; width: 100%; }
   }
 </style>
 </head>
@@ -146,7 +97,7 @@
     <p class="intro" id="page-intro"></p>
   </header>
 
-  <div class="cta-row cta-row-primary">
+  <div class="cta-row cta-row-downloads">
     <a class="btn btn-lg btn-download" id="dl-android" href="https://github.com/Ran-n/timtapper/releases/latest">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>
       <span id="dl-android-label"></span>
@@ -155,14 +106,12 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45Zm10.95-1.5L24 0v11.4H10.95V1.95ZM0 12.6h9.75v9.45L0 20.7v-8.1Zm10.95 0H24V24l-13.05-1.8V12.6Z"/></svg>
       <span id="dl-windows-label"></span>
     </a>
-  </div>
-  <div class="cta-row cta-row-secondary">
-    <a class="btn btn-md" id="dl-portable" href="https://github.com/Ran-n/timtapper/releases/latest">
+    <a class="btn btn-lg btn-plain" id="dl-portable" href="https://github.com/Ran-n/timtapper/releases/latest">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="13" rx="1.5"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><path d="M10 6h1M13 6h1"/></svg>
       <span id="dl-portable-label"></span>
     </a>
   </div>
-  <div class="cta-row cta-row-primary">
+  <div class="cta-row">
     <a class="btn btn-lg btn-browser" id="open-browser" href="https://timtapper.breren.com/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
       <span id="open-browser-label"></span>
@@ -195,7 +144,7 @@
     <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.0</a>
   </footer>
 </main>
-<script src="../common.js?v=3"></script>
+<script src="../common.js?v=4"></script>
 <script>
 (function () {
   var REPO = 'Ran-n/timtapper';

@@ -18,7 +18,7 @@
 <title>Reixa</title>
 <meta name="description" content="Reixa: your windows, where you left them. A Windows app that divides your monitors into grids and keeps each window in its cell.">
 <link rel="icon" type="image/svg+xml" href="../icons/reixa.svg">
-<link rel="stylesheet" href="../common.css?v=3">
+<link rel="stylesheet" href="../common.css?v=4">
 <style>
   .app-icon {
     display: block;
@@ -31,59 +31,9 @@
     margin: 0.9rem auto 0;
     line-height: 1.55;
   }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-  .cta-row-primary { margin-bottom: 0.75rem; }
-  .cta-row-secondary { margin-bottom: 1.25rem; }
-  .cta-row-sources { margin-bottom: 0.75rem; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 700;
-    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-  }
-  .btn svg { flex: none; width: 1.25em; height: 1.25em; }
-  .btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
-  .btn-hint { font-size: 0.74rem; font-weight: 500; margin-top: 0.1rem; }
-  .btn-lg {
-    padding: 0.85rem 1.5rem;
-    font-size: 1.05rem;
-    min-width: 17rem;
-    justify-content: center;
-    box-shadow: 0 2px 8px var(--shadow);
-  }
-  .btn-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow); }
-  .btn-download {
-    background: var(--accent);
-    color: var(--bg);
-  }
-  .btn-md {
-    padding: 0.55rem 1rem;
-    font-size: 0.9rem;
-    color: var(--fg);
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-  }
-  .btn-md:hover { border-color: var(--accent); }
-  .btn-sm {
-    padding: 0.35rem 0.7rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--fg-muted);
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-  }
-  .btn-sm:hover { border-color: var(--accent); color: var(--fg); }
   .notes {
     max-width: 36rem;
-    margin: 0 auto 1.4rem;
+    margin: 3rem auto 0;
     padding: 0.85rem 1rem;
     border: 1px solid var(--card-border);
     border-radius: 10px;
@@ -123,7 +73,6 @@
   }
   @media (max-width: 560px) {
     main { padding: 5rem 1rem 4rem; }
-    .btn-lg { min-width: 0; width: 100%; }
   }
 </style>
 </head>
@@ -148,28 +97,22 @@
     <p class="intro" id="page-intro"></p>
   </header>
 
-  <div class="cta-row cta-row-primary">
+  <div class="cta-row cta-row-downloads">
     <a class="btn btn-lg btn-download" id="dl-setup" href="https://github.com/Ran-n/reixa/releases/latest">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45Zm10.95-1.5L24 0v11.4H10.95V1.95ZM0 12.6h9.75v9.45L0 20.7v-8.1Zm10.95 0H24V24l-13.05-1.8V12.6Z"/></svg>
       <span class="btn-text"><span id="dl-setup-label"></span><span class="btn-hint" id="dl-setup-hint"></span></span>
     </a>
-  </div>
-  <div class="cta-row cta-row-secondary">
-    <a class="btn btn-md" id="dl-portable" href="https://github.com/Ran-n/reixa/releases/latest">
+    <a class="btn btn-lg btn-plain" id="dl-portable" href="https://github.com/Ran-n/reixa/releases/latest">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="13" rx="1.5"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><path d="M10 6h1M13 6h1"/></svg>
       <span class="btn-text"><span id="dl-portable-label"></span><span class="btn-hint" id="dl-portable-hint"></span></span>
     </a>
   </div>
 
-  <div class="notes">
-    <p id="how-text"></p>
-    <p id="layouts-text"></p>
-    <p id="app-langs"></p>
-    <p><span id="needs-text"></span> <span id="needs-key" data-product="reixa"></span></p>
-    <p id="smartscreen"></p>
-  </div>
-
   <div class="cta-row cta-row-sources">
+    <a class="btn btn-sm btn-key" id="get-key" data-product="reixa" href="https://clavren.breren.com/apply?product=reixa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m11.4 11.6 9.6-9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>
+      <span id="get-key-label"></span>
+    </a>
     <a class="btn btn-sm" href="https://github.com/Ran-n/reixa" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1.1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.6.2 2.9.1 3.2 .8 .8 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
       <span id="src-github"></span>
@@ -191,11 +134,19 @@
     </figure>
   </section>
 
+  <div class="notes">
+    <p id="how-text"></p>
+    <p id="layouts-text"></p>
+    <p id="app-langs"></p>
+    <p><span id="needs-text"></span> <span id="needs-key"></span></p>
+    <p id="smartscreen"></p>
+  </div>
+
   <footer>
     <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.1</a>
   </footer>
 </main>
-<script src="../common.js?v=3"></script>
+<script src="../common.js?v=4"></script>
 <script>
 (function () {
   var REPO = 'Ran-n/reixa';

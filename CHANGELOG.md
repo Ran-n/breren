@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 18:53:43.312751
++ Revised: 	2026/12/29 18:58:44.845203
 -->
 
 # Changelog
@@ -62,11 +62,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page instead of GitHub. A link under the notes still leads there, for older
   downloads.
 
-- Changed the place of "Get a licence key": it now sits in the notes card, on
-  the line that says a key is needed, instead of among the downloads.
+- Changed the "Get a licence key" button of the avalio lite and Reixa pages to
+  a link on the words "licence key", in the sentence that says one is needed.
 
 - Changed the Bromar and Siltir pages to say that the game needs a licence
-  key, with the button to get one, now that their released versions ask for it.
+  key, with the same link, now that their released versions ask for it.
 
 - Changed the addresses of the shared scripts and styles to carry a version
   number, so an update isn't held back for hours by caches.

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 18:53:43.268087
++ Revised: 	2026/12/29 18:58:44.802628
 -->
 
 # Breren
@@ -103,11 +103,12 @@ their file by its ending in the app's latest GitHub release
 script must match the names the app publishes (e.g.
 `-windows-x86_64-setup.exe`); check them when an app renames its files.
 
-Apps that need a licence key say so in the first line of the notes card, with
-the "Get a licence key" button on that same line (`.key-row`, with Clavren's
-product code in the `data-product` of `id="get-key"`). `common.js` fills in both
-texts and the address, the product's page on `clavren.breren.com`. It doesn't
-go among the download buttons: it isn't a download. The presentation
+Apps that need a licence key say so in a plain sentence of the notes card, where
+the words "licence key" are the link to get one (`<span id="needs-key">`, with
+Clavren's product code in `data-product`). `common.js` writes the sentence and
+the address, the product's page on `clavren.breren.com`. It stays plain on
+purpose: as a button, among the downloads or in a row of its own, it disturbed
+the page. The presentation
 of an app (logo, pictures, text) lives here only; Clavren's page stays small.
 
 Deizar's own baselines show a nearly empty board, so its three pairs were

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 18:51:47.103005
++ Revised: 	2026/12/29 18:53:43.312751
 -->
 
 # Changelog
@@ -38,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `breren.com/bromar/` ([public/bromar/index.html](public/bromar/index.html))
   and `breren.com/siltir/` ([public/siltir/index.html](public/siltir/index.html)):
   Windows installer and portable buttons resolved to the latest release, how
-  each game plays, a note that coming versions will need a licence key, the
+  each game plays, the
   SmartScreen warning, source links and light/dark screenshots, translated for
   every supported locale.
 
@@ -61,6 +61,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Reixa, Renar, Bromar and Siltir pages to lead to the app's own release-notes
   page instead of GitHub. A link under the notes still leads there, for older
   downloads.
+
+- Changed the place of "Get a licence key": it now sits in the notes card, on
+  the line that says a key is needed, instead of among the downloads.
+
+- Changed the Bromar and Siltir pages to say that the game needs a licence
+  key, with the button to get one, now that their released versions ask for it.
+
+- Changed the addresses of the shared scripts and styles to carry a version
+  number, so an update isn't held back for hours by caches.
 
 ### Fixed
 

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 18:51:47.045058
++ Revised: 	2026/12/29 18:53:43.268087
 -->
 
 # Breren
@@ -103,9 +103,11 @@ their file by its ending in the app's latest GitHub release
 script must match the names the app publishes (e.g.
 `-windows-x86_64-setup.exe`); check them when an app renames its files.
 
-Apps that need a licence key have a "Get a licence key" button (`id="get-key"`,
-with Clavren's product code in `data-product`); `common.js` gives it its label
-and its address, the product's page on `clavren.breren.com`. The presentation
+Apps that need a licence key say so in the first line of the notes card, with
+the "Get a licence key" button on that same line (`.key-row`, with Clavren's
+product code in the `data-product` of `id="get-key"`). `common.js` fills in both
+texts and the address, the product's page on `clavren.breren.com`. It doesn't
+go among the download buttons: it isn't a download. The presentation
 of an app (logo, pictures, text) lives here only; Clavren's page stays small.
 
 Deizar's own baselines show a nearly empty board, so its three pairs were
@@ -151,11 +153,6 @@ the changelog (English).
 "All releases" on an app's own page (`breren.com/<app>/`) leads here. The link
 to GitHub under the list is for downloading older versions.
 
-Cloudflare and browsers keep `.js` and `.css` files for four hours, while the
-pages themselves change at once. After changing `releases.js` or
-`releases.css`, raise the number in `releases.js?v=N` and `releases.css?v=N` on
-every page that loads them, or new pages run with the old script.
-
 `<app>` is the app's public name. It differs from the repository's for
 Renar (renar-frontend), Renar server (`renar-server`, renar-backend), Kartres
 (kartres-app), Selkar (selkar-frontend), Bounty Board (`bounty-board`,
@@ -166,6 +163,13 @@ To add an app, copy `public/reixa/releases/index.html` to
 the link to the app's own page, and `data-repo` and `data-app` in `<body>`.
 Its repository must be public on both forges and its changelog must follow
 Keep a Changelog. A private repository gets no page.
+
+## Changing a shared script or style
+
+Cloudflare and browsers keep `.js` and `.css` files for four hours, while the
+pages themselves change at once. After changing `common.js`, `common.css`,
+`releases.js` or `releases.css`, raise the number in its `?v=N` on every page that
+loads it, or new pages run with the old file.
 
 ## Page conventions
 

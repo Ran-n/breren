@@ -18,7 +18,7 @@
 <title>Reixa</title>
 <meta name="description" content="Reixa: your windows, where you left them. A Windows app that divides your monitors into grids and keeps each window in its cell.">
 <link rel="icon" type="image/svg+xml" href="../icons/reixa.svg">
-<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="../common.css?v=2">
 <style>
   .app-icon {
     display: block;
@@ -159,13 +159,14 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="13" rx="1.5"/><path d="M9 15v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5"/><path d="M10 6h1M13 6h1"/></svg>
       <span class="btn-text"><span id="dl-portable-label"></span><span class="btn-hint" id="dl-portable-hint"></span></span>
     </a>
-    <a class="btn btn-md" id="get-key" data-product="reixa" href="https://clavren.breren.com/apply?product=reixa">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m11.4 11.6 9.6-9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>
-      <span id="get-key-label"></span>
-    </a>
   </div>
 
   <div class="notes">
+    <div class="key-row">
+      <svg class="key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m11.4 11.6 9.6-9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>
+      <span class="key-text" id="needs-key"></span>
+      <a class="key-link" id="get-key" data-product="reixa" href="https://clavren.breren.com/apply?product=reixa"><span id="get-key-label"></span></a>
+    </div>
     <p id="how-text"></p>
     <p id="layouts-text"></p>
     <p id="app-langs"></p>
@@ -199,7 +200,7 @@
     <a id="license-link" href="../licenses/pbl/">PayBack License (PBL) 2.1</a>
   </footer>
 </main>
-<script src="../common.js"></script>
+<script src="../common.js?v=2"></script>
 <script>
 (function () {
   var REPO = 'Ran-n/reixa';
@@ -218,7 +219,7 @@
       pageTitle: 'Reixa — as túas xanelas, onde as deixaches',
       tagline: 'As túas xanelas, onde as deixaches.',
       intro: 'Reixa divide as túas pantallas en reixas e mantén cada xanela na súa cela. Se moves unha sen querer, volve ao seu sitio.',
-      needs: 'Para Windows 10 (versión 1809) ou posterior, de 64 bits. Precisa unha chave de licenza (BRN-…).',
+      needs: 'Para Windows 10 (versión 1809) ou posterior, de 64 bits.',
       dlSetup: 'Descargar para Windows',
       setupHint: 'Instalador · non precisa permisos de administrador',
       dlPortable: 'Versión portátil',
@@ -236,7 +237,7 @@
       pageTitle: 'Reixa — your windows, where you left them',
       tagline: 'Your windows, where you left them.',
       intro: 'Reixa divides your monitors into grids and keeps each window in its cell. Move one by accident and it goes back.',
-      needs: 'For Windows 10 (version 1809) or newer, 64-bit. Needs a licence key (BRN-…).',
+      needs: 'For Windows 10 (version 1809) or newer, 64-bit.',
       dlSetup: 'Download for Windows',
       setupHint: 'Installer · no administrator rights needed',
       dlPortable: 'Portable version',
@@ -254,7 +255,7 @@
       pageTitle: 'Reixa — viaj fenestroj, kie vi lasis ilin',
       tagline: 'Viaj fenestroj, kie vi lasis ilin.',
       intro: 'Reixa dividas viajn ekranojn en kradojn kaj tenas ĉiun fenestron en ĝia ĉelo. Se vi movas iun hazarde, ĝi revenas.',
-      needs: 'Por Windows 10 (versio 1809) aŭ pli nova, 64-bita. Necesas licencoŝlosilo (BRN-…).',
+      needs: 'Por Windows 10 (versio 1809) aŭ pli nova, 64-bita.',
       dlSetup: 'Elŝuti por Windows',
       setupHint: 'Instalilo · ne bezonas administrantajn rajtojn',
       dlPortable: 'Portebla versio',
@@ -272,7 +273,7 @@
       pageTitle: 'Reixa — tus ventanas, donde las dejaste',
       tagline: 'Tus ventanas, donde las dejaste.',
       intro: 'Reixa divide tus monitores en cuadrículas y mantiene cada ventana en su celda. Si mueves una sin querer, vuelve a su sitio.',
-      needs: 'Para Windows 10 (versión 1809) o posterior, de 64 bits. Necesita una clave de licencia (BRN-…).',
+      needs: 'Para Windows 10 (versión 1809) o posterior, de 64 bits.',
       dlSetup: 'Descargar para Windows',
       setupHint: 'Instalador · no necesita permisos de administrador',
       dlPortable: 'Versión portátil',
@@ -290,7 +291,7 @@
       pageTitle: 'Reixa — vos fenêtres, là où vous les avez laissées',
       tagline: 'Vos fenêtres, là où vous les avez laissées.',
       intro: 'Reixa divise vos écrans en grilles et garde chaque fenêtre dans sa case. Déplacez-en une par accident, elle y revient.',
-      needs: 'Pour Windows 10 (version 1809) ou plus récent, 64 bits. Une clé de licence (BRN-…) est nécessaire.',
+      needs: 'Pour Windows 10 (version 1809) ou plus récent, 64 bits.',
       dlSetup: 'Télécharger pour Windows',
       setupHint: 'Installateur · sans droits d’administrateur',
       dlPortable: 'Version portable',
@@ -308,7 +309,7 @@
       pageTitle: 'Reixa — as tuas janelas, onde as deixaste',
       tagline: 'As tuas janelas, onde as deixaste.',
       intro: 'O Reixa divide os teus monitores em grelhas e mantém cada janela na sua célula. Se moveres uma sem querer, ela volta ao lugar.',
-      needs: 'Para Windows 10 (versão 1809) ou posterior, de 64 bits. Precisa de uma chave de licença (BRN-…).',
+      needs: 'Para Windows 10 (versão 1809) ou posterior, de 64 bits.',
       dlSetup: 'Transferir para Windows',
       setupHint: 'Instalador · não precisa de permissões de administrador',
       dlPortable: 'Versão portátil',
@@ -326,7 +327,7 @@
       pageTitle: 'Reixa — deine Fenster, wo du sie gelassen hast',
       tagline: 'Deine Fenster, wo du sie gelassen hast.',
       intro: 'Reixa teilt deine Monitore in Raster und hält jedes Fenster in seiner Zelle. Verschiebst du eines aus Versehen, kehrt es zurück.',
-      needs: 'Für Windows 10 (Version 1809) oder neuer, 64 Bit. Benötigt einen Lizenzschlüssel (BRN-…).',
+      needs: 'Für Windows 10 (Version 1809) oder neuer, 64 Bit.',
       dlSetup: 'Für Windows herunterladen',
       setupHint: 'Installationsprogramm · keine Administratorrechte nötig',
       dlPortable: 'Portable Version',
@@ -344,7 +345,7 @@
       pageTitle: 'Reixa — le tue finestre, dove le hai lasciate',
       tagline: 'Le tue finestre, dove le hai lasciate.',
       intro: 'Reixa divide i tuoi monitor in griglie e tiene ogni finestra nella sua cella. Se ne sposti una per sbaglio, torna al suo posto.',
-      needs: 'Per Windows 10 (versione 1809) o successivo, a 64 bit. Serve una chiave di licenza (BRN-…).',
+      needs: 'Per Windows 10 (versione 1809) o successivo, a 64 bit.',
       dlSetup: 'Scarica per Windows',
       setupHint: 'Programma di installazione · non servono diritti di amministratore',
       dlPortable: 'Versione portatile',
@@ -362,7 +363,7 @@
       pageTitle: 'Reixa — ваши окна там, где вы их оставили',
       tagline: 'Ваши окна там, где вы их оставили.',
       intro: 'Reixa делит мониторы на сетки и держит каждое окно в своей ячейке. Сдвинете окно случайно — оно вернётся.',
-      needs: 'Для Windows 10 (версия 1809) или новее, 64-разрядной. Нужен лицензионный ключ (BRN-…).',
+      needs: 'Для Windows 10 (версия 1809) или новее, 64-разрядной.',
       dlSetup: 'Скачать для Windows',
       setupHint: 'Установщик · права администратора не нужны',
       dlPortable: 'Портативная версия',
@@ -380,7 +381,7 @@
       pageTitle: 'Reixa — 窗口始终在你放置的位置',
       tagline: '窗口始终在你放置的位置。',
       intro: 'Reixa 把你的显示器划分成网格,让每个窗口待在自己的格子里。不小心移动了,它会自己回去。',
-      needs: '适用于 64 位 Windows 10(版本 1809)或更高版本。需要许可证密钥(BRN-…)。',
+      needs: '适用于 64 位 Windows 10(版本 1809)或更高版本。',
       dlSetup: '下载 Windows 版',
       setupHint: '安装程序 · 无需管理员权限',
       dlPortable: '便携版',
@@ -398,7 +399,7 @@
       pageTitle: 'Reixa — ウィンドウは、置いた場所のままに',
       tagline: 'ウィンドウは、置いた場所のままに。',
       intro: 'Reixa はモニターをグリッドに分け、各ウィンドウをそのマスに保ちます。うっかり動かしても元に戻ります。',
-      needs: '64 ビット版の Windows 10(バージョン 1809)以降に対応。ライセンスキー(BRN-…)が必要です。',
+      needs: '64 ビット版の Windows 10(バージョン 1809)以降に対応。',
       dlSetup: 'Windows 版をダウンロード',
       setupHint: 'インストーラー · 管理者権限は不要',
       dlPortable: 'ポータブル版',
@@ -416,7 +417,7 @@
       pageTitle: 'Reixa — 창은 두었던 그 자리에',
       tagline: '창은 두었던 그 자리에.',
       intro: 'Reixa는 모니터를 격자로 나누고 창마다 제 칸에 머물게 합니다. 실수로 옮겨도 제자리로 돌아갑니다.',
-      needs: '64비트 Windows 10(버전 1809) 이상에서 실행됩니다. 라이선스 키(BRN-…)가 필요합니다.',
+      needs: '64비트 Windows 10(버전 1809) 이상에서 실행됩니다.',
       dlSetup: 'Windows용 다운로드',
       setupHint: '설치 프로그램 · 관리자 권한 필요 없음',
       dlPortable: '포터블 버전',
@@ -434,7 +435,7 @@
       pageTitle: 'Reixa — نوافذك حيث تركتها',
       tagline: 'نوافذك حيث تركتها.',
       intro: 'يقسم Reixa شاشاتك إلى شبكات ويبقي كل نافذة في خليتها. وإن حرّكت إحداها دون قصد عادت إلى مكانها.',
-      needs: 'لنظام Windows 10 (الإصدار 1809) أو أحدث، 64 بت. يحتاج إلى مفتاح ترخيص (BRN-…).',
+      needs: 'لنظام Windows 10 (الإصدار 1809) أو أحدث، 64 بت.',
       dlSetup: 'تنزيل لنظام Windows',
       setupHint: 'مثبّت · لا يحتاج صلاحيات المسؤول',
       dlPortable: 'النسخة المحمولة',
@@ -452,7 +453,7 @@
       pageTitle: 'Reixa — आपकी विंडो, जहाँ आपने छोड़ी थीं',
       tagline: 'आपकी विंडो, जहाँ आपने छोड़ी थीं।',
       intro: 'Reixa आपके मॉनिटरों को ग्रिड में बाँटता है और हर विंडो को उसके खाने में रखता है। गलती से हिल जाए तो वह वापस लौट आती है।',
-      needs: '64-बिट Windows 10 (संस्करण 1809) या नए के लिए। लाइसेंस कुंजी (BRN-…) ज़रूरी है।',
+      needs: '64-बिट Windows 10 (संस्करण 1809) या नए के लिए।',
       dlSetup: 'Windows के लिए डाउनलोड करें',
       setupHint: 'इंस्टॉलर · एडमिनिस्ट्रेटर अधिकार की ज़रूरत नहीं',
       dlPortable: 'पोर्टेबल संस्करण',
@@ -470,7 +471,7 @@
       pageTitle: 'Reixa — আপনার উইন্ডো, যেখানে রেখেছিলেন',
       tagline: 'আপনার উইন্ডো, যেখানে রেখেছিলেন।',
       intro: 'Reixa আপনার মনিটরগুলোকে গ্রিডে ভাগ করে এবং প্রতিটি উইন্ডোকে তার ঘরে রাখে। ভুলে সরিয়ে ফেললে সেটি ফিরে যায়।',
-      needs: '৬৪-বিট Windows 10 (সংস্করণ 1809) বা নতুনতরের জন্য। একটি লাইসেন্স কী (BRN-…) প্রয়োজন।',
+      needs: '৬৪-বিট Windows 10 (সংস্করণ 1809) বা নতুনতরের জন্য।',
       dlSetup: 'Windows-এর জন্য ডাউনলোড করুন',
       setupHint: 'ইনস্টলার · অ্যাডমিনিস্ট্রেটর অধিকার লাগে না',
       dlPortable: 'পোর্টেবল সংস্করণ',
@@ -488,7 +489,7 @@
       pageTitle: 'Reixa — آپ کی ونڈوز، جہاں آپ نے چھوڑی تھیں',
       tagline: 'آپ کی ونڈوز، جہاں آپ نے چھوڑی تھیں۔',
       intro: 'Reixa آپ کے مانیٹروں کو گرڈ میں بانٹتی ہے اور ہر ونڈو کو اس کے خانے میں رکھتی ہے۔ غلطی سے ہل جائے تو وہ واپس لوٹ آتی ہے۔',
-      needs: '64 بٹ Windows 10 (ورژن 1809) یا اس سے نئے کے لیے۔ لائسنس کلید (BRN-…) درکار ہے۔',
+      needs: '64 بٹ Windows 10 (ورژن 1809) یا اس سے نئے کے لیے۔',
       dlSetup: 'Windows کے لیے ڈاؤن لوڈ کریں',
       setupHint: 'انسٹالر · ایڈمنسٹریٹر اختیارات کی ضرورت نہیں',
       dlPortable: 'پورٹیبل ورژن',
@@ -506,7 +507,7 @@
       pageTitle: 'Reixa — پنجره‌هایتان، همان‌جا که گذاشتید',
       tagline: 'پنجره‌هایتان، همان‌جا که گذاشتید.',
       intro: 'Reixa نمایشگرهایتان را به شبکه تقسیم می‌کند و هر پنجره را در خانهٔ خودش نگه می‌دارد. اگر یکی را ناخواسته جابه‌جا کنید، برمی‌گردد.',
-      needs: 'برای Windows 10 (نسخهٔ 1809) یا جدیدتر، ۶۴ بیتی. به کلید مجوز (BRN-…) نیاز دارد.',
+      needs: 'برای Windows 10 (نسخهٔ 1809) یا جدیدتر، ۶۴ بیتی.',
       dlSetup: 'دانلود برای Windows',
       setupHint: 'نصب‌کننده · بدون نیاز به دسترسی مدیر',
       dlPortable: 'نسخهٔ قابل‌حمل',
@@ -524,7 +525,7 @@
       pageTitle: 'Reixa — pencerelerin, bıraktığın yerde',
       tagline: 'Pencerelerin, bıraktığın yerde.',
       intro: 'Reixa monitörlerini ızgaralara böler ve her pencereyi kendi hücresinde tutar. Birini yanlışlıkla oynatırsan yerine döner.',
-      needs: '64 bit Windows 10 (sürüm 1809) veya daha yenisi için. Bir lisans anahtarı (BRN-…) gerekir.',
+      needs: '64 bit Windows 10 (sürüm 1809) veya daha yenisi için.',
       dlSetup: 'Windows için indir',
       setupHint: 'Yükleyici · yönetici hakları gerekmez',
       dlPortable: 'Taşınabilir sürüm',
@@ -542,7 +543,7 @@
       pageTitle: 'Reixa — cửa sổ ở đúng nơi bạn để',
       tagline: 'Cửa sổ ở đúng nơi bạn để.',
       intro: 'Reixa chia màn hình của bạn thành các lưới và giữ mỗi cửa sổ trong ô của nó. Lỡ tay di chuyển, nó sẽ tự quay về.',
-      needs: 'Dành cho Windows 10 (phiên bản 1809) trở lên, 64-bit. Cần có khóa bản quyền (BRN-…).',
+      needs: 'Dành cho Windows 10 (phiên bản 1809) trở lên, 64-bit.',
       dlSetup: 'Tải về cho Windows',
       setupHint: 'Trình cài đặt · không cần quyền quản trị',
       dlPortable: 'Bản di động',
@@ -560,7 +561,7 @@
       pageTitle: 'Reixa — jendelamu, di tempat kamu meninggalkannya',
       tagline: 'Jendelamu, di tempat kamu meninggalkannya.',
       intro: 'Reixa membagi monitormu menjadi kisi dan menjaga tiap jendela di selnya. Jika tak sengaja tergeser, jendela itu kembali.',
-      needs: 'Untuk Windows 10 (versi 1809) atau lebih baru, 64-bit. Perlu kunci lisensi (BRN-…).',
+      needs: 'Untuk Windows 10 (versi 1809) atau lebih baru, 64-bit.',
       dlSetup: 'Unduh untuk Windows',
       setupHint: 'Penginstal · tidak perlu hak administrator',
       dlPortable: 'Versi portabel',
@@ -578,7 +579,7 @@
       pageTitle: 'Reixa — หน้าต่างของคุณ อยู่ตรงที่คุณวางไว้',
       tagline: 'หน้าต่างของคุณ อยู่ตรงที่คุณวางไว้',
       intro: 'Reixa แบ่งจอภาพของคุณเป็นตาราง และให้แต่ละหน้าต่างอยู่ในช่องของมัน ถ้าเผลอขยับ หน้าต่างจะกลับไปที่เดิม',
-      needs: 'สำหรับ Windows 10 (เวอร์ชัน 1809) ขึ้นไป แบบ 64 บิต ต้องใช้คีย์ใบอนุญาต (BRN-…)',
+      needs: 'สำหรับ Windows 10 (เวอร์ชัน 1809) ขึ้นไป แบบ 64 บิต',
       dlSetup: 'ดาวน์โหลดสำหรับ Windows',
       setupHint: 'ตัวติดตั้ง · ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ',
       dlPortable: 'เวอร์ชันพกพา',
@@ -596,7 +597,7 @@
       pageTitle: 'Reixa — madirisha yako, pale ulipoyaacha',
       tagline: 'Madirisha yako, pale ulipoyaacha.',
       intro: 'Reixa hugawa skrini zako kuwa gridi na kuweka kila dirisha kwenye kisanduku chake. Ukilisogeza kwa bahati mbaya, linarudi.',
-      needs: 'Kwa Windows 10 (toleo la 1809) au jipya zaidi, biti 64. Inahitaji ufunguo wa leseni (BRN-…).',
+      needs: 'Kwa Windows 10 (toleo la 1809) au jipya zaidi, biti 64.',
       dlSetup: 'Pakua kwa Windows',
       setupHint: 'Kisakinishi · hakihitaji haki za msimamizi',
       dlPortable: 'Toleo linalobebeka',
@@ -614,7 +615,7 @@
       pageTitle: 'Reixa — మీ విండోలు, మీరు వదిలిన చోటే',
       tagline: 'మీ విండోలు, మీరు వదిలిన చోటే.',
       intro: 'Reixa మీ మానిటర్లను గ్రిడ్‌లుగా విభజించి, ప్రతి విండోను దాని గడిలోనే ఉంచుతుంది. పొరపాటున కదిపితే అది తిరిగి వెళ్తుంది.',
-      needs: '64-బిట్ Windows 10 (వెర్షన్ 1809) లేదా కొత్తదాని కోసం. లైసెన్స్ కీ (BRN-…) అవసరం.',
+      needs: '64-బిట్ Windows 10 (వెర్షన్ 1809) లేదా కొత్తదాని కోసం.',
       dlSetup: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
       setupHint: 'ఇన్‌స్టాలర్ · అడ్మినిస్ట్రేటర్ హక్కులు అవసరం లేదు',
       dlPortable: 'పోర్టబుల్ వెర్షన్',
@@ -632,7 +633,7 @@
       pageTitle: 'Reixa — உங்கள் சாளரங்கள், நீங்கள் விட்ட இடத்திலேயே',
       tagline: 'உங்கள் சாளரங்கள், நீங்கள் விட்ட இடத்திலேயே.',
       intro: 'Reixa உங்கள் திரைகளைக் கட்டங்களாகப் பிரித்து, ஒவ்வொரு சாளரத்தையும் அதன் கட்டத்திலேயே வைத்திருக்கும். தவறுதலாக நகர்த்தினால் அது திரும்பிவிடும்.',
-      needs: '64-பிட் Windows 10 (பதிப்பு 1809) அல்லது புதியதற்கு. உரிம விசை (BRN-…) தேவை.',
+      needs: '64-பிட் Windows 10 (பதிப்பு 1809) அல்லது புதியதற்கு.',
       dlSetup: 'Windows-க்கு பதிவிறக்கு',
       setupHint: 'நிறுவி · நிர்வாகி உரிமைகள் தேவையில்லை',
       dlPortable: 'கையடக்கப் பதிப்பு',
@@ -650,7 +651,7 @@
       pageTitle: 'Reixa — ਤੁਹਾਡੀਆਂ ਵਿੰਡੋਆਂ, ਜਿੱਥੇ ਤੁਸੀਂ ਛੱਡੀਆਂ ਸਨ',
       tagline: 'ਤੁਹਾਡੀਆਂ ਵਿੰਡੋਆਂ, ਜਿੱਥੇ ਤੁਸੀਂ ਛੱਡੀਆਂ ਸਨ।',
       intro: 'Reixa ਤੁਹਾਡੇ ਮਾਨੀਟਰਾਂ ਨੂੰ ਗਰਿੱਡਾਂ ਵਿੱਚ ਵੰਡਦੀ ਹੈ ਅਤੇ ਹਰ ਵਿੰਡੋ ਨੂੰ ਉਸ ਦੇ ਖਾਨੇ ਵਿੱਚ ਰੱਖਦੀ ਹੈ। ਗਲਤੀ ਨਾਲ ਹਿੱਲ ਜਾਵੇ ਤਾਂ ਉਹ ਵਾਪਸ ਮੁੜ ਆਉਂਦੀ ਹੈ।',
-      needs: '64-ਬਿਟ Windows 10 (ਵਰਜਨ 1809) ਜਾਂ ਨਵੇਂ ਲਈ। ਲਾਇਸੈਂਸ ਕੁੰਜੀ (BRN-…) ਲੋੜੀਂਦੀ ਹੈ।',
+      needs: '64-ਬਿਟ Windows 10 (ਵਰਜਨ 1809) ਜਾਂ ਨਵੇਂ ਲਈ।',
       dlSetup: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
       setupHint: 'ਇੰਸਟਾਲਰ · ਐਡਮਿਨਿਸਟ੍ਰੇਟਰ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਨਹੀਂ',
       dlPortable: 'ਪੋਰਟੇਬਲ ਵਰਜਨ',

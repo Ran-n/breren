@@ -91,6 +91,7 @@
       backToHome: '← Volver a Breren',
       redrawLogo: 'Volver debuxar o logotipo',
       goHome: 'Ir ao inicio',
+      needsKey: 'Precisa unha chave de licenza (BRN-…).',
       getKey: 'Conseguir unha chave de licenza'
     },
     en: {
@@ -102,6 +103,7 @@
       backToHome: '← Back to Breren',
       redrawLogo: 'Redraw the logo',
       goHome: 'Go to the home page',
+      needsKey: 'Needs a licence key (BRN-…).',
       getKey: 'Get a licence key'
     },
     eo: {
@@ -113,6 +115,7 @@
       backToHome: '← Reen al Breren',
       redrawLogo: 'Redesegni la emblemon',
       goHome: 'Iri al la ĉefpaĝo',
+      needsKey: 'Necesas licencoŝlosilo (BRN-…).',
       getKey: 'Akiri licencoŝlosilon'
     },
     es: {
@@ -124,6 +127,7 @@
       backToHome: '← Volver a Breren',
       redrawLogo: 'Volver a dibujar el logotipo',
       goHome: 'Ir al inicio',
+      needsKey: 'Necesita una clave de licencia (BRN-…).',
       getKey: 'Conseguir una clave de licencia'
     },
     fr: {
@@ -135,6 +139,7 @@
       backToHome: '← Retour à Breren',
       redrawLogo: 'Redessiner le logo',
       goHome: 'Aller à l\'accueil',
+      needsKey: 'Une clé de licence (BRN-…) est nécessaire.',
       getKey: 'Obtenir une clé de licence'
     },
     pt: {
@@ -146,6 +151,7 @@
       backToHome: '← Voltar à Breren',
       redrawLogo: 'Voltar a desenhar o logótipo',
       goHome: 'Ir para o início',
+      needsKey: 'Precisa de uma chave de licença (BRN-…).',
       getKey: 'Obter uma chave de licença'
     },
     de: {
@@ -157,6 +163,7 @@
       backToHome: '← Zurück zu Breren',
       redrawLogo: 'Logo neu zeichnen',
       goHome: 'Zur Startseite',
+      needsKey: 'Benötigt einen Lizenzschlüssel (BRN-…).',
       getKey: 'Lizenzschlüssel holen'
     },
     it: {
@@ -168,6 +175,7 @@
       backToHome: '← Torna a Breren',
       redrawLogo: 'Ridisegna il logo',
       goHome: 'Vai alla home page',
+      needsKey: 'Serve una chiave di licenza (BRN-…).',
       getKey: 'Ottieni una chiave di licenza'
     },
     ru: {
@@ -179,6 +187,7 @@
       backToHome: '← Назад к Breren',
       redrawLogo: 'Перерисовать логотип',
       goHome: 'На главную',
+      needsKey: 'Нужен лицензионный ключ (BRN-…).',
       getKey: 'Получить лицензионный ключ'
     },
     zh: {
@@ -190,6 +199,7 @@
       backToHome: '← 返回 Breren',
       redrawLogo: '重新绘制标志',
       goHome: '前往首页',
+      needsKey: '需要许可证密钥(BRN-…)。',
       getKey: '获取许可证密钥'
     },
     ja: {
@@ -201,6 +211,7 @@
       backToHome: '← Breren に戻る',
       redrawLogo: 'ロゴを描き直す',
       goHome: 'ホームへ移動',
+      needsKey: 'ライセンスキー(BRN-…)が必要です。',
       getKey: 'ライセンスキーを入手'
     },
     ko: {
@@ -212,6 +223,7 @@
       backToHome: '← Breren으로 돌아가기',
       redrawLogo: '로고 다시 그리기',
       goHome: '홈으로 이동',
+      needsKey: '라이선스 키(BRN-…)가 필요합니다.',
       getKey: '라이선스 키 받기'
     },
     ar: {
@@ -223,6 +235,7 @@
       backToHome: '← العودة إلى Breren',
       redrawLogo: 'إعادة رسم الشعار',
       goHome: 'الانتقال إلى الصفحة الرئيسية',
+      needsKey: 'يحتاج إلى مفتاح ترخيص (BRN-…).',
       getKey: 'الحصول على مفتاح ترخيص'
     },
     hi: {
@@ -234,6 +247,7 @@
       backToHome: '← Breren पर वापस जाएँ',
       redrawLogo: 'लोगो फिर से बनाएँ',
       goHome: 'होम पेज पर जाएँ',
+      needsKey: 'लाइसेंस कुंजी (BRN-…) ज़रूरी है।',
       getKey: 'लाइसेंस कुंजी पाएँ'
     },
     bn: {
@@ -245,6 +259,7 @@
       backToHome: '← Breren-এ ফিরে যান',
       redrawLogo: 'লোগো আবার আঁকুন',
       goHome: 'হোম পেজে যান',
+      needsKey: 'একটি লাইসেন্স কী (BRN-…) প্রয়োজন।',
       getKey: 'লাইসেন্স কী নিন'
     },
     ur: {
@@ -256,6 +271,7 @@
       backToHome: '← Breren پر واپس جائیں',
       redrawLogo: 'لوگو دوبارہ بنائیں',
       goHome: 'ہوم پیج پر جائیں',
+      needsKey: 'لائسنس کلید (BRN-…) درکار ہے۔',
       getKey: 'لائسنس کلید حاصل کریں'
     },
     fa: {
@@ -267,6 +283,7 @@
       backToHome: '← بازگشت به Breren',
       redrawLogo: 'ترسیم دوباره لوگو',
       goHome: 'رفتن به صفحه اصلی',
+      needsKey: 'به کلید مجوز (BRN-…) نیاز دارد.',
       getKey: 'دریافت کلید مجوز'
     },
     tr: {
@@ -278,6 +295,7 @@
       backToHome: '← Breren’e dön',
       redrawLogo: 'Logoyu yeniden çiz',
       goHome: 'Ana sayfaya git',
+      needsKey: 'Bir lisans anahtarı (BRN-…) gerekir.',
       getKey: 'Lisans anahtarı al'
     },
     vi: {
@@ -289,6 +307,7 @@
       backToHome: '← Quay lại Breren',
       redrawLogo: 'Vẽ lại logo',
       goHome: 'Về trang chủ',
+      needsKey: 'Cần có khóa bản quyền (BRN-…).',
       getKey: 'Nhận khóa bản quyền'
     },
     id: {
@@ -300,6 +319,7 @@
       backToHome: '← Kembali ke Breren',
       redrawLogo: 'Gambar ulang logo',
       goHome: 'Ke beranda',
+      needsKey: 'Perlu kunci lisensi (BRN-…).',
       getKey: 'Dapatkan kunci lisensi'
     },
     th: {
@@ -311,6 +331,7 @@
       backToHome: '← กลับไปที่ Breren',
       redrawLogo: 'วาดโลโก้ใหม่',
       goHome: 'ไปที่หน้าแรก',
+      needsKey: 'ต้องใช้คีย์ใบอนุญาต (BRN-…)',
       getKey: 'รับคีย์ใบอนุญาต'
     },
     sw: {
@@ -322,6 +343,7 @@
       backToHome: '← Rudi Breren',
       redrawLogo: 'Chora nembo upya',
       goHome: 'Nenda ukurasa wa mwanzo',
+      needsKey: 'Inahitaji ufunguo wa leseni (BRN-…).',
       getKey: 'Pata ufunguo wa leseni'
     },
     te: {
@@ -333,6 +355,7 @@
       backToHome: '← Breren‌కు తిరిగి వెళ్లండి',
       redrawLogo: 'లోగోను మళ్లీ గీయండి',
       goHome: 'హోమ్ పేజీకి వెళ్లండి',
+      needsKey: 'లైసెన్స్ కీ (BRN-…) అవసరం.',
       getKey: 'లైసెన్స్ కీని పొందండి'
     },
     ta: {
@@ -344,6 +367,7 @@
       backToHome: '← Breren‌க்குத் திரும்பு',
       redrawLogo: 'லோகோவை மீண்டும் வரை',
       goHome: 'முகப்புப் பக்கத்திற்குச் செல்',
+      needsKey: 'உரிம விசை (BRN-…) தேவை.',
       getKey: 'உரிம விசையைப் பெறுக'
     },
     pa: {
@@ -355,6 +379,7 @@
       backToHome: '← ਵਾਪਸ Breren ਵੱਲ',
       redrawLogo: 'ਲੋਗੋ ਮੁੜ ਬਣਾਓ',
       goHome: 'ਮੁੱਖ ਪੰਨੇ ’ਤੇ ਜਾਓ',
+      needsKey: 'ਲਾਇਸੈਂਸ ਕੁੰਜੀ (BRN-…) ਲੋੜੀਂਦੀ ਹੈ।',
       getKey: 'ਲਾਇਸੈਂਸ ਕੁੰਜੀ ਲਵੋ'
     }
   };
@@ -565,11 +590,13 @@
   var KEY_PAGE = 'https://clavren.breren.com/apply?product=';
   var KEY_PAGE_LANGS = ['gl', 'en', 'es'];
 
-  // Fills a page's <a id="get-key" data-product="CODE"> button, for the apps
-  // that need a licence key: its label, and its product's page on Clavren.
+  // Fills a page's .key-row, for the apps that need a licence key: the text
+  // that says so, and <a id="get-key" data-product="CODE">, which leads to the
+  // product's page on Clavren.
   function applyKeyLink(t, lang) {
     var link = document.getElementById('get-key');
     if (!link) return;
+    document.getElementById('needs-key').textContent = t('needsKey');
     document.getElementById('get-key-label').textContent = t('getKey');
     link.href = KEY_PAGE + encodeURIComponent(link.dataset.product) +
       (KEY_PAGE_LANGS.indexOf(lang) === -1 ? '' : '&lang=' + lang);

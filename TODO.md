@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/11 11:25:52.068407
-+ Revised: 	2026/12/28 12:04:00.290056
++ Revised: 	2026/12/29 18:53:43.357551
 -->
 
 # TODO
@@ -20,7 +20,7 @@ Next item number: 6
 
 - [2. Audit the whole history for leaked secrets and personal data](#2-audit-the-whole-history-for-leaked-secrets-and-personal-data)
 - [3. Check the project against the global standards and file the gaps](#3-check-the-project-against-the-global-standards-and-file-the-gaps)
-- [5. Give Bromar and Siltir their licence key buttons](#5-give-bromar-and-siltir-their-licence-key-buttons)
+- [5. Retake Bromar's and Siltir's pictures](#5-retake-bromars-and-siltirs-pictures)
 
 ## Adding an item
 
@@ -289,36 +289,31 @@ audits and files; the filed items do the work.
 
 ---
 
-## 5. Give Bromar and Siltir their licence key buttons
+## 5. Retake Bromar's and Siltir's pictures
 
-**Why:** the published Bromar 0.1.0 and Siltir 0.1.1 open without a key, so their pages say "Coming versions will need
-a licence key" and have no key button; on 2026-12-28 `clavren.breren.com/apply?product=bromar` and `?product=siltir`
-answered "This product isn't available". The download buttons follow the newest release by themselves, so the text is
-wrong as soon as a licensed version is out.
-**Goal:** each page says that the game needs a licence key and has the "Get a licence key" button, as Reixa's does.
+**Why:** the pictures on `breren.com/bromar/` and `breren.com/siltir/` show Bromar 0.1.0 and Siltir 0.1.1. Bromar 0.2.0
+draws the food and gold of each region on the map, and Siltir 0.2.0 and 0.3.0 changed how the ground, the leaves and the
+soft shadows are drawn, so the pages may show games that look different from the download.
+**Goal:** the pictures show the released version of each game.
 
 ### Behaviour
-- Do each game when its licensed version is the latest GitHub release and its key page on Clavren opens a form. They
-  may be ready at different times.
-- The pages never call the games free. Mention the trial only if the released version has it.
+- The same scenes as now, in the same light and dark pairs and sizes. A picture that looks the same is left alone.
 
 ### Out of scope
-- The game repositories and Clavren.
+- The game repositories and the texts of the pages.
 
 ### Implementation
-1. `public/<game>/index.html`: copy the `<a id="get-key">` block of `public/reixa/index.html` after `dl-portable`, with
-   `data-product` and `href` set to the game's code (`bromar`, `siltir`).
-2. Same file, `needs` in all 25 languages: replace the sentence about coming versions with Reixa's one about the key.
-3. Retake the screenshots if the game looks different (README, "Keeping an app's tile and page current").
+1. In each game's repository, at the tag of its latest release, draw the scenes that `README.md` lists under "Keeping an
+   app's tile and page current", with `bromar-look` and `siltir-look`.
+2. Compare each one with the file in `public/<game>/screenshots/` and replace those that differ, as 1440x810 WebP.
 
 ### Tests
 - None automated: follow "Checking a Change" in `CONTRIBUTING.md`.
 
 ### Docs
-- `README.md`: the versions the screenshots show, if retaken. Changelog: "Added a "Get a licence key" button to the
-  <game> page, which now says that the game needs a key."
+- `README.md`: the versions the pictures show. Changelog: "Changed the Bromar and Siltir pictures to their released
+  versions."
 
 ### Done when
-- [ ] The button opens the game's form on Clavren in Galician, English and Spanish.
-- [ ] No language still says that coming versions will need a key.
-- [ ] Both download buttons lead to the licensed version's files.
+- [ ] Each picture on both pages matches the released game, in light and dark.
+- [ ] `README.md` names the versions they show.

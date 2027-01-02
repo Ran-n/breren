@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.586825
-+ Revised: 	2026/12/29 19:19:13.995413
++ Revised: 	2027/01/02 18:37:40.781746
 -->
 
 # Breren
@@ -91,7 +91,7 @@ them with the app's repo:
 | `burnwarden/screenshots/` | burnwarden `crates/tools/ui-tests/baselines/`: `<name>-light-normal.png` and `<name>-dark-normal.png` as `<name>-light.png` and `<name>-dark.png` |
 | `deizar/screenshots/` | not copied: taken from a debug build of deizar in its test mode, see below |
 | `reixa/screenshots/` | reixa `target/pictures/light.png` and `dark.png`, which its tests draw, as `grids-light.png` and `grids-dark.png` |
-| `renar/screenshots/` | the dark picture inside each of renar-frontend's `assets/screenshots/<name>.svg` (`<g class="dark">`, a base64 WebP), as `<name>-dark.webp` |
+| `renar/screenshots/` | not copied: taken from the web version, see below |
 | `bromar/screenshots/` | not copied: drawn by bromar's `bromar-look`, see below |
 | `siltir/screenshots/` | not copied: drawn by siltir's `siltir-look`, see below |
 
@@ -126,6 +126,13 @@ fixes the clock. The window is captured with `PrintWindow`: `board` at
 960×348 with 18 places, `convert` (converter at 09:30, 12 places) and `search`
 ("new" typed) at 860×400. They show 0.1.0; in later versions the converter
 takes three rows below 940 px.
+
+Renar's pictures show 0.35.0. They are the released web version (`renar.app`) in
+Chromium at 412×860 points and twice the pixels, dark, in Roboto as on Android,
+saved as WebP. Every request it makes to `api.renar.app` is answered by
+renar-backend's `renar-contract-server` on the same computer, filled with the
+made-up account of renar-frontend's `tests/integration/test_visual_readme.py`,
+so no real account is involved.
 
 Bromar's and Siltir's pictures come from the tools that draw each game without
 a window (`cargo run --release -p bromar-look -- <folder>` and

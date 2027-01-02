@@ -72,7 +72,7 @@ name = "Get started"
   id = "renar"
   name = "Renar"
   url = "https://breren.com/renar/"
-  description = "Keeps track of your films, series and books — what you’re on, what comes next and what you thought of it. Android and Windows, pre-release."
+  description = "Keeps track of your films, series and books — what you’re on, what comes next and what you thought of it. Android, Windows and the browser, pre-release."
   icon = "icons/renar.svg"
   color = "#3f6c5f"
 

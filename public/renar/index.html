@@ -28,6 +28,10 @@
     text-wrap: balance;
     color: var(--fg-muted);
   }
+  .btn-browser {
+    background: #3f6c5f; /* Renar's green, as on its tile: 6:1 under white text */
+    color: #ffffff;
+  }
 </style>
 </head>
 <body>
@@ -51,6 +55,12 @@
     <p class="intro" id="page-intro"></p>
   </header>
 
+  <div class="cta-row">
+    <a class="btn btn-lg btn-browser" id="open-browser" href="https://renar.app/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+      <span class="btn-text"><span id="open-browser-label"></span><span class="btn-hint" id="browser-note"></span></span>
+    </a>
+  </div>
   <div class="cta-row cta-row-downloads">
     <a class="btn btn-lg btn-download" id="dl-android" href="https://github.com/Ran-n/renar-frontend/releases/latest">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>
@@ -128,6 +138,8 @@
       tagline: 'Todo o que ves e les, nun só lugar.',
       intro: 'Renar leva a conta das túas películas, series e libros: por onde vas, que vén despois e que che pareceu. Marca un episodio cun toque, apunta a páxina na que quedaches e segue os teus amigos.',
       status: 'Versión previa: funciona e úsase a diario, pero aínda pode cambiar antes da 1.0.',
+      openBrowser: 'Abrir no navegador',
+      browserNote: 'Funciona en calquera navegador, iPhone incluído',
       dlAndroid: 'Descargar para Android',
       androidHint: 'Para case todos os móbiles',
       dlWindows: 'Descargar para Windows',
@@ -151,6 +163,8 @@
       tagline: 'Everything you watch and read, in one place.',
       intro: 'Renar keeps track of your films, series and books: what you’re on, what comes next and what you thought of it. Mark an episode with one tap, note the page you reached, and follow your friends.',
       status: 'Pre-release: it works and is in daily use, but things may still change before 1.0.',
+      openBrowser: 'Open in browser',
+      browserNote: 'Runs in any browser, iPhones included',
       dlAndroid: 'Download for Android',
       androidHint: 'For nearly every phone',
       dlWindows: 'Download for Windows',
@@ -174,6 +188,8 @@
       tagline: 'Ĉio, kion vi spektas kaj legas, en unu loko.',
       intro: 'Renar memoras viajn filmojn, seriojn kaj librojn: kie vi estas, kio sekvas kaj kion vi opiniis. Marku epizodon per unu tuŝo, notu la paĝon, kiun vi atingis, kaj sekvu viajn amikojn.',
       status: 'Antaŭversio: ĝi funkcias kaj estas uzata ĉiutage, sed aferoj ankoraŭ povas ŝanĝiĝi antaŭ 1.0.',
+      openBrowser: 'Malfermi en retumilo',
+      browserNote: 'Funkcias en iu ajn retumilo, ankaŭ en iPhone',
       dlAndroid: 'Elŝuti por Android',
       androidHint: 'Por preskaŭ ĉiu telefono',
       dlWindows: 'Elŝuti por Windows',
@@ -197,6 +213,8 @@
       tagline: 'Todo lo que ves y lees, en un solo lugar.',
       intro: 'Renar lleva la cuenta de tus películas, series y libros: por dónde vas, qué viene después y qué te pareció. Marca un episodio con un toque, apunta la página en la que te quedaste y sigue a tus amigos.',
       status: 'Versión preliminar: funciona y se usa a diario, pero aún puede cambiar antes de la 1.0.',
+      openBrowser: 'Abrir en el navegador',
+      browserNote: 'Funciona en cualquier navegador, iPhone incluido',
       dlAndroid: 'Descargar para Android',
       androidHint: 'Para casi todos los móviles',
       dlWindows: 'Descargar para Windows',
@@ -220,6 +238,8 @@
       tagline: 'Tout ce que vous regardez et lisez, au même endroit.',
       intro: 'Renar garde le fil de vos films, séries et livres : où vous en êtes, ce qui vient ensuite et ce que vous en avez pensé. Marquez un épisode d’un geste, notez la page où vous êtes et suivez vos amis.',
       status: 'Préversion : elle fonctionne et sert tous les jours, mais des choses peuvent encore changer avant la 1.0.',
+      openBrowser: 'Ouvrir dans le navigateur',
+      browserNote: 'Fonctionne dans tout navigateur, iPhone compris',
       dlAndroid: 'Télécharger pour Android',
       androidHint: 'Pour presque tous les téléphones',
       dlWindows: 'Télécharger pour Windows',
@@ -243,6 +263,8 @@
       tagline: 'Tudo o que vês e lês, num só lugar.',
       intro: 'O Renar acompanha os teus filmes, séries e livros: onde vais, o que vem a seguir e o que achaste. Marca um episódio com um toque, anota a página onde ficaste e segue os teus amigos.',
       status: 'Pré-lançamento: funciona e é usado todos os dias, mas ainda pode mudar antes da 1.0.',
+      openBrowser: 'Abrir no navegador',
+      browserNote: 'Funciona em qualquer navegador, incluindo iPhone',
       dlAndroid: 'Transferir para Android',
       androidHint: 'Para quase todos os telemóveis',
       dlWindows: 'Transferir para Windows',
@@ -266,6 +288,8 @@
       tagline: 'Alles, was du schaust und liest, an einem Ort.',
       intro: 'Renar merkt sich deine Filme, Serien und Bücher: wo du gerade bist, was als Nächstes kommt und wie es dir gefallen hat. Hake eine Folge mit einem Tippen ab, notiere die Seite, auf der du bist, und folge deinen Freunden.',
       status: 'Vorabversion: Sie funktioniert und ist täglich im Einsatz, aber bis 1.0 kann sich noch etwas ändern.',
+      openBrowser: 'Im Browser öffnen',
+      browserNote: 'Läuft in jedem Browser, auch auf dem iPhone',
       dlAndroid: 'Für Android herunterladen',
       androidHint: 'Für fast jedes Handy',
       dlWindows: 'Für Windows herunterladen',
@@ -289,6 +313,8 @@
       tagline: 'Tutto quello che guardi e leggi, in un unico posto.',
       intro: 'Renar tiene traccia dei tuoi film, serie e libri: a che punto sei, cosa viene dopo e cosa ne hai pensato. Segna un episodio con un tocco, annota la pagina a cui sei arrivato e segui i tuoi amici.',
       status: 'Versione preliminare: funziona ed è usata ogni giorno, ma qualcosa può ancora cambiare prima della 1.0.',
+      openBrowser: 'Apri nel browser',
+      browserNote: 'Funziona in qualsiasi browser, iPhone compreso',
       dlAndroid: 'Scarica per Android',
       androidHint: 'Per quasi tutti i telefoni',
       dlWindows: 'Scarica per Windows',
@@ -312,6 +338,8 @@
       tagline: 'Всё, что вы смотрите и читаете, в одном месте.',
       intro: 'Renar ведёт учёт ваших фильмов, сериалов и книг: где вы остановились, что дальше и что вы об этом думаете. Отмечайте серию одним касанием, записывайте страницу, до которой дошли, и подписывайтесь на друзей.',
       status: 'Предварительная версия: она работает и используется каждый день, но до 1.0 что-то ещё может измениться.',
+      openBrowser: 'Открыть в браузере',
+      browserNote: 'Работает в любом браузере, включая iPhone',
       dlAndroid: 'Скачать для Android',
       androidHint: 'Почти для любого телефона',
       dlWindows: 'Скачать для Windows',
@@ -335,6 +363,8 @@
       tagline: '你看的、读的,尽在一处。',
       intro: 'Renar 记录你的电影、剧集和书籍:看到哪里、接下来是什么、你觉得怎么样。轻点一下即可标记一集,记下读到的页码,还能关注朋友。',
       status: '预发布版本:功能可用,每天都有人在用,但在 1.0 之前仍可能有变化。',
+      openBrowser: '在浏览器中打开',
+      browserNote: '可在任何浏览器中运行,包括 iPhone',
       dlAndroid: '下载 Android 版',
       androidHint: '适用于几乎所有手机',
       dlWindows: '下载 Windows 版',
@@ -358,6 +388,8 @@
       tagline: '観るものも読むものも、すべて 1 か所に。',
       intro: 'Renar は映画、ドラマ、本を記録します。どこまで進んだか、次は何か、どう感じたか。ワンタップでエピソードをチェックし、読んだページを書き留め、友だちをフォローできます。',
       status: 'プレリリース版:動作しており毎日使われていますが、1.0 までに変わる可能性があります。',
+      openBrowser: 'ブラウザで開く',
+      browserNote: 'iPhone を含むあらゆるブラウザで動作します',
       dlAndroid: 'Android 版をダウンロード',
       androidHint: 'ほぼすべてのスマートフォンに対応',
       dlWindows: 'Windows 版をダウンロード',
@@ -381,6 +413,8 @@
       tagline: '보고 읽는 모든 것을 한곳에.',
       intro: 'Renar는 영화, 시리즈, 책을 기록합니다. 어디까지 봤는지, 다음은 무엇인지, 어떻게 느꼈는지. 한 번의 탭으로 에피소드를 표시하고, 읽은 쪽수를 적고, 친구를 팔로우하세요.',
       status: '사전 출시 버전: 잘 작동하고 매일 쓰이고 있지만 1.0 전까지 바뀔 수 있습니다.',
+      openBrowser: '브라우저에서 열기',
+      browserNote: 'iPhone을 포함한 모든 브라우저에서 실행됩니다',
       dlAndroid: 'Android용 다운로드',
       androidHint: '거의 모든 휴대전화용',
       dlWindows: 'Windows용 다운로드',
@@ -404,6 +438,8 @@
       tagline: 'كل ما تشاهده وتقرؤه، في مكان واحد.',
       intro: 'يتابع Renar أفلامك ومسلسلاتك وكتبك: أين وصلت، وما التالي، وما رأيك فيه. علّم الحلقة بلمسة واحدة، ودوّن الصفحة التي بلغتها، وتابع أصدقاءك.',
       status: 'إصدار تجريبي مبكر: يعمل ويُستخدم يوميًا، لكن قد تتغير بعض الأمور قبل الإصدار 1.0.',
+      openBrowser: 'فتح في المتصفح',
+      browserNote: 'يعمل في أي متصفح، بما في ذلك iPhone',
       dlAndroid: 'تنزيل لنظام Android',
       androidHint: 'لجميع الهواتف تقريبًا',
       dlWindows: 'تنزيل لنظام Windows',
@@ -427,6 +463,8 @@
       tagline: 'जो कुछ आप देखते और पढ़ते हैं, सब एक ही जगह।',
       intro: 'Renar आपकी फ़िल्मों, सीरीज़ और किताबों का हिसाब रखता है: आप कहाँ तक पहुँचे, आगे क्या है और आपको कैसा लगा। एक टैप से एपिसोड पर निशान लगाएँ, जिस पेज तक पढ़ा उसे लिख लें और दोस्तों को फ़ॉलो करें।',
       status: 'प्री-रिलीज़: यह काम करता है और रोज़ इस्तेमाल होता है, पर 1.0 से पहले कुछ चीज़ें बदल सकती हैं।',
+      openBrowser: 'ब्राउज़र में खोलें',
+      browserNote: 'किसी भी ब्राउज़र में चलता है, iPhone सहित',
       dlAndroid: 'Android के लिए डाउनलोड करें',
       androidHint: 'लगभग हर फ़ोन के लिए',
       dlWindows: 'Windows के लिए डाउनलोड करें',
@@ -450,6 +488,8 @@
       tagline: 'আপনি যা দেখেন আর পড়েন, সব এক জায়গায়।',
       intro: 'Renar আপনার সিনেমা, সিরিজ আর বইয়ের হিসাব রাখে: কোথায় আছেন, এরপর কী, আর কেমন লেগেছে। এক ট্যাপে পর্ব চিহ্নিত করুন, কত পাতা পর্যন্ত পড়েছেন লিখে রাখুন, আর বন্ধুদের অনুসরণ করুন।',
       status: 'প্রাক-প্রকাশ সংস্করণ: এটি কাজ করে এবং প্রতিদিন ব্যবহৃত হয়, তবে 1.0-এর আগে কিছু বদলাতে পারে।',
+      openBrowser: 'ব্রাউজারে খুলুন',
+      browserNote: 'iPhone সহ যেকোনো ব্রাউজারে চলে',
       dlAndroid: 'Android-এর জন্য ডাউনলোড করুন',
       androidHint: 'প্রায় সব ফোনের জন্য',
       dlWindows: 'Windows-এর জন্য ডাউনলোড করুন',
@@ -473,6 +513,8 @@
       tagline: 'جو کچھ آپ دیکھتے اور پڑھتے ہیں، سب ایک ہی جگہ۔',
       intro: 'Renar آپ کی فلموں، سیریز اور کتابوں کا حساب رکھتا ہے: آپ کہاں تک پہنچے، آگے کیا ہے اور آپ کو کیسا لگا۔ ایک ٹیپ سے قسط پر نشان لگائیں، جس صفحے تک پڑھا وہ لکھ لیں اور دوستوں کو فالو کریں۔',
       status: 'ابتدائی ورژن: یہ کام کرتا ہے اور روزانہ استعمال ہوتا ہے، لیکن 1.0 سے پہلے کچھ چیزیں بدل سکتی ہیں۔',
+      openBrowser: 'براؤزر میں کھولیں',
+      browserNote: 'کسی بھی براؤزر میں چلتا ہے، iPhone سمیت',
       dlAndroid: 'Android کے لیے ڈاؤن لوڈ کریں',
       androidHint: 'تقریباً ہر فون کے لیے',
       dlWindows: 'Windows کے لیے ڈاؤن لوڈ کریں',
@@ -496,6 +538,8 @@
       tagline: 'هر چه می‌بینید و می‌خوانید، در یک جا.',
       intro: 'Renar حساب فیلم‌ها، سریال‌ها و کتاب‌هایتان را نگه می‌دارد: کجا هستید، بعدی چیست و نظرتان چه بود. با یک لمس قسمتی را علامت بزنید، صفحه‌ای را که به آن رسیده‌اید یادداشت کنید و دوستانتان را دنبال کنید.',
       status: 'نسخهٔ پیش‌انتشار: کار می‌کند و هر روز استفاده می‌شود، اما ممکن است تا نسخهٔ 1.0 چیزهایی تغییر کند.',
+      openBrowser: 'باز کردن در مرورگر',
+      browserNote: 'در هر مرورگری اجرا می‌شود، از جمله iPhone',
       dlAndroid: 'دانلود برای Android',
       androidHint: 'برای تقریباً همهٔ گوشی‌ها',
       dlWindows: 'دانلود برای Windows',
@@ -519,6 +563,8 @@
       tagline: 'İzlediğin ve okuduğun her şey tek yerde.',
       intro: 'Renar filmlerini, dizilerini ve kitaplarını takip eder: nerede kaldığını, sırada ne olduğunu ve ne düşündüğünü. Bir dokunuşla bölümü işaretle, kaldığın sayfayı not et ve arkadaşlarını takip et.',
       status: 'Ön sürüm: çalışıyor ve her gün kullanılıyor, ama 1.0’dan önce bazı şeyler değişebilir.',
+      openBrowser: 'Tarayıcıda aç',
+      browserNote: 'iPhone dahil her tarayıcıda çalışır',
       dlAndroid: 'Android için indir',
       androidHint: 'Hemen her telefon için',
       dlWindows: 'Windows için indir',
@@ -542,6 +588,8 @@
       tagline: 'Mọi thứ bạn xem và đọc, ở cùng một nơi.',
       intro: 'Renar theo dõi phim, phim bộ và sách của bạn: bạn đang ở đâu, tiếp theo là gì và bạn nghĩ sao về nó. Đánh dấu một tập chỉ bằng một chạm, ghi lại trang bạn đã đọc tới và theo dõi bạn bè.',
       status: 'Bản phát hành trước: ứng dụng hoạt động và được dùng hằng ngày, nhưng vẫn có thể thay đổi trước bản 1.0.',
+      openBrowser: 'Mở trong trình duyệt',
+      browserNote: 'Chạy trên mọi trình duyệt, kể cả iPhone',
       dlAndroid: 'Tải về cho Android',
       androidHint: 'Cho hầu hết mọi điện thoại',
       dlWindows: 'Tải về cho Windows',
@@ -565,6 +613,8 @@
       tagline: 'Semua yang kamu tonton dan baca, di satu tempat.',
       intro: 'Renar mencatat film, serial, dan bukumu: sampai mana, apa selanjutnya, dan bagaimana pendapatmu. Tandai episode dengan satu ketukan, catat halaman terakhirmu, dan ikuti teman-temanmu.',
       status: 'Pra-rilis: sudah berfungsi dan dipakai setiap hari, tetapi masih bisa berubah sebelum 1.0.',
+      openBrowser: 'Buka di browser',
+      browserNote: 'Berjalan di browser apa pun, termasuk iPhone',
       dlAndroid: 'Unduh untuk Android',
       androidHint: 'Untuk hampir semua ponsel',
       dlWindows: 'Unduh untuk Windows',
@@ -588,6 +638,8 @@
       tagline: 'ทุกอย่างที่คุณดูและอ่าน ในที่เดียว',
       intro: 'Renar ช่วยบันทึกภาพยนตร์ ซีรีส์ และหนังสือของคุณ ว่าถึงไหนแล้ว ต่อไปคืออะไร และคุณคิดอย่างไร ทำเครื่องหมายตอนที่ดูแล้วด้วยการแตะครั้งเดียว จดหน้าที่อ่านถึง และติดตามเพื่อนของคุณ',
       status: 'รุ่นก่อนเผยแพร่: ใช้งานได้และมีการใช้ทุกวัน แต่อาจมีการเปลี่ยนแปลงก่อนถึงรุ่น 1.0',
+      openBrowser: 'เปิดในเบราว์เซอร์',
+      browserNote: 'ใช้งานได้ในทุกเบราว์เซอร์ รวมถึง iPhone',
       dlAndroid: 'ดาวน์โหลดสำหรับ Android',
       androidHint: 'สำหรับโทรศัพท์เกือบทุกรุ่น',
       dlWindows: 'ดาวน์โหลดสำหรับ Windows',
@@ -611,6 +663,8 @@
       tagline: 'Kila unachotazama na kusoma, mahali pamoja.',
       intro: 'Renar huweka kumbukumbu ya filamu, tamthilia na vitabu vyako: umefika wapi, kinachofuata ni nini na ulikionaje. Weka alama kwenye kipindi kwa mguso mmoja, andika ukurasa uliofikia na ufuate marafiki zako.',
       status: 'Toleo la awali: linafanya kazi na linatumika kila siku, lakini mambo yanaweza kubadilika kabla ya 1.0.',
+      openBrowser: 'Fungua kwenye kivinjari',
+      browserNote: 'Hufanya kazi kwenye kivinjari chochote, pamoja na iPhone',
       dlAndroid: 'Pakua kwa Android',
       androidHint: 'Kwa karibu kila simu',
       dlWindows: 'Pakua kwa Windows',
@@ -634,6 +688,8 @@
       tagline: 'మీరు చూసేవి, చదివేవి అన్నీ ఒకే చోట.',
       intro: 'Renar మీ సినిమాలు, సిరీస్‌లు, పుస్తకాల వివరాలు గుర్తుంచుకుంటుంది: ఎక్కడి వరకు వచ్చారు, తర్వాత ఏమిటి, మీకు ఎలా అనిపించింది. ఒక్క ట్యాప్‌తో ఎపిసోడ్‌ను గుర్తించండి, చదివిన పేజీని రాసుకోండి, మీ స్నేహితులను అనుసరించండి.',
       status: 'ముందస్తు విడుదల: ఇది పనిచేస్తుంది, రోజూ వాడుతున్నారు, కానీ 1.0కి ముందు కొన్ని మారవచ్చు.',
+      openBrowser: 'బ్రౌజర్‌లో తెరవండి',
+      browserNote: 'iPhone తో సహా ఏ బ్రౌజర్‌లోనైనా పనిచేస్తుంది',
       dlAndroid: 'Android కోసం డౌన్‌లోడ్ చేయండి',
       androidHint: 'దాదాపు అన్ని ఫోన్‌లకు',
       dlWindows: 'Windows కోసం డౌన్‌లోడ్ చేయండి',
@@ -657,6 +713,8 @@
       tagline: 'நீங்கள் பார்ப்பதும் படிப்பதும் எல்லாம் ஒரே இடத்தில்.',
       intro: 'Renar உங்கள் திரைப்படங்கள், தொடர்கள், புத்தகங்களைப் பதிவு செய்கிறது: எங்கே இருக்கிறீர்கள், அடுத்தது என்ன, உங்களுக்கு எப்படி இருந்தது. ஒரே தட்டலில் அத்தியாயத்தைக் குறியுங்கள், படித்த பக்கத்தைக் குறித்துக்கொள்ளுங்கள், நண்பர்களைப் பின்தொடருங்கள்.',
       status: 'முன்வெளியீடு: இது வேலை செய்கிறது, தினமும் பயன்படுத்தப்படுகிறது; ஆனால் 1.0-க்கு முன் சில மாறலாம்.',
+      openBrowser: 'உலாவியில் திற',
+      browserNote: 'iPhone உட்பட எந்த உலாவியிலும் இயங்கும்',
       dlAndroid: 'Android-க்கு பதிவிறக்கு',
       androidHint: 'கிட்டத்தட்ட எல்லா ஃபோன்களுக்கும்',
       dlWindows: 'Windows-க்கு பதிவிறக்கு',
@@ -680,6 +738,8 @@
       tagline: 'ਜੋ ਕੁਝ ਤੁਸੀਂ ਦੇਖਦੇ ਅਤੇ ਪੜ੍ਹਦੇ ਹੋ, ਸਭ ਇੱਕੋ ਥਾਂ।',
       intro: 'Renar ਤੁਹਾਡੀਆਂ ਫ਼ਿਲਮਾਂ, ਸੀਰੀਜ਼ ਅਤੇ ਕਿਤਾਬਾਂ ਦਾ ਹਿਸਾਬ ਰੱਖਦਾ ਹੈ: ਤੁਸੀਂ ਕਿੱਥੇ ਪਹੁੰਚੇ, ਅੱਗੇ ਕੀ ਹੈ ਅਤੇ ਤੁਹਾਨੂੰ ਕਿਵੇਂ ਲੱਗਿਆ। ਇੱਕ ਟੈਪ ਨਾਲ ਐਪੀਸੋਡ ’ਤੇ ਨਿਸ਼ਾਨ ਲਗਾਓ, ਜਿਸ ਪੰਨੇ ਤੱਕ ਪੜ੍ਹਿਆ ਉਹ ਲਿਖ ਲਓ ਅਤੇ ਦੋਸਤਾਂ ਨੂੰ ਫਾਲੋ ਕਰੋ।',
       status: 'ਪ੍ਰੀ-ਰਿਲੀਜ਼: ਇਹ ਕੰਮ ਕਰਦਾ ਹੈ ਅਤੇ ਰੋਜ਼ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਪਰ 1.0 ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਚੀਜ਼ਾਂ ਬਦਲ ਸਕਦੀਆਂ ਹਨ।',
+      openBrowser: 'ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ',
+      browserNote: 'iPhone ਸਮੇਤ ਕਿਸੇ ਵੀ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ',
       dlAndroid: 'Android ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
       androidHint: 'ਲਗਭਗ ਹਰ ਫ਼ੋਨ ਲਈ',
       dlWindows: 'Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ',
@@ -705,6 +765,7 @@
     document.querySelector('meta[name="description"]').content = t('tagline') + ' ' + t('intro');
     var ids = {
       'page-tagline': 'tagline', 'page-intro': 'intro', 'status': 'status',
+      'open-browser-label': 'openBrowser', 'browser-note': 'browserNote',
       'dl-android-label': 'dlAndroid', 'dl-android-hint': 'androidHint',
       'dl-windows-label': 'dlWindows', 'dl-windows-hint': 'windowsHint',
       'dl-portable-label': 'dlPortable', 'dl-portable-hint': 'portableHint',

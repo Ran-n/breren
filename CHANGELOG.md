@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/07/21 16:57:59.658784
-+ Revised: 	2026/12/29 19:19:14.039853
++ Revised: 	2027/01/02 18:37:40.657299
 -->
 
 # Changelog
@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
+- Added an "Open in browser" button to Renar's page, which opens the web version
+  at `renar.app`, translated for every supported locale. Renar's portal tile
+  names the browser beside Android and Windows too.
 
 - Added a Deizar portal tile and a download page at `breren.com/deizar/`
   ([public/deizar/index.html](public/deizar/index.html)): Windows installer
@@ -56,6 +60,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the notes themselves.
 
 ### Changed
+
+- Changed Renar's pictures to the released app, version 0.35.0. They still showed
+  the app before it was rewritten.
 
 - Changed "All releases" on the timtapper, avalio lite, Burnwarden, Deizar,
   Reixa, Renar, Bromar and Siltir pages to lead to the app's own release-notes
